@@ -1,0 +1,10 @@
+{
+  "type": "nekomasfixed:addition",
+  "addition": "shipwreck_boat_upgrade",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/shipwreck_treasure"
+    }
+  ]
+}

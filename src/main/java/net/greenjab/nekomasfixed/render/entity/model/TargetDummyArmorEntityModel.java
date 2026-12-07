@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.render.entity.state.TargetDummyEntityRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -10,7 +8,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
 
-@Environment(EnvType.CLIENT)
 public class TargetDummyArmorEntityModel extends HumanoidModel<TargetDummyEntityRenderState> {
 	public TargetDummyArmorEntityModel(ModelPart modelPart) {
 		super(modelPart);

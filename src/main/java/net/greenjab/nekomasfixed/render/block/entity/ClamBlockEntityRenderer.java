@@ -1,8 +1,6 @@
 package net.greenjab.nekomasfixed.render.block.entity;
 
 import it.unimi.dsi.fastutil.HashCommon;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.registries.TextureRegistry;
 import net.greenjab.nekomasfixed.registry.block.ClamBlock;
@@ -35,7 +33,6 @@ import com.mojang.math.Axis;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-@Environment(EnvType.CLIENT)
 public class ClamBlockEntityRenderer<T extends BlockEntity & LidBlockEntity> implements BlockEntityRenderer<T, ClamBlockEntityRenderState> {
 	private final MaterialSet materials;
 	private final ClamBlockModel clamModel;

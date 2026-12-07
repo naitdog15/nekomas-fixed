@@ -1,14 +1,11 @@
 package net.greenjab.nekomasfixed.render.entity.state;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.entity.TargetDummyEntity;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.core.Rotations;
 
-@Environment(EnvType.CLIENT)
 public class TargetDummyEntityRenderState extends HumanoidRenderState {
 	public PlayerSkin skinTextures = DefaultPlayerSkin.getDefaultSkin();
 	public boolean isZombie;

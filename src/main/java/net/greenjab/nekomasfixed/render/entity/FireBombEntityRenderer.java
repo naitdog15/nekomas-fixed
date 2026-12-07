@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.FireBombEntity;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -18,7 +16,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 
 
-@Environment(EnvType.CLIENT)
 public class FireBombEntityRenderer extends EntityRenderer<FireBombEntity, EntityRenderState> {
 	private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/item/blaze_powder.png");
 	private static final RenderType LAYER = RenderTypes.entityTranslucentEmissive(TEXTURE);

@@ -1,17 +1,18 @@
 package net.greenjab.nekomasfixed.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
-import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
-import net.greenjab.nekomasfixed.registry.registries.OtherRegistry;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.world.item.Item;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
-    public ModItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
-        super(output, completableFuture);
+public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
+    @SuppressWarnings("deprecation")
+    public ModItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
+        super(output, Registries.ITEM, completableFuture, item -> item.builtInRegistryHolder().key());
     }
 
     @Override

@@ -1,7 +1,7 @@
 package net.greenjab.nekomasfixed.registry.block.entity;
 
 import com.mojang.serialization.Codec;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.greenjab.nekomasfixed.network.SyncHandler;
 import net.greenjab.nekomasfixed.network.UpdateClockPayload;
 import net.greenjab.nekomasfixed.registry.block.AbstractClockBlock;
 import net.greenjab.nekomasfixed.registry.block.FloorClockBlock;
@@ -15,7 +15,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.players.PlayerList;
@@ -172,7 +171,7 @@ public class ClockBlockEntity extends BlockEntity implements ItemOwner {
 		}
 	}
 
-	public static void sendToAround(PlayerList playerManager, @Nullable Player player, double x, double y, double z, double distance, ResourceKey<Level> worldKey, CustomPacketPayload payload) {
+	public static void sendToAround(PlayerList playerManager, @Nullable Player player, double x, double y, double z, double distance, ResourceKey<Level> worldKey, UpdateClockPayload payload) {
 		for (int i = 0; i < playerManager.getPlayers().size(); i++) {
 			ServerPlayer serverPlayerEntity = playerManager.getPlayers().get(i);
 			if (serverPlayerEntity != player && serverPlayerEntity.level().dimension() == worldKey) {
@@ -180,7 +179,7 @@ public class ClockBlockEntity extends BlockEntity implements ItemOwner {
 				double e = y - serverPlayerEntity.getY();
 				double f = z - serverPlayerEntity.getZ();
 				if (d * d + e * e + f * f < distance * distance) {
-					ServerPlayNetworking.send(serverPlayerEntity, payload);
+					SyncHandler.send(serverPlayerEntity, payload);
 				}
 			}
 		}

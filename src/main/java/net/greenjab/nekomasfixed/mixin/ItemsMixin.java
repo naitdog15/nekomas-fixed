@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 
-import static net.minecraft.world.item.Items.register;
+import static net.minecraft.world.item.Items.registerBlock;
 
 @Mixin(Items.class)
 public class ItemsMixin {

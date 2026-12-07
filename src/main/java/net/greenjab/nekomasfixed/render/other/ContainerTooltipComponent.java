@@ -2,8 +2,6 @@ package net.greenjab.nekomasfixed.render.other;
 
 
 import java.util.List;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-@Environment(EnvType.CLIENT)
 public class ContainerTooltipComponent implements ClientTooltipComponent {
     private static final Identifier BUNDLE_SLOT_BACKGROUND_TEXTURE = Identifier.withDefaultNamespace("container/bundle/slot_background");
     private final ItemContainerContents contents;

@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.block.entity.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.render.block.entity.state.EndermanHeadBlockEntityRenderState;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,7 +11,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-@Environment(EnvType.CLIENT)
 public class EndermanHeadBlockModel<S extends EndermanHeadBlockEntityRenderState> extends Model<S> {
 	private final ModelPart head;
 	private final ModelPart mouth;

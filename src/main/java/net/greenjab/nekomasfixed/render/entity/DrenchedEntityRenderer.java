@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.render.entity.model.DrenchedEntityModel;
@@ -17,7 +15,6 @@ import net.greenjab.nekomasfixed.registry.entity.DrenchedEntity;
 import net.minecraft.util.Mth;
 import com.mojang.math.Axis;
 
-@Environment(EnvType.CLIENT)
 public class DrenchedEntityRenderer extends HumanoidMobRenderer<DrenchedEntity, DrenchedEntityRenderState, DrenchedEntityModel> {
 
     private static final Identifier[] TEXTURES = new Identifier[]{

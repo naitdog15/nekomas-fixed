@@ -13,8 +13,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
 
-import static net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_MODIFIER_ID;
-import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_MODIFIER_ID;
+import static net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID;
+import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class ModItemSettings {
 
@@ -29,8 +29,8 @@ public class ModItemSettings {
         else if(material.equals(ToolMaterial.NETHERITE)){realDamage = 5f;}
         return new Item.Properties()
                 .durability(material.durability())
-                .enchantable(15)
-                .repairable(Items.IRON_INGOT)
+                .enchantable(material.enchantmentValue())
+                .repairable(material.repairItems())
                 .component(DataComponents.ATTRIBUTE_MODIFIERS, createAttributes(realDamage, speed))
                 .component(DataComponents.WEAPON, new Weapon(1))
                 .component(DataComponents.MINIMUM_ATTACK_CHARGE, 1.0F)

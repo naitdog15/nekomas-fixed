@@ -66,7 +66,7 @@ def sharedReplaceProperties = [
 
 tasks.named('processResources', ProcessResources).configure {
     inputs.properties sharedReplaceProperties
-    filesMatching(['META-INF/mods.toml']) { expand sharedReplaceProperties + [project: project] }
+    filesMatching(['META-INF/mods.toml']) { expand sharedReplaceProperties }
 }
 
 // the MIT text has to travel with every copy that goes out

@@ -375,7 +375,7 @@ public class ClamBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
 		BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 		if (blockEntity instanceof ClamBlockEntity clamBlockEntity) {
 			builder = builder.withDynamicDrop(CONTENTS_DYNAMIC_DROP_ID, lootConsumer -> {
-				for (int i = 0; i < clamBlockEntity.size(); i++) {
+				for (int i = 0; i < clamBlockEntity.getContainerSize(); i++) {
 					lootConsumer.accept(clamBlockEntity.getItem(i));
 				}
 			});

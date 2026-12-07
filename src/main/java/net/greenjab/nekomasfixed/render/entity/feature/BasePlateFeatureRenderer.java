@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity.feature;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.render.entity.model.BasePlateEntityModel;
 import net.greenjab.nekomasfixed.render.entity.model.TargetDummyArmorEntityModel;
@@ -16,7 +14,6 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.resources.Identifier;
 
-@Environment(EnvType.CLIENT)
 public class BasePlateFeatureRenderer extends RenderLayer<TargetDummyEntityRenderState, TargetDummyArmorEntityModel> {
 	private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/armorstand/wood.png");
 	private final BasePlateEntityModel model;

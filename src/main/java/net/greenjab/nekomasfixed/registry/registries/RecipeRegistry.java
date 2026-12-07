@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.registry.registries;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.recipe.CoralNautilusRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.KilnRecipe;
@@ -21,8 +22,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 
@@ -30,20 +30,20 @@ public class RecipeRegistry {
 
 
     public static final RecipeSerializer<KilnRecipe> KILNING_RECIPE_SERIALIZER =
-            Registry.register(
-                    BuiltInRegistries.RECIPE_SERIALIZER,
+            ModRegistry.add(
+                    Registries.RECIPE_SERIALIZER,
                     NekomasFixed.id("kilning"),
                     new AbstractCookingRecipe.Serializer<>(KilnRecipe::new, 100)
             );
-    public static final RecipeSerializer<ZombieNautilusRecipe> ZOMBIE_NAUTILUS_SERIALIZER = Registry.register(
-            BuiltInRegistries.RECIPE_SERIALIZER,
+    public static final RecipeSerializer<ZombieNautilusRecipe> ZOMBIE_NAUTILUS_SERIALIZER = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER,
             NekomasFixed.id("zombie_nautilus"),
             new RecipeSerializer<ZombieNautilusRecipe>() {
 
                 private final MapCodec<ZombieNautilusRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                                Codec.STRING.optionalFieldOf("group", "").forGetter(ZombieNautilusRecipe::getGroup),
+                                Codec.STRING.optionalFieldOf("group", "").forGetter(ZombieNautilusRecipe::group),
 
-                                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(ZombieNautilusRecipe::getCategory),
+                                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(ZombieNautilusRecipe::category),
 
                                 ShapedRecipePattern.MAP_CODEC.forGetter(ZombieNautilusRecipe::getRaw),
 
@@ -53,8 +53,8 @@ public class RecipeRegistry {
                 );
 
                 private final StreamCodec<RegistryFriendlyByteBuf, ZombieNautilusRecipe> PACKET_CODEC = StreamCodec.composite(
-                        ByteBufCodecs.STRING_UTF8, ZombieNautilusRecipe::getGroup,
-                        CraftingBookCategory.STREAM_CODEC, ZombieNautilusRecipe::getCategory,
+                        ByteBufCodecs.STRING_UTF8, ZombieNautilusRecipe::group,
+                        CraftingBookCategory.STREAM_CODEC, ZombieNautilusRecipe::category,
                         ShapedRecipePattern.STREAM_CODEC, ZombieNautilusRecipe::getRaw,
                         ItemStack.STREAM_CODEC, ZombieNautilusRecipe::getResultStack,
                         ByteBufCodecs.BOOL, ZombieNautilusRecipe::showNotification,
@@ -73,15 +73,15 @@ public class RecipeRegistry {
             }
     );
 
-    public static final RecipeSerializer<CoralNautilusRecipe> CORAL_NAUTILUS_SERIALIZER = Registry.register(
-            BuiltInRegistries.RECIPE_SERIALIZER,
+    public static final RecipeSerializer<CoralNautilusRecipe> CORAL_NAUTILUS_SERIALIZER = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER,
             NekomasFixed.id("coral_nautilus"),
             new RecipeSerializer<CoralNautilusRecipe>() {
 
                 private final MapCodec<CoralNautilusRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                                Codec.STRING.optionalFieldOf("group", "").forGetter(CoralNautilusRecipe::getGroup),
+                                Codec.STRING.optionalFieldOf("group", "").forGetter(CoralNautilusRecipe::group),
 
-                                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CoralNautilusRecipe::getCategory),
+                                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CoralNautilusRecipe::category),
 
                                 ShapedRecipePattern.MAP_CODEC.forGetter(CoralNautilusRecipe::getRaw),
 
@@ -91,8 +91,8 @@ public class RecipeRegistry {
                 );
 
                 private final StreamCodec<RegistryFriendlyByteBuf, CoralNautilusRecipe> PACKET_CODEC = StreamCodec.composite(
-                        ByteBufCodecs.STRING_UTF8, CoralNautilusRecipe::getGroup,
-                        CraftingBookCategory.STREAM_CODEC, CoralNautilusRecipe::getCategory,
+                        ByteBufCodecs.STRING_UTF8, CoralNautilusRecipe::group,
+                        CraftingBookCategory.STREAM_CODEC, CoralNautilusRecipe::category,
                         ShapedRecipePattern.STREAM_CODEC, CoralNautilusRecipe::getRaw,
                         ItemStack.STREAM_CODEC, CoralNautilusRecipe::getResultStack,
                         ByteBufCodecs.BOOL, CoralNautilusRecipe::showNotification,
@@ -124,8 +124,8 @@ public class RecipeRegistry {
     public static final RecipeType<KilnRecipe> KILN = registerRecipeType("kiln");
 
     static <T extends Recipe<?>> RecipeType<T> registerRecipeType(final String id) {
-        return Registry.register(
-                BuiltInRegistries.RECIPE_TYPE,
+        return ModRegistry.add(
+                Registries.RECIPE_TYPE,
                 NekomasFixed.id(id),
                 new RecipeType<>() {
                     @Override
@@ -136,28 +136,28 @@ public class RecipeRegistry {
         );
     }
 
-    public static RecipeBookCategory KILNING_BLOCK = Registry.register(
-            BuiltInRegistries.RECIPE_BOOK_CATEGORY,
+    public static RecipeBookCategory KILNING_BLOCK = ModRegistry.add(
+            Registries.RECIPE_BOOK_CATEGORY,
             NekomasFixed.id("kilning_block"),
             new RecipeBookCategory()
     );
-    public static RecipeBookCategory KILNING_MISC = Registry.register(
-            BuiltInRegistries.RECIPE_BOOK_CATEGORY,
+    public static RecipeBookCategory KILNING_MISC = ModRegistry.add(
+            Registries.RECIPE_BOOK_CATEGORY,
             NekomasFixed.id("kilning_misc"),
             new RecipeBookCategory()
     );
    public static final ModRecipeBookType KILNING = new ModRecipeBookType(RecipeRegistry.KILNING_BLOCK, RecipeRegistry.KILNING_MISC);
 
     public static final RecipeSerializer<PyrotechnicsRecipe> PYROTECHNICS_SERIALIZER =
-            Registry.register(
-                    BuiltInRegistries.RECIPE_SERIALIZER,
+            ModRegistry.add(
+                    Registries.RECIPE_SERIALIZER,
                     NekomasFixed.id("pyrotechnics"),
                     PyrotechnicsRecipe.Serializer.INSTANCE
             );
 
     public static final RecipeType<PyrotechnicsRecipe> PYROTECHNICS =
-            Registry.register(
-                    BuiltInRegistries.RECIPE_TYPE,
+            ModRegistry.add(
+                    Registries.RECIPE_TYPE,
                     NekomasFixed.id("pyrotechnics"),
                     PyrotechnicsRecipe.Type.INSTANCE
             );

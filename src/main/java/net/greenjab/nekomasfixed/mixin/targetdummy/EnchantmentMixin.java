@@ -10,7 +10,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import static net.minecraft.world.item.enchantment.Enchantment.createEnchantedDamageLootContext;
+import static net.minecraft.world.item.enchantment.Enchantment.damageContext;
 
 @Mixin(Enchantment.class)
 public class EnchantmentMixin {

@@ -53,7 +53,7 @@ public class FakeBoatEntity extends Entity {
 	@Override
 	public boolean hurtServer(ServerLevel world, DamageSource source, float amount) {
 		if (owner==null || owner.getPassengers().contains(source.getEntity())) return false;
-		return owner.damage(world, source, amount);
+		return owner.hurtServer(world, source, amount);
 	}
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand) {

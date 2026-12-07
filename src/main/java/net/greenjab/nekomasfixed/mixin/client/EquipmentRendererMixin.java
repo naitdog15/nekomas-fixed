@@ -2,8 +2,6 @@ package net.greenjab.nekomasfixed.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -14,7 +12,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(EquipmentLayerRenderer.class)
-@Environment(EnvType.CLIENT)
 public class EquipmentRendererMixin {
 
     @Unique private static final EquipmentClientInfo turtleArmorModel = createHumanoidOnlyModel("turtle_scute");

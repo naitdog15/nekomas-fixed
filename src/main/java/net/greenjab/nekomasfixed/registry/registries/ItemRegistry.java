@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
+import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.*;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
@@ -33,7 +34,6 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -140,7 +140,7 @@ public class ItemRegistry {
                     .setAsset(ModEquipmentAssetKeys.DIAMOND_CROWN).build()));
     public static final Item NETHERITE_CROWN = register("netherite_crown", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET)
             .component(DataComponents.EQUIPPABLE, Equippable.builder(ArmorType.HELMET.getSlot()).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE)
-                    .setAsset(ModEquipmentAssetKeys.NETHERITE_CROWN).build()));
+                    .setAsset(ModEquipmentAssetKeys.NETHERITE_CROWN).build()).fireResistant());
 
     public static final Item SLINGSHOT = register("slingshot", SlingshotItem::new, new Item.Properties().durability(384));
     public static final Item WOODEN_SICKLE = register("wooden_sickle", SickleItem::new, ModItemSettings.sickle(ToolMaterial.WOOD, SickleItem.SPEED));
@@ -235,9 +235,14 @@ public class ItemRegistry {
     public static final Item HUGE_BAOBAB_BOAT = register("huge_baobab_boat", settings -> new BoatItem(EntityTypeRegistry.HUGE_BAOBAB_BOAT, settings), new Item.Properties().stacksTo(1));
 
     public static final Item SPECIAL_STEW = register("special_stew",SpecialSoupItem::new, new Item.Properties().stacksTo(1).food((new FoodProperties.Builder()).nutrition(0).saturationModifier(0.0F).build()).usingConvertsTo(Items.BOWL));
-    public static final Holder<Potion> LIGHTNING = register("lightning", new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING, 1)));
+    public static Holder<Potion> LIGHTNING;
+    static {
+        ModRegistry.whenRegistering(Registries.POTION, event ->
+                LIGHTNING = register("lightning", new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING, 1))));
+    }
     private static Holder<Potion> register(String name, Potion potion) {
-        return Registry.registerForHolder(BuiltInRegistries.POTION, NekomasFixed.id(name), potion);
+        ModRegistry.add(Registries.POTION, NekomasFixed.id(name), potion);
+        return BuiltInRegistries.POTION.wrapAsHolder(potion);
     }
 
 
@@ -493,7 +498,7 @@ public class ItemRegistry {
         if (item instanceof BlockItem blockItem) {
             blockItem.registerBlocks(Item.BY_BLOCK, item);
         }
-        return Registry.register(BuiltInRegistries.ITEM, key, item);
+        return ModRegistry.add(Registries.ITEM, key, item);
     }
 
     public static Item register(Block block) {
@@ -523,7 +528,7 @@ public class ItemRegistry {
     }
     public static Item register(Block block, BiFunction<Block, Item.Properties, Item> factory, Item.Properties settings) {
         return register(
-                keyOf(block.builtInRegistryHolder().key()),
+                keyOf(BlockRegistry.keyOf(block)),
                 itemSettings -> factory.apply(block, itemSettings),
                 settings.useBlockDescriptionPrefix()
         );
@@ -533,7 +538,7 @@ public class ItemRegistry {
     }
     private static Item registerSpawnEgg(EntityType<?> type) {
         return register(
-                ResourceKey.create(Registries.ITEM, EntityType.getKey(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawnEgg(type)
+                ResourceKey.create(Registries.ITEM, EntityTypeRegistry.idOf(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawnEgg(type)
         );
     }
 }

@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.block.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.registry.block.AbstractEndermanHeadBlock;
 import net.greenjab.nekomasfixed.registry.block.FloorEndermanHeadHead;
@@ -28,7 +26,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
 
-@Environment(EnvType.CLIENT)
 public class EndermanHeadBlockEntityRenderer<T extends BlockEntity> implements BlockEntityRenderer<T, EndermanHeadBlockEntityRenderState> {
 
 	private final EndermanHeadBlockModel<EndermanHeadBlockEntityRenderState> endermanHeadModel;

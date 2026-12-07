@@ -39,7 +39,7 @@ public class SickleItem extends Item {
         int tt = user.attackStrengthTicker;
 
         swapHands(user);
-        user.sendEquipmentChanges();
+        user.detectEquipmentUpdates();
 
         user.attackStrengthTicker =1000;
         user.attack(entity);

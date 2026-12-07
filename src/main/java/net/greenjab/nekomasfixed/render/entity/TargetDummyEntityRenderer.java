@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.registry.entity.TargetDummyEntity;
@@ -33,7 +31,6 @@ import org.jspecify.annotations.Nullable;
 
 import static net.greenjab.nekomasfixed.registry.entity.TargetDummyEntity.*;
 
-@Environment(EnvType.CLIENT)
 public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyEntity, TargetDummyEntityRenderState, TargetDummyArmorEntityModel> {
 	private final PlayerSkinRenderCache skinCache;
 	private static final Identifier TEXTURE = NekomasFixed.id("textures/entity/target_dummy/default.png");

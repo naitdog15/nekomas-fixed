@@ -4,7 +4,7 @@ import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.render.block.entity.state.ClamBlockEntityRenderState;
 import net.minecraft.client.resources.model.Material;
 
-import static net.minecraft.client.renderer.Sheets.CHEST_SPRITE_MAPPER;
+import static net.minecraft.client.renderer.Sheets.CHEST_MAPPER;
 
 public class TextureRegistry {
 

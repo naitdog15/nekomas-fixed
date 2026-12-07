@@ -1,8 +1,6 @@
 package net.greenjab.nekomasfixed.render.entity;
 
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.model.object.projectile.TridentModel;
@@ -14,7 +12,6 @@ import org.joml.Vector3fc;
 
 import java.util.function.Consumer;
 
-@Environment(EnvType.CLIENT)
 public class WildfireTridentModelRenderer implements NoDataSpecialModelRenderer {
 	private final TridentModel model;
 
@@ -37,7 +34,6 @@ public class WildfireTridentModelRenderer implements NoDataSpecialModelRenderer 
 		this.model.root().getExtentsForGui(matrixStack, consumer);
 	}
 
-	@Environment(EnvType.CLIENT)
 	public record Unbaked() implements SpecialModelRenderer.Unbaked {
 		public static final MapCodec<WildfireTridentModelRenderer.Unbaked> CODEC = MapCodec.unit(new WildfireTridentModelRenderer.Unbaked());
 

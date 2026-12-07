@@ -1,0 +1,10 @@
+{
+  "type": "nekomasfixed:addition",
+  "addition": "charged_creeper_enderman",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:charged_creeper/root"
+    }
+  ]
+}

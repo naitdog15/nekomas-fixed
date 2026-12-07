@@ -116,7 +116,7 @@ public class WildfireTridentEntity extends AbstractArrow {
 
 	@Override
 	protected Collection<EntityHitResult> findHitEntities(Vec3 from, Vec3 to) {
-		EntityHitResult entityHitResult = this.getEntityCollision(from, to);
+		EntityHitResult entityHitResult = this.findHitEntity(from, to);
 		return entityHitResult != null ? List.of(entityHitResult) : List.of();
 	}
 

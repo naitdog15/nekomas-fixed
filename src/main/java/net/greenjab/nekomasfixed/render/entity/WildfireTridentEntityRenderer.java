@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.registry.entity.WildfireTridentEntity;
@@ -21,7 +19,6 @@ import com.mojang.math.Axis;
 
 import java.util.List;
 
-@Environment(EnvType.CLIENT)
 public class WildfireTridentEntityRenderer extends EntityRenderer<WildfireTridentEntity, ThrownTridentRenderState> {
 	public static final Identifier TEXTURE = NekomasFixed.id("textures/entity/wildfire_trident/default.png");
 	private final TridentModel model;

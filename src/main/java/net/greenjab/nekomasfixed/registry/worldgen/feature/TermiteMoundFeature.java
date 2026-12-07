@@ -48,7 +48,7 @@ public class TermiteMoundFeature extends Feature<SimpleBlockConfiguration> {
                         if (isSurface && random.nextInt(4) == 0 && isSupported) {
                             world.setBlock(pos, BlockRegistry.TERMITE_HIVE.defaultBlockState(), 3);
                             world.getBlockEntity(pos, BlockEntityTypeRegistry.TERMITE_HIVE_BLOCK_ENTITY).ifPresent(blockEntity -> {
-                                if (random.nextBoolean()) blockEntity.addTermite(TermitehiveBlockEntity.TermiteData.create(random.nextInt(599)));
+                                for (int t = 1 + random.nextInt(2); t > 0; t--) blockEntity.addTermite(TermitehiveBlockEntity.TermiteData.create(random.nextInt(100)));
                             });
                         } else if(isSupported){
                             world.setBlock(pos, context.config().toPlace().getState(random, pos), 3);

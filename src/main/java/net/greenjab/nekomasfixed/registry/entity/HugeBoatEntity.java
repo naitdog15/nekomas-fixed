@@ -47,6 +47,6 @@ public class HugeBoatEntity extends BigBoatEntity {
 
 	@Override
 	public boolean hurtServer(ServerLevel world, DamageSource source, float amount) {
-		return super.damage(world, source, amount*0.6f);
+		return super.hurtServer(world, source, amount*0.6f);
 	}
 }

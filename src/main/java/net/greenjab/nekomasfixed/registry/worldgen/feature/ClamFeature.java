@@ -57,7 +57,7 @@ public class ClamFeature extends Feature<CountConfiguration> {
 
 							LootParams lootContextParameterSet = (new LootParams.Builder(world.getLevel())).withParameter(LootContextParams.ORIGIN, blockPos2.getCenter()).withParameter(LootContextParams.TOOL, null).withParameter(LootContextParams.THIS_ENTITY, null).withLuck(getLuck(clamType)).create(LootContextParamSets.FISHING);
 
-							ObjectArrayList<ItemStack> loots = lootTable.getRandomItems(lootContextParameterSet);
+							ObjectArrayList<ItemStack> loots = lootTable.getRandomItems(lootContextParameterSet, random);
 							if (!loots.isEmpty()) blockEntity.setHeldStack(loots.get(0));
 						});
 				i++;

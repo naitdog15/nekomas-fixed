@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.other;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleGroup;
@@ -19,7 +17,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-@Environment(EnvType.CLIENT)
 public class NumberParticleRenderer extends ParticleGroup<NumberParticle> {
     public NumberParticleRenderer(ParticleEngine particleManager) {
         super(particleManager);
@@ -35,7 +32,6 @@ public class NumberParticleRenderer extends ParticleGroup<NumberParticle> {
         );
     }
 
-    @Environment(EnvType.CLIENT)
     record Result(List<NumberParticleRenderer.State> states) implements ParticleGroupRenderState {
         @Override
         public void submit(SubmitNodeCollector orderedRenderCommandQueue, CameraRenderState cameraRenderState) {
@@ -45,7 +41,6 @@ public class NumberParticleRenderer extends ParticleGroup<NumberParticle> {
         }
     }
 
-    @Environment(EnvType.CLIENT)
     public  record State(String damage, PoseStack matrices, RenderType renderLayer, int color) {
 
         public static NumberParticleRenderer.State create(NumberParticle particle, Camera camera, float tickProgress) {

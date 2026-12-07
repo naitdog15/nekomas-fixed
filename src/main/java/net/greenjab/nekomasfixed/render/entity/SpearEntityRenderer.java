@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.entity.SpearEntity;
 import net.greenjab.nekomasfixed.render.entity.state.SpearEntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -18,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 
 
-@Environment(EnvType.CLIENT)
 public class SpearEntityRenderer extends EntityRenderer<SpearEntity, SpearEntityRenderState> {
 	private final ItemModelResolver itemModelManager;
 	

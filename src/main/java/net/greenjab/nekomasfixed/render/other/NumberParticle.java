@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.other;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
@@ -9,7 +7,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 
-@Environment(EnvType.CLIENT)
 public class NumberParticle extends Particle {
      private final double damage;
     public static ParticleRenderType particleTextureSheet = new ParticleRenderType("number");
@@ -45,7 +42,6 @@ public class NumberParticle extends Particle {
         return age;
     }
 
-    @Environment(EnvType.CLIENT)
     public static class Factory implements ParticleProvider<SimpleParticleType> {
 
         public Factory() {

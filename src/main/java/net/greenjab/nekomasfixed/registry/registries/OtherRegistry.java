@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
+import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireAttackablesSensor;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireDebugData;
@@ -11,8 +12,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.world.entity.animal.dolphin.Dolphin;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.util.debug.DebugSubscription;
 import java.util.function.Supplier;
 
@@ -28,13 +28,13 @@ public class OtherRegistry {
     //sensor
     public static final SensorType<WildfireAttackablesSensor> WILDFIRE_ATTACK_ENTITY_SENSOR = registerSensor("wildfire_attack_entity_sensor", WildfireAttackablesSensor::new);
     private static <U extends Sensor<?>> SensorType<U> registerSensor(String id, Supplier<U> factory) {
-        return Registry.register(BuiltInRegistries.SENSOR_TYPE, NekomasFixed.id(id), new SensorType<>(factory));
+        return ModRegistry.add(Registries.SENSOR_TYPE, NekomasFixed.id(id), new SensorType<>(factory));
     }
 
     //debug
     public static final DebugSubscription<WildfireDebugData> WILDFIRES = registerDebug("wildfires", WildfireDebugData.PACKET_CODEC);
     private static <T> DebugSubscription<T> registerDebug(String id, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec) {
-        return Registry.register(BuiltInRegistries.DEBUG_SUBSCRIPTION, NekomasFixed.id(id), new DebugSubscription<>(packetCodec));
+        return ModRegistry.add(Registries.DEBUG_SUBSCRIPTION, NekomasFixed.id(id), new DebugSubscription<>(packetCodec));
     }
 
 }

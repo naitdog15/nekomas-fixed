@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.ModEntityLayerRegistry;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireEntity;
@@ -13,7 +11,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
-@Environment(EnvType.CLIENT)
 public class WildfireEntityRenderer extends MobRenderer<WildfireEntity, WildfireEntityRenderState, WildfireEntityModel> {
 	private static final Identifier TEXTURE = NekomasFixed.id("textures/entity/wildfire/default.png");
 	private static final Identifier TEXTURE_SOUL = NekomasFixed.id("textures/entity/wildfire/soul.png");

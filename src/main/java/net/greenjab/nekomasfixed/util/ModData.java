@@ -1,8 +1,9 @@
 package net.greenjab.nekomasfixed.util;
 
-import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.UUID;
 
 public class ModData {
-    public static HashMap<UUID,Integer> combos = new HashMap<>();
+    public static Map<UUID,Integer> combos = new ConcurrentHashMap<>();
 }

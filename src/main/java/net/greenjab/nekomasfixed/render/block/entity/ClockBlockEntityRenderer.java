@@ -1,8 +1,6 @@
 package net.greenjab.nekomasfixed.render.block.entity;
 
 import it.unimi.dsi.fastutil.HashCommon;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.block.FloorClockBlock;
 import net.greenjab.nekomasfixed.registry.block.WallClockBlock;
 import net.greenjab.nekomasfixed.registry.block.entity.ClockBlockEntity;
@@ -27,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-@Environment(EnvType.CLIENT)
 public class ClockBlockEntityRenderer<T extends BlockEntity> implements BlockEntityRenderer<T, ClockBlockEntityRenderState> {
 	private final ItemModelResolver itemModelManager;
 

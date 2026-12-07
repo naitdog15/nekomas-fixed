@@ -66,7 +66,7 @@ public class HollowLogBlockEntity extends BlockEntity implements Container {
 
         storedBlock = view.read("StoredBlock", BlockState.CODEC)
                 .orElse(Blocks.AIR.defaultBlockState());
-        this.storedStack = NonNullList.withSize(this.size(), ItemStack.EMPTY);
+        this.storedStack = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(view, this.storedStack);
     }
     @Override

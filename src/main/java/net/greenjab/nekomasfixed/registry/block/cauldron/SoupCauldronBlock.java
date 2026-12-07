@@ -211,7 +211,7 @@ public class SoupCauldronBlock extends BaseEntityBlock implements EntityBlock {
 
     public static int getTintIndex(BlockAndTintGetter world, BlockPos pos, int tintIndex){
         if(world.getBlockEntity(pos) instanceof SoupCauldronBlockEntity soupCauldronBlockEntity){
-            float f = soupCauldronBlockEntity.getAnimationProgress(0);
+            float f = soupCauldronBlockEntity.getOpenNess(0);
             return tintIndex == 0 ? blendFoodColors(f, soupCauldronBlockEntity.getInputs()) : 0xFFFFFFFF;
         }else{
             return -1;

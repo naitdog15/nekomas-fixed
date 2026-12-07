@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.block.entity.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -11,7 +9,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-@Environment(EnvType.CLIENT)
 public class ClamBlockModel extends Model<Float> {
 	private final ModelPart lid;
 	private final ModelPart lid_hinge;

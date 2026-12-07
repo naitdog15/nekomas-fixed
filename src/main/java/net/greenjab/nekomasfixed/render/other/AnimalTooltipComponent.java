@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.other;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -16,7 +14,6 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 
-@Environment(EnvType.CLIENT)
 public class AnimalTooltipComponent implements ClientTooltipComponent {
     private final AnimalComponent animalComponent;
 

@@ -42,7 +42,7 @@ public abstract class CarvedPumpkinBlockMixin {
             this.targetDummyPattern = BlockPatternBuilder.start()
                     .aisle("^", "#")
                     .where('^', BlockInWorld.hasState(PUMPKINS_PREDICATE))
-                    .where('#', BlockInWorld.hasState(/* method_72574 */ state -> state.is(Blocks.HAY_BLOCK)))
+                    .where('#', BlockInWorld.hasState(state -> state.is(Blocks.HAY_BLOCK)))
                     .build();
         }
 

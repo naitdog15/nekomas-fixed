@@ -191,7 +191,7 @@ public class BigBoatEntity extends AbstractChestBoat {
 			if (hasChest()) Containers.dropItemStack(world, this.getX(), this.getY(), this.getZ(), Items.CHEST.getDefaultInstance());
 			Containers.dropItemStack(world, this.getX(), this.getY(), this.getZ(), getBanner());
 		}
-		this.onBroken(damageSource, world, this);
+		this.chestVehicleDestroyed(damageSource, world, this);
 	}
 
 	@Override

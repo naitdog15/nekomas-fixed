@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.screen;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -22,7 +20,6 @@ import net.minecraft.util.ARGB;
 
 import java.util.List;
 
-@Environment(EnvType.CLIENT)
 public class PyrotechnicsTableScreen extends AbstractContainerScreen<PyrotechnicsTableScreenHandler> {
 
     private static final Identifier TEXTURE = NekomasFixed.id("textures/gui/container/pyrotechnics_table.png");

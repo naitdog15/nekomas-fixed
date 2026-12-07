@@ -1,8 +1,6 @@
 package net.greenjab.nekomasfixed.render.entity;
 
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -22,7 +20,6 @@ import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 import java.util.function.Consumer;
 
-@Environment(EnvType.CLIENT)
 public class WildfireShieldModelRenderer implements SpecialModelRenderer<DataComponentMap> {
 	private final MaterialSet spriteHolder;
 	private final ShieldModel model;
@@ -64,7 +61,6 @@ public class WildfireShieldModelRenderer implements SpecialModelRenderer<DataCom
 		this.model.root().getExtentsForGui(matrixStack, consumer);
 	}
 
-	@Environment(EnvType.CLIENT)
 	public record Unbaked() implements SpecialModelRenderer.Unbaked {
 		public static final WildfireShieldModelRenderer.Unbaked INSTANCE = new WildfireShieldModelRenderer.Unbaked();
 		public static final MapCodec<WildfireShieldModelRenderer.Unbaked> CODEC = MapCodec.unit(INSTANCE);

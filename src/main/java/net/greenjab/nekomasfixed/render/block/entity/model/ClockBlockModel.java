@@ -1,14 +1,11 @@
 package net.greenjab.nekomasfixed.render.block.entity.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-@Environment(EnvType.CLIENT)
 public class ClockBlockModel extends Model<Float> {
 
 	public ClockBlockModel(ModelPart root) {

@@ -1,0 +1,10 @@
+{
+  "type": "nekomasfixed:creature_spawns",
+  "biomes": ["minecraft:flower_forest", "minecraft:sunflower_plains", "minecraft:meadow"],
+  "weight": 30,
+  "spawner": {
+    "type": "nekomasfixed:moobloom",
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

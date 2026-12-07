@@ -42,6 +42,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -181,8 +182,7 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
                         logBE.setStoredBlock(stack.copyWithCount(1), blockItem.getBlock().defaultBlockState());
                         stack.consume(1, player);
                         world.sendBlockUpdated(pos, state, state, 3);
-                        if (state.getValue(AXIS)== Direction.Axis.Y)
-                            state = state.setValue(SOLID_INSIDE, true);
+                        state = state.setValue(SOLID_INSIDE, blockItem.getBlock().defaultBlockState().getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) == Shapes.block());
                         if (!stack.getItem().getName().getString().toLowerCase().contains("glass"))
                             state = state.setValue(WATERLOGGED, false);
                         if (blockItem.getBlock().defaultBlockState().getLightEmission() > 0)

@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.entity.HugeBoatEntity;
 import net.greenjab.nekomasfixed.render.entity.model.HugeBoatEntityModel;
 import net.greenjab.nekomasfixed.render.entity.state.BigBoatEntityRenderState;
@@ -13,7 +11,6 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import org.jetbrains.annotations.NotNull;
 
-@Environment(EnvType.CLIENT)
 public class HugeBoatEntityRenderer extends BigBoatEntityRenderer<HugeBoatEntity, HugeBoatEntityRenderState, HugeBoatEntityModel<HugeBoatEntityRenderState>> {
 
 	public HugeBoatEntityRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer) {

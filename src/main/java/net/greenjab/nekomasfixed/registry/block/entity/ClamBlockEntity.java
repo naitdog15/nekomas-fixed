@@ -62,7 +62,7 @@ public class ClamBlockEntity extends RandomizableContainerBlockEntity implements
 	}
 
 	public void readInventoryNbt(ValueInput readView) {
-		this.inventory = NonNullList.withSize(this.size(), ItemStack.EMPTY);
+		this.inventory = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
 		if (!this.tryLoadLootTable(readView)) {
 			ContainerHelper.loadAllItems(readView, this.inventory);
 		}

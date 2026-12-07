@@ -108,19 +108,19 @@ public class PyrotechnicsTableScreenHandler extends AbstractContainerMenu {
         {   @Override public boolean isActive() {
                 return slots.get(0).getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(ItemStack stack) {
-                return isEnabled() && (stack.is(Items.FIRE_CHARGE)|| stack.is(Items.GOLD_NUGGET)|| stack.is(Items.CREEPER_BANNER_PATTERN)|| stack.is(Items.FEATHER));}});
+                return isActive() && (stack.is(Items.FIRE_CHARGE)|| stack.is(Items.GOLD_NUGGET)|| stack.is(Items.CREEPER_BANNER_PATTERN)|| stack.is(Items.FEATHER));}});
         // glowstone
         this.addSlot(new Slot(this.input, 11, 62, 54)
         {   @Override public boolean isActive() {
                 return slots.get(0).getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(ItemStack stack) {
-                return isEnabled() && (stack.is(Items.GLOWSTONE_DUST));}});
+                return isActive() && (stack.is(Items.GLOWSTONE_DUST));}});
         // diamond
         this.addSlot(new Slot(this.input, 12, 80, 54)
         {   @Override public boolean isActive() {
                 return slots.get(0).getItem().getItem() instanceof DyeItem || this.hasItem();}
             @Override public boolean mayPlace(ItemStack stack) {
-                return isEnabled() && (stack.is(Items.DIAMOND));}});
+                return isActive() && (stack.is(Items.DIAMOND));}});
         // gunpowder / paper
         this.addSlot(new Slot(this.input, 13, 99, 73)
         {    @Override public boolean isActive() {

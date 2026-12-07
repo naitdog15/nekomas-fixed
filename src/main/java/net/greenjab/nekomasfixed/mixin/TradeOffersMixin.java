@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static net.minecraft.world.entity.npc.villager.VillagerTrades.PROFESSION_TO_LEVELED_TRADE;
+import static net.minecraft.world.entity.npc.villager.VillagerTrades.TRADES;
 
 @Mixin(VillagerTrades.class)
 public class TradeOffersMixin {

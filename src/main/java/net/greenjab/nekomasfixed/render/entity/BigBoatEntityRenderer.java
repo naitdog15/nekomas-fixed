@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.registry.entity.BigBoatEntity;
 import net.greenjab.nekomasfixed.render.entity.model.BigBoatEntityModel;
 import net.greenjab.nekomasfixed.render.entity.state.BigBoatEntityRenderState;
@@ -23,7 +21,6 @@ import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 
-@Environment(EnvType.CLIENT)
 public class BigBoatEntityRenderer<T extends BigBoatEntity, S extends BigBoatEntityRenderState, M extends BigBoatEntityModel<S>> extends EntityRenderer<T, S> {
 	private final Identifier texture;
 	public final EntityModel<S> model;

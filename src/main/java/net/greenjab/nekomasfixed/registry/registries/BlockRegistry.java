@@ -1,6 +1,6 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
+import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.block.*;
 import net.greenjab.nekomasfixed.registry.block.cauldron.*;
@@ -8,6 +8,7 @@ import net.greenjab.nekomasfixed.registry.block.enums.ClamType;
 import net.greenjab.nekomasfixed.registry.block.enums.NautilusBlockType;
 import net.greenjab.nekomasfixed.registry.worldgen.ModConfiguredFeatures;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -58,13 +59,19 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 
+import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.event.level.BlockEvent;
+
 import java.util.Optional;
 import java.util.function.Function;
 
-import static net.minecraft.world.level.block.Blocks.createButtonSettings;
-import static net.minecraft.world.level.block.Blocks.createLeavesSettings;
-
 public class BlockRegistry {
+
+    private static final java.util.Map<Block, ResourceKey<Block>> KEYS = new java.util.IdentityHashMap<>();
+
+    public static ResourceKey<Block> keyOf(Block block) {
+        return KEYS.get(block);
+    }
 
     public static final Block CLAM = register("clam", settings -> new ClamBlock(ClamType.REGULAR, settings),
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY));
@@ -108,14 +115,14 @@ public class BlockRegistry {
                     .pushReaction(PushReaction.DESTROY)
     );
 
-    public static final Block SWEETBERRY_CAKE = register("sweetberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block PAN_CAKE = register("pan_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block GLOWBERRY_CAKE = register("glowberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block APPLE_CAKE = register("apple_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block VANILLA_CAKE = register("vanilla_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block COOKIE_CAKE = register("cookie_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block CHOCOLATE_CAKE = register("chocolate_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
-    public static final Block BEETROOT_CAKE = register("beetroot_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block SWEETBERRY_CAKE = register("sweetberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block PAN_CAKE = register("pan_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block GLOWBERRY_CAKE = register("glowberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block APPLE_CAKE = register("apple_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block VANILLA_CAKE = register("vanilla_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block COOKIE_CAKE = register("cookie_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block CHOCOLATE_CAKE = register("chocolate_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
+    public static final Block BEETROOT_CAKE = register("beetroot_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
 
     static BlockSetType BAOBAB_BLOCKSETTYPE = BlockSetType.register(new BlockSetType("baobab"));
     static WoodType BAOBAB_WOODTYPE = WoodType.register(new WoodType("baobab", BAOBAB_BLOCKSETTYPE));
@@ -166,8 +173,8 @@ public class BlockRegistry {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(3.0F)
                     .noOcclusion()
-                    .isValidSpawn(Blocks::never)
-					.sounds(SoundType.WOOD).burnable()
+                    .isValidSpawn(BlockRegistry::never)
+					.sound(SoundType.WOOD).ignitedByLava()
     );
     public static final Block BAOBAB_PRESSURE_PLATE = register(
             "baobab_pressure_plate",
@@ -181,7 +188,7 @@ public class BlockRegistry {
                     .pushReaction(PushReaction.DESTROY).ignitedByLava()
     );
     public static final Block BAOBAB_BUTTON = register(
-            "baobab_button",settings -> new ButtonBlock(BAOBAB_BLOCKSETTYPE, 30, settings), buttonProperties().burnable()
+            "baobab_button",settings -> new ButtonBlock(BAOBAB_BLOCKSETTYPE, 30, settings), buttonProperties().ignitedByLava()
     );
     public static final Block BAOBAB_LEAVES = register("baobab_leaves", settings -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, -9399763), settings), leavesProperties(SoundType.GRASS));
     public static final Block BAOBAB_SAPLING = register("baobab_sapling",(settings) -> new SaplingBlock(new TreeGrower("nekomasfixed:baobab",  Optional.of(ModConfiguredFeatures.BAOBAB_KEY),Optional.empty(), Optional.empty()),  settings), BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SAPLING));
@@ -462,7 +469,8 @@ public class BlockRegistry {
     }
     public static Block register(ResourceKey<Block> key, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties settings) {
         Block block = factory.apply(settings.setId(key));
-        return Registry.register(BuiltInRegistries.BLOCK, key, block);
+        KEYS.put(block, key);
+        return ModRegistry.add(Registries.BLOCK, key, block);
     }
 
     public static BlockBehaviour.Properties createCandleSettings(MapColor mapColor) {
@@ -478,7 +486,7 @@ public class BlockRegistry {
     }
 
     private static Block registerStainedGlassBlock(String id, DyeColor color) {
-        return register(id, (settings) -> new StainedGlassBlock(color, settings), BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(Blocks::never).solidBlock(Blocks::never).suffocates(Blocks::never).blockVision(Blocks::never));
+        return register(id, (settings) -> new StainedGlassBlock(color, settings), BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(BlockRegistry::never).isRedstoneConductor(BlockRegistry::never).isSuffocating(BlockRegistry::never).isViewBlocking(BlockRegistry::never));
     }
 
     private static Block registerStainedGlassPaneBlock(String id, DyeColor color) {
@@ -492,6 +500,18 @@ public class BlockRegistry {
     }
     public static boolean never(BlockState state, BlockGetter world, BlockPos pos) {
         return false;
+    }
+    public static boolean never(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
+        return false;
+    }
+    private static boolean ocelotOrParrot(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
+        return type == EntityType.OCELOT || type == EntityType.PARROT;
+    }
+    private static BlockBehaviour.Properties buttonProperties() {
+        return BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.DESTROY);
+    }
+    private static BlockBehaviour.Properties leavesProperties(SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(sound).noOcclusion().isValidSpawn(BlockRegistry::ocelotOrParrot).isSuffocating(BlockRegistry::never).isViewBlocking(BlockRegistry::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(BlockRegistry::never);
     }
 
     private static Block registerBedBlock(String id, DyeColor color) {
@@ -516,7 +536,9 @@ public class BlockRegistry {
         SLIME_CAULDRON = register("slime_cauldron", SlimeCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
         ICE_CAULDRON = register("ice_cauldron", IceCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
         SOUP_CAULDRON = register("soup_cauldron", SoupCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
+    }
 
+    public static void commonSetup() {
         FireBlock fireBlock = (FireBlock)Blocks.FIRE;
         fireBlock.setFlammable(BAOBAB_PLANKS, 5, 20);
         fireBlock.setFlammable(BAOBAB_SLAB, 5, 20);
@@ -527,8 +549,16 @@ public class BlockRegistry {
         fireBlock.setFlammable(BAOBAB_WOOD, 5, 5);
         fireBlock.setFlammable(STRIPPED_BAOBAB_LOG, 5, 5);
         fireBlock.setFlammable(STRIPPED_BAOBAB_LOG, 5, 5);
+    }
 
-        StrippableBlockRegistry.register(BAOBAB_LOG, STRIPPED_BAOBAB_LOG);
-        StrippableBlockRegistry.register(BAOBAB_WOOD, STRIPPED_BAOBAB_WOOD);
+    public static boolean onToolModification(BlockEvent.BlockToolModificationEvent event) {
+        if (event.getToolAction() == ToolActions.AXE_STRIP) {
+            BlockState state = event.getState();
+            Block stripped = state.is(BAOBAB_LOG) ? STRIPPED_BAOBAB_LOG : state.is(BAOBAB_WOOD) ? STRIPPED_BAOBAB_WOOD : null;
+            if (stripped != null) {
+                event.setFinalState(stripped.withPropertiesOf(state));
+            }
+        }
+        return false;
     }
 }

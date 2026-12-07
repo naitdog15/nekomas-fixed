@@ -1,7 +1,5 @@
 package net.greenjab.nekomasfixed.render.entity.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.greenjab.nekomasfixed.render.entity.state.DrenchedEntityRenderState;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -14,7 +12,6 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.monster.skeleton.SkeletonModel;
 import net.minecraft.util.Mth;
 
-@Environment(EnvType.CLIENT)
 public class DrenchedEntityModel extends SkeletonModel<DrenchedEntityRenderState> {
 
     public DrenchedEntityModel(ModelPart modelPart) {

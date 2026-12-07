@@ -2,7 +2,9 @@ package net.greenjab.nekomasfixed.registry.entity;
 
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.animal.nautilus.Nautilus;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -98,7 +100,29 @@ public class DrenchedEntity extends AbstractSkeleton {
             this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(getClam(world.getRandom().nextFloat())));
             this.setGuaranteedDrop(EquipmentSlot.OFFHAND);
         }
+        if ((spawnReason == EntitySpawnReason.NATURAL || spawnReason == EntitySpawnReason.STRUCTURE)
+                && this.getMainHandItem().is(ItemRegistry.ANCHOR)
+                && world.getRandom().nextFloat() < 0.5F
+                && !this.isBaby()
+                && !world.getBiome(this.blockPosition()).is(BiomeTags.MORE_FREQUENT_DROWNED_SPAWNS)) {
+            Nautilus mount = EntityType.NAUTILUS.create(this.level(), EntitySpawnReason.JOCKEY);
+            if (mount != null) {
+                if (spawnReason == EntitySpawnReason.STRUCTURE) {
+                    mount.setPersistenceRequired();
+                }
+                mount.setAge(0);
+                mount.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+                mount.finalizeSpawn(world, difficulty, spawnReason, null);
+                this.startRiding(mount, false, false);
+                world.addFreshEntity(mount);
+            }
+        }
         return entityData;
+    }
+
+    @Override
+    public Vec3 getVehicleAttachmentPoint(Entity vehicle) {
+        return new Vec3(0.0, 0.55, 0.0);
     }
 
     private Item getClam(float rarity) {

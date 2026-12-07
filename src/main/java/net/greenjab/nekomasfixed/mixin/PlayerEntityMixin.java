@@ -70,11 +70,11 @@ public class PlayerEntityMixin {
             }
         }
         if (PE.level().getBiome(PE.blockPosition()).is(BiomeTags.IS_NETHER)) {
-            if (!PE.isCreative()&&!PE.isSpectator() && ModConfigValues.netherFoodRotting){
+            if (!PE.level().isClientSide() && !PE.isCreative()&&!PE.isSpectator() && ModConfigValues.netherFoodRotting){
                 this.checkForEdibles(PE);
             }
         }
-        if (ModData.combos.containsKey(PE.getUUID())){
+        if (!PE.level().isClientSide() && ModData.combos.containsKey(PE.getUUID())){
             int comboTimer = ModData.combos.get(PE.getUUID())-1;
             if (comboTimer<=0) ModData.combos.remove(PE.getUUID());
             else ModData.combos.put(PE.getUUID(), comboTimer);

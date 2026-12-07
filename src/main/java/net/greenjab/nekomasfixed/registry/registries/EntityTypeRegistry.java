@@ -1,6 +1,6 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.entity.*;
 import net.greenjab.nekomasfixed.registry.entity.Moobloom.MoobloomEntity;
@@ -14,14 +14,17 @@ import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class EntityTypeRegistry {
+    private static final Map<EntityType<?>, Identifier> IDS = new HashMap<>();
 
     public static final EntityType<FakeBoatEntity> FAKE_BOAT = register(
             "fake_boat", EntityType.Builder.of(FakeBoatEntity::new, MobCategory.MISC)
@@ -92,7 +95,7 @@ public class EntityTypeRegistry {
             EntityType.Builder.of(TermiteEntity::new, MobCategory.MONSTER).sized(0.5f, 0.5f));
 
     public static final EntityType<MoobloomEntity> MOOBLOOM = register("moobloom",
-            EntityType.Builder.of(MoobloomEntity::new, MobCategory.AMBIENT).sized(1f, 1f));
+            EntityType.Builder.of(MoobloomEntity::new, MobCategory.AMBIENT).sized(0.9F, 1.4F).eyeHeight(1.3F).passengerAttachments(1.36875F).clientTrackingRange(10));
 
     public static final EntityType<SuspiciousSpiderEntity> SUSPICIOUS_SPIDER = register("suspicious_spider",
             EntityType.Builder.of(SuspiciousSpiderEntity::new, MobCategory.MONSTER).sized(1f, 1f).notInPeaceful());
@@ -115,7 +118,12 @@ public class EntityTypeRegistry {
         return register(keyOf(id), type);
     }
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> type) {
-        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, type.build(key));
+        EntityType<T> entityType = type.build(key);
+        IDS.put(entityType, key.identifier());
+        return ModRegistry.add(Registries.ENTITY_TYPE, key, entityType);
+    }
+    public static Identifier idOf(EntityType<?> type) {
+        return IDS.get(type);
     }
     private static ResourceKey<EntityType<?>> keyOf(String id) {
         return ResourceKey.create(Registries.ENTITY_TYPE, NekomasFixed.id(id));
@@ -145,14 +153,19 @@ public class EntityTypeRegistry {
 
     public static void registerEntityType() {
         System.out.println("register EntityType");
-        FabricDefaultAttributeRegistry.register(TARGET_DUMMY, TargetDummyEntity.createTargetDummyAttributes().build());
-        FabricDefaultAttributeRegistry.register(WILDFIRE, WildfireEntity.createWildfireAttributes().build());
-        FabricDefaultAttributeRegistry.register(TERMITE, TermiteEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(MOOBLOOM, MoobloomEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(SUSPICIOUS_SPIDER, SuspiciousSpiderEntity.createSuspiciousSpiderAttributes());
-        FabricDefaultAttributeRegistry.register(DERELICT, Zombie.createAttributes());
-        FabricDefaultAttributeRegistry.register(RIME, Zombie.createAttributes());
-        FabricDefaultAttributeRegistry.register(DRENCHED, DrenchedEntity.createDrenchedAttributes());
+    }
+
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        {
+            event.put(TARGET_DUMMY, TargetDummyEntity.createTargetDummyAttributes().build());
+            event.put(WILDFIRE, WildfireEntity.createWildfireAttributes().build());
+            event.put(TERMITE, TermiteEntity.createAttributes().build());
+            event.put(MOOBLOOM, MoobloomEntity.createAttributes().build());
+            event.put(SUSPICIOUS_SPIDER, SuspiciousSpiderEntity.createSuspiciousSpiderAttributes().build());
+            event.put(DERELICT, Zombie.createAttributes().build());
+            event.put(RIME, Zombie.createAttributes().build());
+            event.put(DRENCHED, DrenchedEntity.createDrenchedAttributes().build());
+        }
     }
 
     public static void init() {}
