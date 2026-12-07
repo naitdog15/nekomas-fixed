@@ -17,7 +17,6 @@ public class SlownessSnowball extends Snowball {
         super(entityType, level);
     }
 
-    // Snowball's throw constructor takes no ItemStack - the snowball item is implicit for this type.
     public SlownessSnowball(Level level, LivingEntity owner) {
         super(level, owner);
     }

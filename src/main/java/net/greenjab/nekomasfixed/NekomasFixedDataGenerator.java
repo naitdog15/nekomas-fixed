@@ -15,13 +15,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-/**
- * deliberately not {@code @OnlyIn(Dist.CLIENT)} - {@code runData} runs on the client dist, but this
- * is a common event handler wired from the mod bus like any other.
- * {@code ExistingFileHelper} is what makes {@code --existing src/main/resources} in the data run
- * config matter - Forge's providers validate texture/model references against it and fail the
- * build on a dangling reference.
- */
+// not @OnlyIn(Dist.CLIENT): a common mod-bus handler
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class NekomasFixedDataGenerator {
 

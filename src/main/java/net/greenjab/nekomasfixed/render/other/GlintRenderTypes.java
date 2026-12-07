@@ -5,8 +5,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
-// extends RenderType only to reach its protected static RenderStateShard constants.
-// each factory mirrors the vanilla composite state except for the texture.
 final class GlintRenderTypes extends RenderType {
     private GlintRenderTypes() {
         super("nekomasfixed_unused", DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 256, false, false, () -> {}, () -> {});

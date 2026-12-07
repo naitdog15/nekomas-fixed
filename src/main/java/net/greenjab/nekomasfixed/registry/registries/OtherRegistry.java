@@ -14,7 +14,6 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class OtherRegistry {
 
-    // not a registration - a bare EntityDataAccessor<Boolean> on Dolphin, kept verbatim
     public static final EntityDataAccessor<Boolean> IS_TROPICAL_FISH_FED =
             SynchedEntityData.defineId(Dolphin.class, EntityDataSerializers.BOOLEAN);
 

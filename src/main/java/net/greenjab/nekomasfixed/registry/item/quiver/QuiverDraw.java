@@ -11,9 +11,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
-// a draw hands vanilla a one-arrow copy; when the weapon shrinks that copy (Bow directly,
-// Crossbow through split) the arrow is taken out of the quiver. ItemStack has identity equals,
-// so the weak map is keyed by the copy itself.
+// ItemStack equals is identity, so the weak map keys on the copy
 public final class QuiverDraw {
     private QuiverDraw() {
     }

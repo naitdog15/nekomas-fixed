@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// humanoid armour foil only (elytra, trims and non-humanoid layers stay vanilla). foil is only drawn
-// for already-enchanted armour, so prisms never force it.
 @Mixin(HumanoidArmorLayer.class)
 public class HumanoidArmorLayerGlintMixin {
 

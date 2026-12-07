@@ -27,8 +27,7 @@ import java.util.List;
 @Mixin(Item.class)
 public class ItemMixin {
 
-	// presence of the recorded-time key is the question, not its value against a default - a clock
-	// stopped at midnight records 0, and comparing against a zero default would read that as unset.
+	// check the time key is there, not its value, midnight is 0
 	@Inject(method="isFoil", at = @At(value = "HEAD"), cancellable = true)
 	private void clockHasStoredTime(ItemStack itemStack, CallbackInfoReturnable<Boolean> cir) {
 		if (StackData.contains(itemStack, StackData.KEY_STORED_TIME)) cir.setReturnValue(true);
@@ -64,11 +63,7 @@ public class ItemMixin {
 		}
 	}
 
-	// Items.<clinit> runs inside Bootstrap.bootStrap(), strictly before any registration event, so
-	// Items.CLOCK's field assignment can't be intercepted there - hence this HEAD injection on useOn
-	// instead. can't build a fresh StandingAndWallBlockItem to delegate to either: every Item
-	// constructor registers an intrusive holder, which would throw at registry freeze. ClockPlacement.place
-	// reproduces the vanilla placement logic directly against the Block instances, no Item involved.
+	// can't hijack Items.CLOCK at bootstrap, so this hooks useOn
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void nekomasfixed$clockPlacesBlock(UseOnContext ctx, CallbackInfoReturnable<InteractionResult> cir) {
 		if ((Object) this != Items.CLOCK) return;

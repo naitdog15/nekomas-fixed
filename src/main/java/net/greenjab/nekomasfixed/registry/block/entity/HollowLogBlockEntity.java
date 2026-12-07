@@ -55,8 +55,6 @@ public class HollowLogBlockEntity extends BlockEntity implements Container {
         }
     }
 
-    // A block that will not encode is written as no key at all, so the log loads back hollow
-    // rather than holding something the renderer cannot draw.
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

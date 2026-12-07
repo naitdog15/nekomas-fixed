@@ -24,8 +24,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.ArrayList;
 import java.util.List;
 
-// carries several potions and releases one lingering cloud per potion on its first hit.
-// it holds no vanilla potion, so AbstractArrowMixin's single-potion branch ignores it.
 public class CustomArrow extends Arrow {
     private static final String TAG_POTIONS = "CustomPotions";
 

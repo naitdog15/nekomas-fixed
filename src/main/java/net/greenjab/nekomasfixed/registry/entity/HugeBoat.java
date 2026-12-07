@@ -21,11 +21,6 @@ public class HugeBoat extends BigBoat {
 		return hasChest()?3:4;
 	}
 
-	/**
-	 * The long hull's seat spacing: 1.6 forward for the helm, then 1.25 back for each seat behind it.
-	 * Super runs first so the rider still picks up the boat's turn delta and rotation clamping; only
-	 * the seat position itself is replaced afterwards.
-	 */
 	@Override
 	protected void positionRider(Entity passenger, Entity.MoveFunction moveFunction) {
 		super.positionRider(passenger, moveFunction);

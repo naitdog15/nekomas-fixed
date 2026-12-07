@@ -9,10 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-// CreativeModeTabEvent doesn't exist in Forge 47.x - a creative tab is an ordinary registry entry
-// on vanilla's Registries.CREATIVE_MODE_TAB key (no ForgeRegistries constant for it).
-// deliberately no BuildCreativeModeTabContentsEvent handler - items missing from these two lists
-// don't get surfaced into vanilla tabs; that's how the mod has always behaved, not a bug to fix.
 public class ItemGroupRegistry {
 
     public static final DeferredRegister<CreativeModeTab> TABS =
@@ -143,6 +139,8 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.HUGE_PALE_OAK_BOAT.get());
                         entries.accept(ItemRegistry.HUGE_BAMBOO_BOAT.get());
 
+                        entries.accept(ItemRegistry.GHOST_PEPPER.get());
+
 
                     }).build());
 
@@ -198,6 +196,10 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_BED.get());
                         entries.accept(ItemRegistry.INDIGO_BED.get());
                         entries.accept(ItemRegistry.MAROON_BED.get());
+                        entries.accept(ItemRegistry.AMBER_BANNER.get());
+                        entries.accept(ItemRegistry.AQUA_BANNER.get());
+                        entries.accept(ItemRegistry.INDIGO_BANNER.get());
+                        entries.accept(ItemRegistry.MAROON_BANNER.get());
 
                         entries.accept(ItemRegistry.AMBER_CANDLE.get());
                         entries.accept(ItemRegistry.AQUA_CANDLE.get());
@@ -242,6 +244,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_DYED_BRUSH.get());
                         entries.accept(ItemRegistry.INDIGO_DYED_BRUSH.get());
                         entries.accept(ItemRegistry.MAROON_DYED_BRUSH.get());
+                        ItemRegistry.FLOWER_CROWNS.values().forEach(crown -> entries.accept(crown.get()));
 
                         entries.accept(ItemRegistry.WHITE_BRICKS.get());
                         entries.accept(ItemRegistry.LIGHT_GRAY_BRICKS.get());

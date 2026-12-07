@@ -17,11 +17,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
 
-/**
- * everything drawn here of its own is a loose PNG under {@code textures/gui/sprites/}, put on
- * screen through {@link LegacySpriteBlit}; the chest-slot outline behind the ingredient row is
- * lifted from {@code textures/gui/container/horse.png}.
- */
 @OnlyIn(Dist.CLIENT)
 public class PyrotechnicsTableScreen extends AbstractContainerScreen<PyrotechnicsMenu> {
 
@@ -53,18 +48,14 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
     private static final List<ResourceLocation> TRAIL_TEXTURES = List.of(
             EMPTY_ICON, DIAMOND);
 
-    /** Ticks a slot icon stays up before the next one in its list, same rate vanilla cycles at. */
     private static final int ICON_CHANGE_TICK_RATE = 30;
 
     private static final ResourceLocation HORSE_INVENTORY_TEXTURE = new ResourceLocation("textures/gui/container/horse.png");
-    /** Where the 90x54 block of chest slots sits in horse.png (directly under the 176x166 window). */
     private static final int HORSE_CHEST_SLOTS_V = 166;
 
-    /** Pattern preview strips: {@link #FRAME_SIZE}-square frames stacked vertically, one per tick. */
     private static final int FRAME_SIZE = 200;
     private static final int PREVIEW_SIZE = 71;
 
-    /** A firework-shape button: its preview strip's name and length, and the item drawn on the button. */
     private record Pattern(String name, int frames, Item icon) {
         ResourceLocation preview() {
             return NekomasFixed.id("container/pyrotechnics/" + this.name);
@@ -179,7 +170,6 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
         LegacySpriteBlit.blitSprite(context, icon, this.leftPos + slot.x, this.topPos + slot.y, 16, 16);
     }
 
-    /** The first button sits on its own above the row; the last two are pushed right by a divider. */
     private int buttonX(int index) {
         if (index == 0) return this.leftPos + 7;
         return this.leftPos + 7 - 14 + index * 14 + (index > 4 ? 6 : 0);
@@ -189,7 +179,6 @@ public class PyrotechnicsTableScreen extends AbstractContainerScreen<Pyrotechnic
         return index == 0 ? this.topPos + 53 : this.topPos + 53 + 19;
     }
 
-    /** Index of the pattern button under the given point, or -1. */
     private int patternAt(double mouseX, double mouseY) {
         for (int index = 0; index < totalPatterns; ++index) {
             double dx = mouseX - buttonX(index);

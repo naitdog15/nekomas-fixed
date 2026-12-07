@@ -1,7 +1,6 @@
 package net.greenjab.nekomasfixed.util;
 
 public class ColorMerger {
-    /** per-channel average of RGB colours; white when none. */
     public static int mix(int... colors) {
         if (colors.length == 0) return 0xFFFFFF;
 

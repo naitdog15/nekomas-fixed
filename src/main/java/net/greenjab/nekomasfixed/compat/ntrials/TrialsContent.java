@@ -8,12 +8,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * unlike Vanilla Backport, New Trials keeps its content in its own namespace - the only real
- * difference from that counterpart class.
- * always check {@code isPresent()} before using a handle; they refill themselves on registry
- * rebuild, so they stay right across a reload or joining a server with a different mod set.
- */
 public final class TrialsContent {
 
     private static final String NAMESPACE = "ntrials";

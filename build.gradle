@@ -1,6 +1,4 @@
-// ForgeGradle 6 does not wire up a refmap on its own, so MixinGradle is applied here: Mixin's
-// annotation processor turns the string-based injector references into SRG names, which is what
-// keeps them resolving in a reobfuscated jar. Refmap name and configs are set in `mixin {}` below.
+// forge needs the refmap built by MixinGradle
 buildscript {
     repositories {
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
@@ -20,7 +18,7 @@ group   = mod_group_id
 base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 jarJar.enable()
-// the -all jar is the one that ships, so it must be reobfuscated (SRG names) like the plain jar
+// reobf the -all jar too
 reobf { jarJar {} }
 
 minecraft {
@@ -52,9 +50,7 @@ sourceSets {
     main { resources { srcDir 'src/generated/resources' } }
     test { java.setSrcDirs([]); resources.setSrcDirs([]) }
 }
-// One explicitly named refmap for sourceSets.main; both configs point at it (see the
-// "refmap" key in nekomasfixed.mixins.json / nekomasfixed.client.mixins.json). MixinGradle also
-// hands the AP the SRG file so the emitted refmap carries production names.
+// one refmap shared by both mixin configs
 mixin {
     add sourceSets.main, 'nekomasfixed.refmap.json'
     config 'nekomasfixed.mixins.json'
@@ -70,14 +66,14 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.5"))
-    // MixinExtras must also be on the runtime classpath and shipped inside the jar —
-    // Forge provides Mixin itself but not MixinExtras, and the @WrapOperation/@Local
-    // mixins fail to apply without it.
+    // forge doesn't ship MixinExtras
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.3.5")) {
         jarJar.ranged(it, "[0.3.5,)")
     }
     implementation fg.deobf("me.shedaniel.cloth:cloth-config-forge:11.1.136")
-    // JEI in the dev runtime only; not shipped or required.
+    // jei dev only
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.20.0.112")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.112")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.20.0.112")
 }
 
@@ -99,8 +95,7 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties sharedReplaceProperties
     filesMatching(['META-INF/mods.toml','pack.mcmeta']) { expand sharedReplaceProperties + [project: project] }
 }
-// The MIT text has to travel with every copy that goes out, so it rides along in the plain
-// jar and in the jarJar 'all' jar that is the one people actually download.
+// ship the license in every jar
 tasks.withType(Jar).configureEach {
     from(rootProject.file('LICENSE'))
 }

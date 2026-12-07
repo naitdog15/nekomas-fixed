@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nekomasfixed:azure_bluet_flower_crown"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_azure_bluet": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:azure_bluet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_azure_bluet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nekomasfixed:azure_bluet_flower_crown"
+    ]
+  }
+}

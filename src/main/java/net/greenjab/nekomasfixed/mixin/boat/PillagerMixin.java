@@ -2,6 +2,7 @@ package net.greenjab.nekomasfixed.mixin.boat;
 
 import net.greenjab.nekomasfixed.network.ServerFlags;
 import net.greenjab.nekomasfixed.compat.vanillabackport.BackportedContent;
+import net.greenjab.nekomasfixed.registry.entity.ai.SpearMeleeGoal;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,17 +16,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Pillager.class)
 public class PillagerMixin {
 
-    // only 10.0F in registerGoals, so it's reached by constant rather than argument since the goal
-    // is an inner class whose constructor carries a hidden outer-instance parameter.
+    // inner class ctor has a hidden outer param, so constant not arg
     @ModifyConstant(method = "registerGoals", constant = @Constant(floatValue = 10.0f))
     private float shootFurther(float distance) {
         return 15;
     }
 
-    // taken as the third constructor arg, not a constant, so it isn't confused with the radius above.
     @ModifyArg(method = "registerGoals", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/goal/RangedCrossbowAttackGoal;<init>(Lnet/minecraft/world/entity/monster/Monster;DF)V"), index = 2)
     private float shootFurther2(float distance) {
         return 12;
+    }
+
+    @Inject(method = "registerGoals", at = @At("TAIL"))
+    private void addSpearGoal(CallbackInfo ci) {
+        Pillager pillager = (Pillager)(Object)this;
+        pillager.goalSelector.addGoal(4, new SpearMeleeGoal(pillager, 1.0));
     }
 
     @Inject(method = "populateDefaultEquipmentSlots", at = @At("HEAD"), cancellable = true)

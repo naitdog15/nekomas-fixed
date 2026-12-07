@@ -8,11 +8,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.ContainerData;
 
-/**
- * mechanically a furnace - one input, one fuel, one output, matched off RecipeRegistry.KILN - so
- * this just hands AbstractFurnaceMenu its own recipe type and recipe-book type. see
- * {@link ModRecipeBookType} for why the book type can't be the furnace's.
- */
 public class KilnMenu extends AbstractFurnaceMenu {
 
     public KilnMenu(final int containerId, final Inventory inventory) {

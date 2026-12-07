@@ -19,7 +19,7 @@ public final class GlintColors {
         int lowest = Math.min(r, Math.min(g, b));
 
         int usedFloor = (peak - lowest < GRAY_SPREAD) ? grayFloor : floor;
-        // Pure black has no hue to keep, so return a plain gray at the floor
+        // pure black has no hue, so plain gray at the floor
         if (peak == 0) {
             return 0xFF000000 | usedFloor << 16 | usedFloor << 8 | usedFloor;
         }

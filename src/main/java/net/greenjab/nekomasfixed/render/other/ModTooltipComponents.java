@@ -8,10 +8,7 @@ import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEv
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-// ClientTooltipComponent.create() is a static interface method Forge patches to consult
-// ClientTooltipComponentManager, filled from this event - without an entry here, create() throws
-// IllegalArgumentException the first time an item hands back one of these payloads.
-// lookup is by exact class (both payloads are final records); Dist.CLIENT keeps this off a dedicated server
+// forge needs an entry here or create() throws
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ModTooltipComponents {
 

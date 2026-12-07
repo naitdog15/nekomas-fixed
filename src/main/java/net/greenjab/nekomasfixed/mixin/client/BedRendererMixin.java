@@ -18,9 +18,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-// the four added colours share a dye slot with a vanilla one, so the block (not the colour) tells
-// them apart. the inventory icon uses a shared block entity that keeps a plain red bed's state,
-// so item icons are left alone.
+// added colours share a dye slot; item icons left alone
 @Mixin(BedRenderer.class)
 public class BedRendererMixin {
 

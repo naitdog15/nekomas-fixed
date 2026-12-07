@@ -62,7 +62,6 @@ public class SoupCauldronBlockEntity extends BlockEntity implements LidBlockEnti
         return true;
     }
 
-    /** Two potions are the same item but a different brew, so they are allowed to stack up in the pot. */
     private static boolean hasPotionContents(ItemStack stack) {
         return PotionUtils.getPotion(stack) != Potions.EMPTY || !PotionUtils.getCustomEffects(stack).isEmpty();
     }
@@ -74,7 +73,6 @@ public class SoupCauldronBlockEntity extends BlockEntity implements LidBlockEnti
         ItemStack removed = inputs.remove(inputs.size() - 1);
         if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-            // Emptied of ingredients it is no longer a soup cauldron, just a cauldron of water.
             if (inputs.isEmpty()) {
                 level.setBlockAndUpdate(worldPosition, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
             }
@@ -82,7 +80,6 @@ public class SoupCauldronBlockEntity extends BlockEntity implements LidBlockEnti
         return removed;
     }
 
-    // a failed ingredient encode writes no list at all rather than a partial one, so the pot loads back empty
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

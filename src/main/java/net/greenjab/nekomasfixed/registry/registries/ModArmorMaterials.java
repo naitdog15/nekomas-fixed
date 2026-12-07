@@ -10,17 +10,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.EnumMap;
 import java.util.Map;
 
-// no .humanoidArmor(...) or COPPER constant on ArmorMaterials here (both 1.20.5+) - on 1.20.1 an
-// armor item is just new ArmorItem(ArmorMaterial, Type, Properties) and ArmorMaterial is a plain
-// interface with no mod-registry of its own. COPPER is the one genuinely new tier this mod adds.
-// numbers below are provisional - eyeballed between IRON and GOLD, not play-tested.
 public final class ModArmorMaterials {
     private ModArmorMaterials() {
     }
 
     public static final ArmorMaterial COPPER = new ArmorMaterial() {
-        // same per-slot base-health table vanilla's ArmorMaterials uses internally, times a
-        // multiplier placed between IRON (15) and GOLD (7)
         private final Map<ArmorItem.Type, Integer> baseDurability = new EnumMap<>(Map.of(
                 ArmorItem.Type.BOOTS, 13,
                 ArmorItem.Type.LEGGINGS, 15,

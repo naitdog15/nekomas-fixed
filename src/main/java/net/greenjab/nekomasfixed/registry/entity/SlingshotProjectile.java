@@ -109,11 +109,6 @@ public class SlingshotProjectile extends ThrowableItemProjectile {
         }
     }
 
-    /**
-     * Punch is read off the slingshot that fired the shot and applied the way an arrow applies it:
-     * the horizontal travel direction scaled by level, 0.6 and the target's knockback resistance,
-     * plus the same small upward nudge.
-     */
     protected void knockback(LivingEntity target) {
         double d = this.weapon.isEmpty() ? 0.0 : NekomasFixed.enchantLevel(this.weapon, "punch");
         if (d > 0.0) {
@@ -135,11 +130,6 @@ public class SlingshotProjectile extends ThrowableItemProjectile {
         return damage;
     }
 
-    /**
-     * Copper nuggets and resin clumps are not part of this version on their own; they only exist
-     * while another mod supplies them. Asking by name keeps the rounds working when they are around
-     * and costs nothing when they are not.
-     */
     private static boolean isBackportedRound(Item item, RegistryObject<Item> round) {
         return NekomasFixedConfig.BACKPORTED_SLINGSHOT_AMMO.get() && round.isPresent() && item == round.get();
     }

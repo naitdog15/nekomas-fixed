@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    {
+      "id": "minecraft:bundle",
+      "required": false
+    },
     "nekomasfixed:amber_bundle",
     "nekomasfixed:aqua_bundle",
     "nekomasfixed:indigo_bundle",

@@ -7,7 +7,6 @@ import net.minecraft.util.GsonHelper;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
 
-/** Recipe condition backed by a config switch; unknown options fail open. */
 public final class RecipeConfigCondition implements ICondition {
     public static final ResourceLocation NAME = NekomasFixed.id("config");
 

@@ -66,7 +66,6 @@ public class EndermanHeadBlockEntity extends BlockEntity {
 		int max = 0;
 		for (int i = 0; i < playerManager.getPlayers().size(); i++) {
 			ServerPlayer SPE = playerManager.getPlayers().get(i);
-			// A carved pumpkin hides the stare, exactly as it does from a live enderman.
 			if (SPE.getItemBySlot(EquipmentSlot.HEAD).is(Items.CARVED_PUMPKIN)) continue;
 			if (SPE.isSpectator()) continue;
 			if (SPE.level().dimension() == levelKey) {

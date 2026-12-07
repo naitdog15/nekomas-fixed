@@ -16,12 +16,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-/** {@link #SERIALIZER} is registered under the id "kilning" - must not change or every kiln recipe
- * file stops parsing. Recipe book tab sorting lives in screen/KilnRecipeBookClient.java, not here. */
 public class KilnRecipe extends AbstractCookingRecipe {
 
-    /** can't reuse vanilla's SimpleCookingSerializer directly - its CookieBaker factory interface
-     * is package-private, so {@code new SimpleCookingSerializer<>(KilnRecipe::new, 100)} won't resolve here. */
     public static final RecipeSerializer<KilnRecipe> SERIALIZER = new Serializer();
 
     public KilnRecipe(ResourceLocation id, String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
@@ -47,7 +43,6 @@ public class KilnRecipe extends AbstractCookingRecipe {
     }
 
     public static class Serializer implements RecipeSerializer<KilnRecipe> {
-        /** Every shipped kiln recipe states its own cookingtime; this only covers ones that omit it. */
         private static final int DEFAULT_COOKING_TIME = 100;
 
         @Override
@@ -64,7 +59,6 @@ public class KilnRecipe extends AbstractCookingRecipe {
             }
             ItemStack result;
             if (json.get("result").isJsonObject()) {
-                // Forge's count-carrying result object, which every shipped kiln recipe uses
                 result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
             } else {
                 String resultId = GsonHelper.getAsString(json, "result");

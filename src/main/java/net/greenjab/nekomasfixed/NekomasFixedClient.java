@@ -14,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -21,34 +22,37 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 import javax.annotation.Nullable;
 
-/**
- * this file's only remaining job is block-color registration - everything else that used to live
- * here now self-registers elsewhere (renderer/model registries under {@code registries/**}, four
- * {@code Material} constants, {@code ClientSyncHandler.init()} folded into the SimpleChannel
- * construction, {@code MenuScreens.register(...)} in {@code ScreenRegistration}).
- * the null-level branch below is the old separate "color(state)" case; {@link BlockColor#getColor}
- * collapses both onto one method.
- */
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class NekomasFixedClient {
+    public static final ResourceLocation SLINGSHOT_PULLING = NekomasFixed.id("item/slingshot_pulling");
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemProperties.register(ItemRegistry.WILDFIRE_SHIELD.get(), NekomasFixed.id("blocking"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
-            // vanilla registers "throwing" for Items.TRIDENT only; the charge-up model swap needs it on ours too
+            // vanilla registers "throwing" for the trident only
             ItemProperties.register(ItemRegistry.WILDFIRE_TRIDENT.get(), NekomasFixed.id("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
-            // vanilla registers "filled" for Items.BUNDLE only; the empty/filled model swap needs it on the four extra colours too
+            // vanilla registers "filled" for the bundle only
             for (Item bundle : new Item[]{ItemRegistry.AMBER_BUNDLE.get(), ItemRegistry.AQUA_BUNDLE.get(),
                     ItemRegistry.INDIGO_BUNDLE.get(), ItemRegistry.MAROON_BUNDLE.get()}) {
                 ItemProperties.register(bundle, new ResourceLocation("filled"),
                         (stack, level, entity, seed) -> BundleItem.getFullnessDisplay(stack));
             }
+            ItemProperties.register(ItemRegistry.SLINGSHOT.get(), new ResourceLocation("pulling"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            ItemProperties.register(ItemRegistry.SLINGSHOT.get(), new ResourceLocation("pull"),
+                    (stack, level, entity, seed) -> entity != null && entity.getUseItem() == stack
+                            ? (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 10.0F : 0.0F);
             ItemProperties.register(ItemRegistry.QUIVER.get(), new ResourceLocation("filled"),
                     (stack, level, entity, seed) -> net.greenjab.nekomasfixed.registry.item.quiver.QuiverItem.getFullness(stack));
         });
+    }
+
+    @SubscribeEvent
+    public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
+        event.register(SLINGSHOT_PULLING);
     }
 
     @SubscribeEvent

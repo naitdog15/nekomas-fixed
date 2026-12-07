@@ -14,10 +14,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 
-// canEnchant (anvil) and canApplyAtEnchantingTable (table) run the same test but need separate
-// injectors since canApplyAtEnchantingTable is Forge's own addition and keeps its plain name in
-// every environment, so it's matched with remap = false instead of a vanilla method's remapped name.
-// enchantments are recognised by translation key, the only per-enchantment string exposed here.
 @Mixin(Enchantment.class)
 public class EnchantmentMixin {
 

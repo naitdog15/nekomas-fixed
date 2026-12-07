@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-// renderFlame is shared by every entity and pulls ModelBakery.FIRE_0/FIRE_1 statically, so the swap
-// is keyed on whether the burning entity is a wildfire with its soul flame lit.
+// renderFlame is shared by all entities; FIRE_0/1 are static
 @Mixin(EntityRenderDispatcher.class)
 public class FlameFeatureRendererMixin {
 

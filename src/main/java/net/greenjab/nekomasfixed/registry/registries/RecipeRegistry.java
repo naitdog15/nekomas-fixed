@@ -13,9 +13,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-// serializer id "kilning" must be preserved or every kiln recipe file fails to parse
-// KILN_SERIALIZER's instance lives on KilnRecipe.java - vanilla's SimpleCookingSerializer isn't
-// reusable from another package, its factory interface is package-private
+// id 'kilning' must not change or kiln recipes stop parsing
 public class RecipeRegistry {
 
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =

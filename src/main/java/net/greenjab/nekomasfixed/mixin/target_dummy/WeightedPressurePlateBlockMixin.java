@@ -18,8 +18,7 @@ public class WeightedPressurePlateBlockMixin {
 
     @Inject(method="getSignalStrength", at = @At( value = "HEAD"), cancellable = true)
     private void TargetDummyOutput(Level level, BlockPos pos, CallbackInfoReturnable<Integer> cir) {
-        // 14 wide centered (1..15 sixteenths) and 4 tall (0..4 sixteenths), expressed directly as
-        // fractions of a block rather than as sixteenths-mistaken-for-blocks.
+        // 1..15 wide, 0..4 tall, in sixteenths as block fractions
         AABB box = new AABB(1.0 / 16.0, 0.0, 1.0 / 16.0, 15.0 / 16.0, 4.0 / 16.0, 15.0 / 16.0).move(pos);
         List<TargetDummy> list = level.getEntitiesOfClass(TargetDummy.class, box, EntitySelector.ENTITY_STILL_ALIVE);
         if (!list.isEmpty()) {

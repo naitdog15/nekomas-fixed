@@ -41,15 +41,12 @@ public class RedstoneStrikerItem extends FlintAndSteelItem {
             if (!level.isClientSide()) STRUCK_WIRES.put(Gpos, level.getGameTime() + (player.isShiftKeyDown() ? 1 : 16));
         } else if (!level.isClientSide()) STRUCK_WIRES.put(Gpos, level.getGameTime() + 16);
         if (state.is(Blocks.OBSERVER) && level instanceof ServerLevel serverLevel && state.getBlock() instanceof ObserverBlock observerBlock) {
-            // startSignal is private on ObserverBlock, so nudge it the same way it nudges itself: schedule its pulse if one isn't already queued
             if (!serverLevel.getBlockTicks().hasScheduledTick(pos, observerBlock)) {
                 serverLevel.scheduleTick(pos, observerBlock, 2);
             }
         }
         state.neighborChanged(level, pos, Blocks.AIR, pos, false);
-        // a diode has no wire to strike, so it is switched on outright; the expiry nudge in ServerLevelMixin
-        // makes it re-check its input and fall back off. server only, and not a locked repeater - it ignores
-        // that nudge and would stay on
+        // the expiry nudge makes it re-check its input and fall off
         if (level instanceof ServerLevel) {
             if (state.is(Blocks.REPEATER) && !state.getValue(RepeaterBlock.LOCKED))
                 level.setBlock(pos, state.setValue(RepeaterBlock.POWERED, true), 3);

@@ -47,7 +47,6 @@ import java.util.List;
 
 public class TermitehiveBlock extends BaseEntityBlock {
     public static IntegerProperty TERMITES = IntegerProperty.create("termites", 0, 2);
-    /** BlockItem reads placement overrides out of this tag, so a picked hive keeps its count. */
     private static final String BLOCK_STATE_TAG = "BlockStateTag";
 
     public TermitehiveBlock(Properties settings) {
@@ -60,7 +59,6 @@ public class TermitehiveBlock extends BaseEntityBlock {
         builder.add(TERMITES);
     }
 
-    /** The hive is a plain baked model; the block entity only tracks the colony. */
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -144,8 +142,7 @@ public class TermitehiveBlock extends BaseEntityBlock {
         return new TermitehiveBlockEntity(pos, state);
     }
 
-    // goes in one termite at a time via addTermite - marking the hive dirty is what makes it swarm,
-    // so loading a saved tag into it would eject everything just given back. server-only, empty-hive-only.
+    // a loaded tag would eject the swarm, addTermite only
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
         super.setPlacedBy(level, pos, state, placer, itemStack);
@@ -160,7 +157,6 @@ public class TermitehiveBlock extends BaseEntityBlock {
     public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
         if (!level.isClientSide() && blockEntity instanceof TermitehiveBlockEntity termitehiveBlockEntity) {
-            // silk touch is what keeps the colony inside, same as a bee nest
             if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) == 0) {
                 termitehiveBlockEntity.angerTermites(TermitehiveBlockEntity.TermiteState.EMERGENCY);
                 level.updateNeighbourForOutputSignal(pos, this);

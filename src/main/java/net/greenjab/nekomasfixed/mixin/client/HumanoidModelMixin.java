@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static net.minecraft.client.model.HumanoidModel.ArmPose.BOW_AND_ARROW;
 
-// both arm poses are replaced outright, resolved against the entity's main arm the same way
-// vanilla's own dominant-hand logic does.
 @Mixin(HumanoidModel.class)
 public class HumanoidModelMixin<T extends LivingEntity> {
 

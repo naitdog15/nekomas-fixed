@@ -15,7 +15,7 @@
       "item": "minecraft:cookie"
     },
     "E": {
-      "tag": "minecraft:eggs"
+      "tag": "forge:eggs"
     }
   },
   "pattern": [

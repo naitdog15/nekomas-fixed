@@ -4,8 +4,6 @@ import net.greenjab.nekomasfixed.NekomasFixed;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
 
-/** vanilla's chests.json atlas definition lists the whole textures/entity/chest directory of every
- * namespace, so these PNGs join the chest sheet just by being there - nothing to stitch by hand. */
 public class TextureRegistry {
 
     public static final Material CLAM_MATERIAL = chestMaterial("clam");

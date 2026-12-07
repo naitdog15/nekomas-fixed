@@ -31,12 +31,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// 1.20.1: no split useItemOn(...) — retargeted onto combined use(state, level, pos, player, hand,
-// hitResult); item comes from player.getItemInHand(hand).
-// 1.20.1: no DataComponents.INSTRUMENT/InstrumentComponent (1.20.5+) — instrument id read off the
-// stack's "instrument" NBT string tag instead, resolved to a ResourceKey<Instrument>.
-// GoatHornType.fromInstrument needed a ResourceKey<Instrument> overload since it no longer gets an
-// InstrumentComponent to unwrap.
 @Mixin(BlockBehaviour.class)
 public class BlockBehaviourMixin {
 

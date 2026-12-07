@@ -17,15 +17,12 @@ import net.minecraftforge.common.ToolActions;
 
 import java.util.function.Consumer;
 
-// blocking is plain ShieldItem; only the burn-back is custom and lives in the damage pipeline.
-// that hook only fires for melee - a blocked projectile still costs durability but never burns its shooter
 public class WildfireShieldItem extends ShieldItem {
 
     public WildfireShieldItem(Item.Properties settings) {
         super(settings);
     }
 
-    /** Netherite mends it. An ordinary shield takes planks; this one does not. */
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) {
         return ingredient.is(Items.NETHERITE_INGOT);
@@ -39,7 +36,6 @@ public class WildfireShieldItem extends ShieldItem {
         return super.canPerformAction(stack, toolAction);
     }
 
-    // checked live at use-time, so toggling this config takes effect immediately
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         if (!ServerFlags.wildfireShieldBlocking()) {

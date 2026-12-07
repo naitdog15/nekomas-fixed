@@ -7,13 +7,12 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.util.Optional;
 
-/** init() is called from the mod constructor, not FMLCommonSetupEvent - channel construction must
- * complete before NetworkRegistry.lock(). */
+// from the mod constructor: channels must be built before NetworkRegistry.lock()
 public final class SyncHandler {
     private SyncHandler() {
     }
 
-    /** Bump this - and only this - if either payload's wire contract or this message set changes. */
+    // bump on any wire change to either payload
     private static final String PROTOCOL = "5";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder

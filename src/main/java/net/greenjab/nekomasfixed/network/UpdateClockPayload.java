@@ -8,13 +8,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/**
- * Frozen wire contract: x, y, z, timer as VarInt, then hasBell, showsTime as boolean. Do not
- * reorder, retype, add or remove a field without also bumping {@link SyncHandler}'s PROTOCOL.
- * <p>
- * Plain final class, not a record: {@code SimpleChannel#registerMessage} needs an instance encode
- * method reference and a static decode factory reference.
- */
+// frozen wire format: bump SyncHandler.PROTOCOL on any change
 public final class UpdateClockPayload {
     private final int x;
     private final int y;
@@ -70,14 +64,7 @@ public final class UpdateClockPayload {
                 buf.readVarInt(), buf.readBoolean(), buf.readBoolean());
     }
 
-    /**
-     * FROZEN HANDLER SIGNATURE - do not simplify to a bare method reference. An earlier draft used
-     * {@code DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientSyncHandler::apply)}, which supplies
-     * no decoded message and silently drops every packet. The payload must be captured as {@code this}
-     * inside the enqueued closure, and the outer {@code () -> () -> ...} double lambda keeps the
-     * {@code @OnlyIn(Dist.CLIENT)} {@link ClientSyncHandler} reference out of classes the dedicated
-     * server verifies. {@code setPacketHandled(true)} must stay unconditional and outside the closure.
-     */
+    // do not simplify to a bare method ref: it drops every packet
     public void handle(Supplier<NetworkEvent.Context> ctxSupplier) {
         NetworkEvent.Context ctx = ctxSupplier.get();
         ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSyncHandler.apply(this)));

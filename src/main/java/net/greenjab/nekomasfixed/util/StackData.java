@@ -23,15 +23,6 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * all item data lives in one sub-compound of the stack tag, read/written only through this class.
- * reserved keys: stored_time, combo_multiplier, clam_state, animal, termites, armor_glint, quiver, tipped_potions, ingredients (declared
- * on SpecialSoupItem) - don't claim a name here without adding it to this list.
- * no packet needed - the stack tag already syncs to the client as part of the stack itself.
- * never-write-defaults: a value equal to its default is pruned, not written, so an emptied stack
- * stays byte-identical to a fresh one and still stacks. prefer writeOrRemove (or the typed pairs
- * below, which all use it) over the bare write for anything with a meaningful default.
- */
 public final class StackData {
     private StackData() {
     }
@@ -68,20 +59,12 @@ public final class StackData {
 
     private static final Codec<List<String>> NAME_LIST_CODEC = Codec.STRING.listOf();
 
-    // generic core - any consumer may call these directly with its own codec, as SpecialSoupItem
-    // does for the stew's ingredient list.
 
-    /** true when {@code key} is present on this stack, without decoding it. */
     public static boolean contains(ItemStack stack, String key) {
         CompoundTag root = stack.getTagElement(ROOT);
         return root != null && root.contains(key);
     }
 
-    /**
-     * uses resultOrPartial rather than result().orElse(fallback): the latter turns malformed or
-     * version-incompatible data into an apparently valid default with no log line. this logs the
-     * decoder's error and still yields a partial value when one exists.
-     */
     public static <T> T read(ItemStack stack, String key, Codec<T> codec, T fallback) {
         CompoundTag root = stack.getTagElement(ROOT);
         if (root == null || !root.contains(key)) {
@@ -92,11 +75,6 @@ public final class StackData {
                 .orElse(fallback);
     }
 
-    /**
-     * on encode failure the key is removed and false returned, rather than leaving the previous
-     * value in place - a caller that believes it wrote a new value must not read back the stale one.
-     * a partial encode counts as a failure too.
-     */
     public static <T> boolean write(ItemStack stack, String key, Codec<T> codec, T value) {
         DataResult<Tag> encoded = codec.encodeStart(NbtOps.INSTANCE, value);
         Optional<Tag> tag = encoded.result();
@@ -110,7 +88,6 @@ public final class StackData {
         return true;
     }
 
-    /** the never-write-defaults rule, generically. */
     public static <T> boolean writeOrRemove(ItemStack stack, String key, Codec<T> codec, T value, T defaultValue) {
         if (Objects.equals(value, defaultValue)) {
             remove(stack, key);
@@ -119,10 +96,6 @@ public final class StackData {
         return write(stack, key, codec, value);
     }
 
-    /**
-     * prunes the sub-compound and then the stack tag once each is empty - a leftover empty tag
-     * isn't equal to no tag, so a stack that kept one wouldn't stack with a fresh one.
-     */
     public static void remove(ItemStack stack, String key) {
         CompoundTag root = stack.getTagElement(ROOT);
         if (root == null) {
@@ -134,8 +107,6 @@ public final class StackData {
         }
     }
 
-    // typed pairs - each is read/writeOrRemove against the component's own default, so a caller
-    // never has to remember to prune.
 
     public static StoredTimeComponent readStoredTime(ItemStack stack) {
         return read(stack, KEY_STORED_TIME, StoredTimeComponent.CODEC, new StoredTimeComponent(0));
@@ -153,7 +124,6 @@ public final class StackData {
         return writeOrRemove(stack, KEY_COMBO_MULTIPLIER, ComboComponent.CODEC, value, new ComboComponent(0));
     }
 
-    /** 0 closed, 1 open, 2 open with a pearl. anything else decodes back to 0. */
     public static int readClamState(ItemStack stack) {
         return read(stack, KEY_CLAM_STATE, CLAM_STATE_CODEC, 0);
     }
@@ -178,7 +148,6 @@ public final class StackData {
         return writeOrRemove(stack, KEY_TERMITES, TermitesComponent.CODEC, value, TermitesComponent.DEFAULT);
     }
 
-    /** arrow stacks held by a quiver, newest first. */
     public static List<ItemStack> readQuiver(ItemStack stack) {
         return read(stack, KEY_QUIVER, STACK_LIST_CODEC, List.of());
     }
@@ -187,7 +156,6 @@ public final class StackData {
         return writeOrRemove(stack, KEY_QUIVER, STACK_LIST_CODEC, value, List.of());
     }
 
-    /** potions baked into a custom tipped arrow, in crafting-slot order; unknown ids are skipped. */
     public static List<Potion> readTippedPotions(ItemStack stack) {
         List<Potion> out = new ArrayList<>();
         for (String name : read(stack, KEY_TIPPED_POTIONS, NAME_LIST_CODEC, List.of())) {

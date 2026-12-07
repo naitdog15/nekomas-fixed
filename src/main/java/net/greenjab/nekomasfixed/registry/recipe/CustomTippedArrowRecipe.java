@@ -20,9 +20,6 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-// one arrow stack plus any number of effect potions; the whole arrow stack converts, each potion
-// is spent for a glass bottle. getRemainingItems empties the arrow slot itself so ResultSlot.onTake
-// doesn't also remove one from it.
 public class CustomTippedArrowRecipe extends CustomRecipe {
 
     public CustomTippedArrowRecipe(ResourceLocation id, CraftingBookCategory category) {

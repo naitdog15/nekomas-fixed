@@ -34,8 +34,6 @@ import java.util.function.Consumer;
 import static net.minecraft.data.recipes.ShapedRecipeBuilder.shaped;
 import static net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless;
 
-/** 1.20.1's RecipeProvider only takes a PackOutput, and buildRecipes hands its results to a plain
- * {@code Consumer<FinishedRecipe>}; shaped/shapeless aren't inherited here, they're static-imported. */
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output);
@@ -124,7 +122,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 Pair.of(Items.DARK_OAK_PLANKS, ItemRegistry.HOLLOW_DARK_OAK_LOG.get()),
                 Pair.of(Items.MANGROVE_PLANKS, ItemRegistry.HOLLOW_MANGROVE_LOG.get()),
                 Pair.of(Items.CHERRY_PLANKS, ItemRegistry.HOLLOW_CHERRY_LOG.get()),
-                // Items.PALE_OAK_PLANKS dropped: Pale Garden wood doesn't exist on 1.20.1.
                 Pair.of(Items.BAMBOO_PLANKS, ItemRegistry.HOLLOW_BAMBOO_BLOCK.get()),
                 Pair.of(Items.CRIMSON_PLANKS, ItemRegistry.HOLLOW_CRIMSON_STEM.get()),
                 Pair.of(Items.WARPED_PLANKS, ItemRegistry.HOLLOW_WARPED_STEM.get()));
@@ -159,9 +156,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(inside), has(inside));
     }
 
-    // vanilla's colorBlockWithDye hardcodes BUILDING_BLOCKS; the carpet call site here needs
-    // DECORATIONS, so this opens the category up as a parameter instead.
-    // the stock stonecutterResultFromBase names its recipes in the minecraft namespace, so the same recipe is built here under ours
     private static void stonecutting(Consumer<FinishedRecipe> output, RecipeCategory category, ItemLike result, ItemLike material, int count) {
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), category, result, count)
                 .unlockedBy(getHasName(material), has(material))

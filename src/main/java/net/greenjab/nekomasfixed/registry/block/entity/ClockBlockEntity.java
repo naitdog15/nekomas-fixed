@@ -42,8 +42,6 @@ public class ClockBlockEntity extends BlockEntity {
 		this(BlockEntityTypeRegistry.CLOCK_BLOCK_ENTITY.get(), pos, state);
 	}
 
-	// guarded on key presence: this also runs against the empty tag of a block-entity update packet
-	// (client is fed by UpdateClockPayload instead), and an unguarded getInt would reset the alarm every time
 	@Override
 	public void load(CompoundTag tag) {
 		super.load(tag);

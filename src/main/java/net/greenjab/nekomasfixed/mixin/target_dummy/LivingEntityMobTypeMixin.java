@@ -8,8 +8,7 @@ import net.minecraft.world.entity.MobType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-// enchantment damage bonus is worked out from mob type alone (it never sees the entity itself), so
-// the undead flag for a zombie-dressed dummy has to be answered here.
+// no entity here, so dummy undead flag answered here
 @Mixin(LivingEntity.class)
 public class LivingEntityMobTypeMixin {
 

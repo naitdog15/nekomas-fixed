@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.BedItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BundleItem;
@@ -37,21 +38,12 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.EnumMap;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/**
- * Every register(...) overload below defers cross-references and id lookups into the supplier
- * Forge invokes at RegisterEvent&lt;Item&gt; time - see BlockRegistry's "never .get() in a field
- * initializer" trap. RegistryObject.getId() is used instead wherever an id is needed eagerly,
- * since it never throws pre-registration.
- * <p>
- * No .component(...) calls below: 1.20.1 predates the 1.20.5+ data-component system entirely. This
- * mod's own components already default via StackData; vanilla components with no Properties
- * substitute here live on the item class instead, or the gap is noted at the registration it affects.
- */
 public class ItemRegistry {
 
     public static final DeferredRegister<Item> ITEMS =
@@ -64,8 +56,6 @@ public class ItemRegistry {
     public static final RegistryObject<Item> PEARL = register("pearl");
     public static final RegistryObject<Item> PEARL_BLOCK = register(BlockRegistry.PEARL_BLOCK);
 
-    // no baked-on animal default needed - StackData.readAnimal already returns
-    // AnimalComponent.DEFAULT when nothing is stored on the stack's NBT
     public static final RegistryObject<Item> NAUTILUS_BLOCK = register(BlockRegistry.NAUTILUS_BLOCK, new Item.Properties().stacksTo(1));
     public static final RegistryObject<Item> ZOMBIE_NAUTILUS_BLOCK = register(BlockRegistry.ZOMBIE_NAUTILUS_BLOCK, new Item.Properties().stacksTo(1));
     public static final RegistryObject<Item> CORAL_NAUTILUS_BLOCK = register(BlockRegistry.CORAL_NAUTILUS_BLOCK, new Item.Properties().stacksTo(1));
@@ -74,9 +64,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> KILN = register(BlockRegistry.KILN);
     public static final RegistryObject<Item> PYROTECHNICS_TABLE = register(BlockRegistry.PYROTECHNICS_TABLE);
     public static final RegistryObject<Item> CORRUPTED_BEACON = register(BlockRegistry.CORRUPTED_BEACON);
-    // factory reads WALL_ENDERMAN_HEAD.get(), so single-lambda form is required (BlockRegistry javadoc).
-    // no waypoint hide-attribute on 1.20.1; wearing it works via AbstractEndermanHeadBlock
-    // implementing Equipable, same as vanilla skulls
+    // factory reads WALL_ENDERMAN_HEAD.get(), keep the single-lambda form
     public static final RegistryObject<Item> ENDERMAN_HEAD = register(BlockRegistry.ENDERMAN_HEAD,
             (block, settings) -> new StandingAndWallBlockItem(block, BlockRegistry.WALL_ENDERMAN_HEAD.get(), settings, Direction.DOWN),
             new Item.Properties().rarity(Rarity.UNCOMMON));
@@ -84,16 +72,10 @@ public class ItemRegistry {
     public static final RegistryObject<Item> GLOW_TORCH = register(BlockRegistry.GLOW_TORCH,
             (block, settings) -> new StandingAndWallBlockItem(block, BlockRegistry.GLOW_WALL_TORCH.get(), settings, Direction.DOWN));
     public static final RegistryObject<Item> TARGET_DUMMY = register("target_dummy", TargetDummyItem::new, new Item.Properties().stacksTo(1));
-    // ArmorMaterials.TURTLE already carries real defense for all four slots on 1.20.1 (not just
-    // the helmet), so plain ArmorItem construction is enough - no .humanoidArmor() (1.20.5+) needed
     public static final RegistryObject<Item> TURTLE_CHESTPLATE = register("turtle_chestplate", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.CHESTPLATE, settings), new Item.Properties());
     public static final RegistryObject<Item> TURTLE_LEGGINGS = register("turtle_leggings", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.LEGGINGS, settings), new Item.Properties());
     public static final RegistryObject<Item> TURTLE_BOOTS = register("turtle_boots", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.BOOTS, settings), new Item.Properties());
 
-    // colors sampled from each mob's own texture (background = most frequent opaque color,
-    // highlight = most frequent color >=60 RGB distance from it). ForgeSpawnEggItem, not vanilla
-    // SpawnEggItem (which indexes a static BY_ID map before modded EntityTypes exist) - takes the
-    // RegistryObject directly, no .get() needed here
     public static final RegistryObject<Item> MOOBLOOM_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.MOOBLOOM, "moobloom", 0xBF2529, 0x70922D);
     public static final RegistryObject<Item> DRENCHED_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.DRENCHED, "drenched", 0x817F65, 0xBAAC9A);
     public static final RegistryObject<Item> RIME_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.RIME, "rime", 0x527D7E, 0x108C9B);
@@ -101,10 +83,6 @@ public class ItemRegistry {
     public static final RegistryObject<Item> ANCHOR = register("anchor", AnchorItem::new, ModItemSettings.anchor(AnchorItem.DAMAGE, AnchorItem.SPEED));
     public static final RegistryObject<Item> SUSPICIOUS_SPIDER_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.SUSPICIOUS_SPIDER, "suspicious_spider", 0x322B26, 0x605448);
     public static final RegistryObject<Item> WILDFIRE_SPAWN_EGG = registerSpawnEgg(EntityTypeRegistry.WILDFIRE, "wildfire", 0x5F0201, 0xFFF847);
-    // SmithingTemplateItem on 1.20.1 has no Properties-taking constructor (bakes its own new
-    // Properties()), so rarity/fire-resistance are lost below; the extra Component arg is an unused
-    // "upgrade description" line. Icon ids are block-atlas sprites (Slot#getNoItemIcon +
-    // InventoryMenu.BLOCK_ATLAS), matching vanilla's ingot icon.
     public static final RegistryObject<Item> NETHER_HEART = register(
             "nether_heart", () -> new SmithingTemplateItem(
                     Component.translatable(
@@ -119,16 +97,10 @@ public class ItemRegistry {
                     List.of(NekomasFixed.id("container/slot/trident"), NekomasFixed.id("container/slot/shield")),
                     List.of(ResourceLocation.withDefaultNamespace("item/empty_slot_ingot")))
     );
-    // attribute modifiers are item-class overrides here, not Properties.attributes() (1.20.5+) -
-    // see WildfireTridentItem#getDefaultAttributeModifiers
     public static final RegistryObject<Item> WILDFIRE_TRIDENT = register("wildfire_trident", WildfireTridentItem::new, new Item.Properties()
             .rarity(Rarity.RARE).durability(1000).fireResistant());
-    // no .equippableUnswappable(OFFHAND) needed - ShieldItem already implements Equipable and
-    // reports OFFHAND. BLOCKS_ATTACKS/BREAK_SOUND config is 1.21.2+ with no 1.20.1 equivalent;
-    // WildfireShieldItem keeps plain ShieldItem blocking instead.
     public static final RegistryObject<Item> WILDFIRE_SHIELD = register("wildfire_shield", WildfireShieldItem::new,
             new Item.Properties().rarity(Rarity.RARE).durability(336).fireResistant());
-    // The trim pattern this template applies is data/nekomasfixed/trim_pattern/jewel.json.
     public static final RegistryObject<Item> JEWEL_ARMOR_TRIM_SMITHING_TEMPLATE = register("jewel_armor_trim_smithing_template",
             () -> SmithingTemplateItem.createArmorTrimTemplate(NekomasFixed.id("jewel")));
 
@@ -138,16 +110,12 @@ public class ItemRegistry {
                     .withStyle(ChatFormatting.BLUE), Component.nullToEmpty(""), Component.nullToEmpty(""), Component.nullToEmpty(""),
                     List.of(NekomasFixed.id("container/slot/helmet")),
                     List.of(NekomasFixed.id("container/slot/nether_heart"))));
-    // equip sound and render layer come from ArmorMaterial/EquipmentLayerRendererMixin, nothing
-    // declared here. COPPER is this mod's own tier - see ModArmorMaterials, numbers still provisional.
     public static final RegistryObject<Item> COPPER_CROWN = register("copper_crown", settings -> new ArmorItem(ModArmorMaterials.COPPER, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> IRON_CROWN = register("iron_crown", settings -> new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> GOLDEN_CROWN = register("golden_crown", settings -> new ArmorItem(ArmorMaterials.GOLD, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> DIAMOND_CROWN = register("diamond_crown", settings -> new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> NETHERITE_CROWN = register("netherite_crown", settings -> new ArmorItem(ArmorMaterials.NETHERITE, ArmorItem.Type.HELMET, settings), new Item.Properties().fireResistant());
 
-    // goat horn helmets: plain ArmorItems like the crowns. no chainmail tier (removed upstream).
-    // worn art is upstream's 32x32 equipment sheet, not a 1.20.1 armour layer, so no render branch yet.
     public static final RegistryObject<Item> GOAT_HORN_IRON_HELMET = register("goat_horn_iron_helmet", settings -> new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> GOAT_HORN_GOLDEN_HELMET = register("goat_horn_golden_helmet", settings -> new ArmorItem(ArmorMaterials.GOLD, ArmorItem.Type.HELMET, settings), new Item.Properties());
     public static final RegistryObject<Item> GOAT_HORN_COPPER_HELMET = register("goat_horn_copper_helmet", settings -> new ArmorItem(ModArmorMaterials.COPPER, ArmorItem.Type.HELMET, settings), new Item.Properties());
@@ -231,11 +199,21 @@ public class ItemRegistry {
     public static final RegistryObject<Item> HUGE_BAMBOO_BOAT = register("huge_bamboo_boat", settings -> new ModBoatItem(EntityTypeRegistry.HUGE_BAMBOO_BOAT, settings), new Item.Properties().stacksTo(1));
 
     public static final RegistryObject<Item> SPECIAL_STEW = register("special_stew", SpecialSoupItem::new, new Item.Properties().stacksTo(1).food((new FoodProperties.Builder()).nutrition(0).saturationMod(0.0F).build()).craftRemainder(Items.BOWL));
-    // 1.20.1 registers a plain Potion instance - registerForHolder() is 1.20.5+
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(ForgeRegistries.POTIONS, NekomasFixed.NAMESPACE);
     public static final RegistryObject<Potion> LIGHTNING = POTIONS.register("lightning",
             () -> new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING.get(), 1)));
+    public static final RegistryObject<Potion> SPICY = POTIONS.register("spicy",
+            () -> new Potion("spicy", new MobEffectInstance(EffectRegistry.SPICY.get(), 200)));
+    public static final RegistryObject<Item> GHOST_PEPPER = register("ghost_pepper", () -> {
+        Item item = new ItemNameBlockItem(BlockRegistry.GHOST_PEPPER_SHRUB.get(), new Item.Properties().food(new FoodProperties.Builder()
+                .nutrition(2)
+                .saturationMod(0.1F)
+                .effect(() -> new MobEffectInstance(EffectRegistry.SPICY.get(), 200, 0), 1.0F)
+                .build()));
+        ((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
+        return item;
+    });
 
 
     public static final RegistryObject<Item> AMBER_WOOL = register(BlockRegistry.AMBER_WOOL);
@@ -275,8 +253,6 @@ public class ItemRegistry {
     public static final RegistryObject<Item> INDIGO_STAINED_GLASS_PANE = register(BlockRegistry.INDIGO_STAINED_GLASS_PANE);
     public static final RegistryObject<Item> MAROON_STAINED_GLASS_PANE = register(BlockRegistry.MAROON_STAINED_GLASS_PANE);
 
-    // no empty-container default needed - same "default = absence of NBT" reasoning as
-    // NAUTILUS_BLOCK above
     public static final RegistryObject<Item> AMBER_SHULKER_BOX = register(BlockRegistry.AMBER_SHULKER_BOX, new Item.Properties().stacksTo(1));
     public static final RegistryObject<Item> AQUA_SHULKER_BOX = register(BlockRegistry.AQUA_SHULKER_BOX, new Item.Properties().stacksTo(1));
     public static final RegistryObject<Item> INDIGO_SHULKER_BOX = register(BlockRegistry.INDIGO_SHULKER_BOX, new Item.Properties().stacksTo(1));
@@ -286,28 +262,26 @@ public class ItemRegistry {
     public static final RegistryObject<Item> AQUA_BED = register(BlockRegistry.AQUA_BED, BedItem::new, (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> INDIGO_BED = register(BlockRegistry.INDIGO_BED, BedItem::new, (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> MAROON_BED = register(BlockRegistry.MAROON_BED, BedItem::new, (new Item.Properties()).stacksTo(1));
+    public static final RegistryObject<Item> AMBER_BANNER = registerBanner(BlockRegistry.AMBER_BANNER, BlockRegistry.AMBER_WALL_BANNER);
+    public static final RegistryObject<Item> AQUA_BANNER = registerBanner(BlockRegistry.AQUA_BANNER, BlockRegistry.AQUA_WALL_BANNER);
+    public static final RegistryObject<Item> INDIGO_BANNER = registerBanner(BlockRegistry.INDIGO_BANNER, BlockRegistry.INDIGO_WALL_BANNER);
+    public static final RegistryObject<Item> MAROON_BANNER = registerBanner(BlockRegistry.MAROON_BANNER, BlockRegistry.MAROON_WALL_BANNER);
 
     public static final RegistryObject<Item> AMBER_CANDLE = register(BlockRegistry.AMBER_CANDLE);
     public static final RegistryObject<Item> AQUA_CANDLE = register(BlockRegistry.AQUA_CANDLE);
     public static final RegistryObject<Item> INDIGO_CANDLE = register(BlockRegistry.INDIGO_CANDLE);
     public static final RegistryObject<Item> MAROON_CANDLE = register(BlockRegistry.MAROON_CANDLE);
 
-    // contents live in the stack's own data, nothing declared in properties; these don't gate on
-    // the bundle experiment flag either - that only ever governed the vanilla bundle
     public static final RegistryObject<Item> AMBER_BUNDLE = register("amber_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> AQUA_BUNDLE = register("aqua_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> INDIGO_BUNDLE = register("indigo_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> MAROON_BUNDLE = register("maroon_bundle", BundleItem::new, (new Item.Properties()).stacksTo(1));
 
-    // only registered when the mod providing happy ghast is installed; downstream always reads
-    // through the handle rather than assuming presence (see ItemGroupRegistry, minecraft:harnesses tag)
     public static final RegistryObject<Item> AMBER_HARNESS = registerIf(CompatMods.vanillaBackportHarnesses(), "amber_harness", (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> AQUA_HARNESS = registerIf(CompatMods.vanillaBackportHarnesses(), "aqua_harness", (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> INDIGO_HARNESS = registerIf(CompatMods.vanillaBackportHarnesses(), "indigo_harness", (new Item.Properties()).stacksTo(1));
     public static final RegistryObject<Item> MAROON_HARNESS = registerIf(CompatMods.vanillaBackportHarnesses(), "maroon_harness", (new Item.Properties()).stacksTo(1));
 
-    // borrows the same DyeColor its wool/carpet family uses in BlockRegistry - see ModDyeItems for
-    // why a real DyeColor is unavoidable
     public static final RegistryObject<Item> AMBER_DYE = registerDye("amber_dye", DyeColor.YELLOW);
     public static final RegistryObject<Item> AQUA_DYE = registerDye("aqua_dye", DyeColor.LIGHT_BLUE);
     public static final RegistryObject<Item> INDIGO_DYE = registerDye("indigo_dye", DyeColor.MAGENTA);
@@ -334,6 +308,15 @@ public class ItemRegistry {
     public static final RegistryObject<Item> AQUA_DYED_BRUSH = register("aqua_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.AQUA, settings), new Item.Properties().stacksTo(1).durability(64));
     public static final RegistryObject<Item> INDIGO_DYED_BRUSH = register("indigo_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.INDIGO, settings), new Item.Properties().stacksTo(1).durability(64));
     public static final RegistryObject<Item> MAROON_DYED_BRUSH = register("maroon_dyed_brush", (settings) -> new DyedBrushItem(AllDyes.MAROON, settings), new Item.Properties().stacksTo(1).durability(64));
+
+    public static final EnumMap<FlowerCrownVariants, RegistryObject<Item>> FLOWER_CROWNS = new EnumMap<>(FlowerCrownVariants.class);
+
+    static {
+        for (FlowerCrownVariants variant : FlowerCrownVariants.values()) {
+            FLOWER_CROWNS.put(variant, register(variant.itemId(),
+                    settings -> new FlowerCrownItem(variant, settings), new Item.Properties().stacksTo(1)));
+        }
+    }
 
     public static final RegistryObject<Item> WHITE_PRISM = register("white_prism", settings -> new PrismItem(PrismGlint.byId("white"), settings), new Item.Properties());
     public static final RegistryObject<Item> LIGHT_GRAY_PRISM = register("light_gray_prism", settings -> new PrismItem(PrismGlint.byId("light_gray"), settings), new Item.Properties());
@@ -513,8 +496,6 @@ public class ItemRegistry {
     public static final RegistryObject<Item> MAROON_SPOTTED_CARPET = register(BlockRegistry.MAROON_SPOTTED_CARPET);
 
 
-    // block (arg 1) is only ever RegistryObject<Block>, never .get()'d by the caller - block.get()
-    // only runs inside the deferred supplier, well after RegisterEvent<Block> has resolved every Block.
     private static RegistryObject<Item> register(RegistryObject<Block> block, BiFunction<Block, Item.Properties, Item> factory, Item.Properties settings) {
         return ITEMS.register(block.getId().getPath(), () -> {
             Item item = factory.apply(block.get(), settings);
@@ -537,8 +518,6 @@ public class ItemRegistry {
     private static RegistryObject<Item> register(String id, Item.Properties settings) {
         return register(id, Item::new, settings);
     }
-    // registers id only when present; otherwise returns a live handle for an id nothing ever fills,
-    // so the field keeps the same type and callers just check presence before using it
     private static RegistryObject<Item> registerIf(boolean present, String id, Item.Properties settings) {
         return present
                 ? register(id, settings)
@@ -553,13 +532,13 @@ public class ItemRegistry {
     private static RegistryObject<Item> register(String id, Supplier<? extends Item> factory) {
         return ITEMS.register(id, factory::get);
     }
+    private static RegistryObject<Item> registerBanner(RegistryObject<Block> banner, RegistryObject<Block> wall) {
+        return register(banner, (block, settings) -> new BannerItem(block, wall.get(), settings), new Item.Properties().stacksTo(16));
+    }
     private static RegistryObject<Item> registerDye(String id, DyeColor nearestVanillaColor) {
         return ITEMS.register(id, () -> new ModDyeItems(nearestVanillaColor, new Item.Properties()));
     }
 
-    // type is a RegistryObject passed directly (it IS a Supplier), never .get()'d here; the
-    // wildcard parameter type is what lets every EntityTypeRegistry.X satisfy ForgeSpawnEggItem's
-    // own bound with no unchecked cast
     private static <T extends net.minecraft.world.entity.Mob> RegistryObject<Item> registerSpawnEgg(
             RegistryObject<EntityType<T>> type, String mobId, int background, int highlight) {
         return ITEMS.register(mobId + "_spawn_egg",

@@ -39,7 +39,6 @@ public class WildfireShootTask extends Behavior<WildfireEntity> {
 	}
 
 	protected boolean checkExtraStartConditions(ServerLevel level, WildfireEntity wildFireEntity) {
-		// ROARING is the pose this mob's attack-mode state machine reserves for a fireball volley.
 		if (wildFireEntity.getPose() != Pose.ROARING) return false;
 		return wildFireEntity.getBrain()
                 .getMemory(MemoryModuleType.ATTACK_TARGET)

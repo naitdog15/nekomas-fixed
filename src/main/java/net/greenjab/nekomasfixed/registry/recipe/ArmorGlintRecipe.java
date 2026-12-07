@@ -17,7 +17,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.level.Level;
 
-/** Smithing: a prism over any armour piece stores that glint id on the stack. */
 public class ArmorGlintRecipe implements SmithingRecipe {
 
     public static final RecipeSerializer<ArmorGlintRecipe> SERIALIZER = new Serializer();
@@ -45,7 +44,7 @@ public class ArmorGlintRecipe implements SmithingRecipe {
         PrismGlint glint = prism.getGlint();
         ItemStack base = container.getItem(1);
         if (glint.id().equals(StackData.read(base, StackData.KEY_ARMOR_GLINT, Codec.STRING, null))) {
-            return ItemStack.EMPTY; // already this glint
+            return ItemStack.EMPTY;
         }
         ItemStack result = base.copyWithCount(1);
         StackData.write(result, StackData.KEY_ARMOR_GLINT, Codec.STRING, glint.id());

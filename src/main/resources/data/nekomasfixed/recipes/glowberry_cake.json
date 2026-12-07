@@ -15,7 +15,7 @@
       "item": "minecraft:glow_berries"
     },
     "E": {
-      "tag": "minecraft:eggs"
+      "tag": "forge:eggs"
     }
   },
   "pattern": [

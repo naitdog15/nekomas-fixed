@@ -11,11 +11,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
-/**
- * Second {@code @Mod.EventBusSubscriber} class, same mechanism as {@code ModBusEvents} but kept near
- * the entities it describes. Don't mix this annotation scan with a manual {@code register(...)} call -
- * that's the usual source of "my event never fired".
- */
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class EntityAttributesAndSpawns {
     private EntityAttributesAndSpawns() {

@@ -8,8 +8,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// FireworkExplosion (a 1.20.5+ data component) doesn't exist on 1.20.1; getColorName is instead a
-// private static method directly on FireworkStarItem, same (int) -> Component shape.
 @Mixin(FireworkStarItem.class)
 public class FireworkExplosionMixin {
 

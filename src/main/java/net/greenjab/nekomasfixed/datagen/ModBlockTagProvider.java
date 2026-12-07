@@ -12,8 +12,6 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
-/** only addTag keeps the intrinsic-holder appender (which has add(Block)); addOptionalTag drops back
- * to a plain appender that takes resource keys only - block-form adds need a fresh tag(...) call. */
 public class ModBlockTagProvider extends BlockTagsProvider {
     public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, ExistingFileHelper existingFileHelper) {
         super(output, registriesFuture, NekomasFixed.NAMESPACE, existingFileHelper);
@@ -65,7 +63,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .addTag(ModTags.FROGLIGHTS)
                 .addOptionalTag(BlockTags.SHULKER_BOXES)
                 .addOptionalTag(BlockTags.BEDS);
-        // second appender: the optional-tag calls above hand back the plain, resource-key-only one.
         tag(ModTags.CAN_BE_DYED_WITH_BRUSH)
                 .add(Blocks.GLASS, Blocks.GLASS_PANE, Blocks.BRICKS,
                         Blocks.BRICK_SLAB, Blocks.BRICK_STAIRS, Blocks.BRICK_WALL);

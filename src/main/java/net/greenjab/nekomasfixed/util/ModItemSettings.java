@@ -11,12 +11,7 @@ import net.minecraft.world.item.Tiers;
 
 import java.util.UUID;
 
-/**
- * attribute modifiers aren't on Item.Properties - Item#getDefaultAttributeModifiers(EquipmentSlot)
- * is where the game reads them, so sickleAttributeModifiers/anchorAttributeModifiers hand back a
- * multimap for the item class to return instead.
- * the anchor's extra reach isn't here - reach isn't attribute-modifiable on this version.
- */
+// attribute modifiers come from Item#getDefaultAttributeModifiers, not Item.Properties
 public class ModItemSettings {
 
     private static final UUID SICKLE_DAMAGE_MODIFIER = UUID.fromString("6f3f4b6e-5e2d-4b1a-8f7a-1e2c3d4a5b6c");
@@ -38,10 +33,6 @@ public class ModItemSettings {
         return createAttributes(realDamage, speed, SICKLE_DAMAGE_MODIFIER, SICKLE_SPEED_MODIFIER);
     }
 
-    /**
-     * The combo step a sickle of this tier starts on, in percent. The cheaper the metal the bigger
-     * the ramp, so a wooden sickle rewards the combo hardest and a netherite one barely needs it.
-     */
     public static int sickleDefaultCombo(Tier material) {
         return (int) (10 - material.getAttackDamageBonus());
     }

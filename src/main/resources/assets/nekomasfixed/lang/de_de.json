@@ -160,6 +160,9 @@
   "item.nekomasfixed.huge_bamboo_boat": "Riesiges Bambusfloß",
 
   "item.nekomasfixed.special_stew": "Spezialsuppe",
+  "item.nekomasfixed.ghost_pepper": "Geisterpaprika",
+  "block.nekomasfixed.ghost_pepper_shrub": "Geisterpaprikastrauch",
+  "effect.nekomasfixed.spicy": "Scharf",
   "effect.nekomasfixed.lightning": "Blitz",
   "component.nekomasfixed.storedtime": "Aufgezeichnete Zeit: %s",
 

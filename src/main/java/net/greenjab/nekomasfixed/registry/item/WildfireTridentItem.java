@@ -76,7 +76,6 @@ public class WildfireTridentItem extends Item {
             int i = this.getUseDuration(stack) - remainingUseTicks;
             if (i < 10) return;
             int j = EnchantmentHelper.getRiptide(stack);
-            // riptide trigger treats being on fire as "wet" too - matches the item's theming
             if (j > 0 && !playerEntity.isInWaterOrRain() && !playerEntity.isOnFire()) return;
             if (stack.getDamageValue() >= stack.getMaxDamage() - 1) return;
 
@@ -130,7 +129,6 @@ public class WildfireTridentItem extends Item {
         }
     }
 
-    // custom renderer only kicks in for a model that asks for it; sprite models ignore this
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {

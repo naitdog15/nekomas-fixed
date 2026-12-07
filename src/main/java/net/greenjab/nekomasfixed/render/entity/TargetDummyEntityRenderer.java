@@ -4,6 +4,7 @@ import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registries.ModModelLayerRegistry;
 import net.greenjab.nekomasfixed.registry.entity.TargetDummy;
 import net.greenjab.nekomasfixed.render.entity.feature.BasePlateFeatureRenderer;
+import net.greenjab.nekomasfixed.render.entity.feature.FlowerCrownLayer;
 import net.greenjab.nekomasfixed.render.entity.model.TargetDummyArmorModel;
 import net.greenjab.nekomasfixed.render.entity.model.TargetDummyModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -19,8 +20,6 @@ import net.minecraft.util.Mth;
 
 import javax.annotation.Nullable;
 
-// custom player-skin lookup (SkinManager/GameProfile) is not wired up here - falls back to the
-// two static textures below, same as when no profile is set
 public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummy, TargetDummyArmorModel> {
 	private static final ResourceLocation TEXTURE = NekomasFixed.id("textures/entity/target_dummy/default.png");
 	private static final ResourceLocation ZOMBIE_TEXTURE = NekomasFixed.id("textures/entity/target_dummy/zombie.png");
@@ -31,6 +30,7 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummy,
 				new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
 				new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),
 				context.getModelManager()));
+		this.addLayer(new FlowerCrownLayer<>(this, context.getModelSet()));
 		this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
 		this.addLayer(new ElytraLayer<>(this, context.getModelSet()));
 		this.addLayer(new BasePlateFeatureRenderer(this, context.getModelSet()));

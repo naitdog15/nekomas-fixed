@@ -10,8 +10,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// trusting is private on this version, the access transformer opens it. the descriptor on
-// getBreedOffspring picks the real method over the AgeableMob bridge.
 @Mixin(Ocelot.class)
 public abstract class OcelotMixin {
 

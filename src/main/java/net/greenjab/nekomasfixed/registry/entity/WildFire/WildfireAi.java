@@ -23,11 +23,6 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.schedule.Activity;
 
-/**
- * Builds the Wildfire's brain the same way the piglin's is built: a static helper that fills in the
- * core, idle and fight activities in place. The memories and sensors it runs on are declared by
- * {@link WildfireEntity#brainProvider()}.
- */
 public class WildfireAi {
 
 	static void updateActivities(WildfireEntity wildFire) {
@@ -59,8 +54,6 @@ public class WildfireAi {
 
 	private static void initFightActivity(WildfireEntity wildfire, Brain<WildfireEntity> brain) {
 		brain.addActivityWithConditions(Activity.FIGHT, ImmutableList.of(
-				// Nothing remembers whether the target was attackable a moment ago, so it is asked
-				// outright every tick.
 				Pair.of(0, StopAttackingIfTargetInvalid.create(target -> !Sensor.isEntityAttackable(wildfire, target))),
 				Pair.of(1, new WildfireShootTask()),
 				Pair.of(2, new WildfireMeleeTask()),

@@ -10,8 +10,7 @@ import net.minecraft.world.item.Items;
 
 import static net.minecraft.core.cauldron.CauldronInteraction.EMPTY;
 
-// EMPTY is vanilla's own shared mutable CauldronInteraction.EMPTY map, so this must run inside
-// FMLCommonSetupEvent#enqueueWork - ModBusEvents calls it from there.
+// must run inside enqueueWork, EMPTY is shared vanilla state
 public class CauldronBehaviour {
 
     public static void register() {
@@ -52,7 +51,6 @@ public class CauldronBehaviour {
             return InteractionResult.SUCCESS;
         });
 
-        // deferred to the same enqueueWork call for consistency, though these maps are private and not shared
         HoneyCauldronBlock.registerInteractions();
         MagmaCauldronBlock.registerInteractions();
         SlimeCauldronBlock.registerInteractions();

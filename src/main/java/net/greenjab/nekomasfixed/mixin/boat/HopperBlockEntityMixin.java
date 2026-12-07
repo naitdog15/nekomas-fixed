@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.function.Predicate;
 
-// a big boat only counts as a container once it has a chest; getContainerAt is overloaded, hence
-// the full descriptor on the @WrapOperation target.
+// getContainerAt is overloaded; full descriptor needed
 @Mixin(HopperBlockEntity.class)
 public class HopperBlockEntityMixin {
     @Unique

@@ -11,14 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/**
- * No {@code SuspiciousStewEffects} data component in this version, so each variant carries a plain
- * effect and duration via {@code SuspiciousStewItem.saveMobEffect}.
- *
- * <p>Not an enum: the fifteenth variant, open-eyeblossom, only exists once Vanilla Backport is loaded
- * and its config/toggle allow it - conditions an enum's compile-time constants can't express. It's
- * assembled lazily on first use, well after mod construction and config load.
- */
 public final class MoobloomVariants {
     public static final MoobloomVariants ANCIENT = new MoobloomVariants("ancient", 1, Items.TORCHFLOWER.getDefaultInstance(), MobEffects.NIGHT_VISION);
     public static final MoobloomVariants AQUA = new MoobloomVariants("aqua", 1, Items.BLUE_ORCHID.getDefaultInstance(), MobEffects.SATURATION);
@@ -37,7 +29,6 @@ public final class MoobloomVariants {
 
     private static final String OPEN_EYEBLOSSOM_VARIANT = "gray_cow_2";
 
-    /** The fifteenth variant, or null until {@link #values()} has decided whether it exists. */
     private static MoobloomVariants grayOpenEyeblossom;
     private static boolean grayOpenEyeblossomResolved;
     private static List<MoobloomVariants> values;
@@ -54,11 +45,6 @@ public final class MoobloomVariants {
         this.effectDuration = 20 * 15;
     }
 
-    /**
-     * Builds and caches the variant list: the fourteen constants, plus open-eyeblossom appended when
-     * Vanilla Backport resolves it and the config toggle is on. Never rechecked after first build - a
-     * mod unload or config flip already needs a restart.
-     */
     private static List<MoobloomVariants> values() {
         if (values == null) {
             List<MoobloomVariants> built = new ArrayList<>(List.of(
@@ -84,19 +70,12 @@ public final class MoobloomVariants {
         return grayOpenEyeblossom;
     }
 
-    /**
-     * The texture set a stored variant is drawn with. Every variant is drawn with its own except
-     * open-eyeblossom, which has no skin of its own and borrows the plain gray cow's — the flower on
-     * its back is what tells the two apart anyway. Draw a gray_cow_2 set and this mapping can go.
-     */
     public static String textureFor(String variant) {
         return OPEN_EYEBLOSSOM_VARIANT.equals(variant) ? GRAY.path : variant;
     }
 
     public static MoobloomVariants getRandomVariant(){
         List<MoobloomVariants> variants = values();
-        // Torchflower, wither rose and (when present) open-eyeblossom are the "special" flowers -
-        // reachable through breeding/shearing/fromFlower, never handed out to a freshly spawned Moobloom.
         int randInt = new Random().nextInt(0, variants.size());
         while (variants.get(randInt).flower.is(Items.WITHER_ROSE) ||
                 variants.get(randInt).flower.is(Items.TORCHFLOWER) ||

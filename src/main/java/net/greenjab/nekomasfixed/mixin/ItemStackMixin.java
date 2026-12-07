@@ -33,13 +33,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// tooltip-image dispatch: none of TooltipDisplay/DataComponents.TOOLTIP_DISPLAY/addToTooltip exist
-// on 1.20.1, so this reads BlockItem.getBlockEntityData(stack)'s "Items" list and StackData's
-// "animal" key directly instead - and there's no per-component HideFlags bit for either, so a pack
-// that hid these on other versions has no lever left here.
-// the tooltip *text* half lives in ItemMixin's appendHoverText hook instead, not here.
-// use(): still returns InteractionResultHolder<ItemStack>, not a bare InteractionResult.
-// hasFoil: PotionUtils.getPotion(ItemStack) returns a plain Potion, not Optional<Holder<Potion>>.
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
 
@@ -61,10 +54,7 @@ public class ItemStackMixin {
 		}
 	}
 
-	// empty result falls through to vanilla deliberately: a bundle keeps its contents outside
-	// BlockEntityTag so it never matches here and keeps its own BundleTooltip, and an empty shulker
-	// box keeps no image. empty slots are dropped so the grid packs from the top-left; 27 is three
-	// rows of nine, a bigger container is truncated not wrapped.
+	// empty falls through to vanilla on purpose, bundles keep their own tooltip
 	@Unique
 	private static List<ItemStack> containerContents(ItemStack stack) {
 		CompoundTag blockEntityTag = BlockItem.getBlockEntityData(stack);
@@ -87,8 +77,6 @@ public class ItemStackMixin {
 		ItemStack stack = (ItemStack)(Object)this;
 		if (stack.is(ModTags.CLAMTAG)) {
 			int c = StackData.readClamState(stack) > 0 ? 0 : 1;
-			// 1.20.1 has no DataComponents.CONTAINER/ItemContainerContents: a clam's salvaged contents
-			// live in the same "BlockEntityTag" -> "Items" NBT vanilla shulker boxes use for theirs.
 			CompoundTag blockEntityTag = BlockItem.getBlockEntityData(stack);
 			if (c > 0 && blockEntityTag != null && blockEntityTag.contains("Items")
 					&& !blockEntityTag.getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
@@ -97,14 +85,9 @@ public class ItemStackMixin {
 			StackData.writeClamState(stack, c);
 		}
 		if (stack.is(Items.CLOCK)) {
-			// "has a time recorded" is a presence question, not a value comparison - midnight lands on
-			// exactly 0, and StackData.writeStoredTime's default-elision would drop that write, so this
-			// writes through the generic core instead.
 			if (StackData.contains(stack, StackData.KEY_STORED_TIME)) {
 				StackData.remove(stack, StackData.KEY_STORED_TIME);
 			} else {
-				// no Level#getOverworldClockTime() on 1.20.1; substituted with this dimension's own
-				// raw day-time mod 24000 - a clock outside the overworld may show a different face.
 				int recorded = (int) ((level.getDayTime() + 6000) % 24000);
 				StackData.write(stack, StackData.KEY_STORED_TIME, StoredTimeComponent.CODEC,
 						new StoredTimeComponent(recorded));

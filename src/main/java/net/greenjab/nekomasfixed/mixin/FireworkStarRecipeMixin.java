@@ -12,8 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
 
-// 1.20.1's assemble(CraftingContainer, RegistryAccess) collects dye colours into a plain
-// List<Integer>, not fastutil's IntList - same intent, different collection type to wrap.
 @Mixin(FireworkStarRecipe.class)
 public class FireworkStarRecipeMixin {
 

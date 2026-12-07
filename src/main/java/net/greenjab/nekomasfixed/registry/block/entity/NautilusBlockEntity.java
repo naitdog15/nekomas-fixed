@@ -102,8 +102,6 @@ public class NautilusBlockEntity extends BlockEntity {
 		return new AnimalComponent(List.copyOf(this.animal));
 	}
 
-	// shell holds exactly one animal, so an already-occupied shell keeps what it has rather than doubling up.
-	// the animal comes back as a new entity/UUID - capture drops the old one to avoid two entities claiming it.
 	public void restoreAnimal(AnimalComponent component) {
 		if (!this.animal.isEmpty() || component.animal().isEmpty()) {
 			return;
@@ -123,8 +121,6 @@ public class NautilusBlockEntity extends BlockEntity {
 		}
 	}
 
-	// no key at all when empty, so copying this block entity onto a stack never stamps a leftover empty
-	// list; a failed encode also writes nothing rather than half an animal, loading back empty instead.
 	@Override
 	protected void saveAdditional(CompoundTag tag) {
 		super.saveAdditional(tag);

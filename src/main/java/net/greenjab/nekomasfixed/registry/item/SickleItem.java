@@ -33,10 +33,8 @@ public class SickleItem extends Item {
 
     private final Multimap<Attribute, AttributeModifier> defaultModifiers;
 
-    // fallback combo step for this tier - can't bake a starting value onto the stack at craft time
     private final int comboMultiplier;
 
-    // Item has no tier of its own here, so the enchantability and repair ingredient are kept next to the modifiers
     private final int enchantability;
     private final Supplier<Ingredient> repairIngredient;
 
@@ -44,7 +42,6 @@ public class SickleItem extends Item {
         this(material, material.getEnchantmentValue(), material::getRepairIngredient, settings);
     }
 
-    // the copper sickle borrows the stone tier's damage and durability, but not its cobblestone repair
     public SickleItem(Tier material, int enchantability, Supplier<Ingredient> repairIngredient, Item.Properties settings) {
         super(settings);
         this.defaultModifiers = ModItemSettings.sickleAttributeModifiers(material, SPEED);

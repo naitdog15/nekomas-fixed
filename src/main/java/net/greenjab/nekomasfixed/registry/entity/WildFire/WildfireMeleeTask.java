@@ -93,8 +93,6 @@ public class WildfireMeleeTask extends Behavior<WildfireEntity> {
 					double h = Math.max(f * f + g * g, 0.1);
 					entity.push(f / h * 2.0, 0.2F, g / h * 2.0);
 					DamageSource damageSource = wildFireEntity.damageSources().mobAttack(wildFireEntity);
-					// The shove lands either way; the enchantment effects only fire on a hit that
-					// actually connected.
 					if (entity.hurt(damageSource, wildFireEntity.isSoulActive()?6.0F:4.0F)) {
 						EnchantmentHelper.doPostHurtEffects(entity, wildFireEntity);
 						EnchantmentHelper.doPostDamageEffects(wildFireEntity, entity);

@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// hooks interactAt, not interact, since that's the one armour stand overrides. no per-slot armour
-// item tags on this version, so each stack is asked which slot it belongs in.
 @Mixin(ArmorStand.class)
 public class ArmorStandMixin {
 

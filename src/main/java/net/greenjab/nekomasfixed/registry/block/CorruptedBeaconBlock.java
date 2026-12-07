@@ -29,7 +29,6 @@ public class CorruptedBeaconBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    // BaseEntityBlock is invisible by default on this version
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -40,14 +39,12 @@ public class CorruptedBeaconBlock extends BaseEntityBlock {
         return new CorruptedBeaconBlockEntity(pos, state);
     }
 
-    // everything the ticker does happens on the server, the beam is drawn by the renderer
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide() ? null : createTickerHelper(type, BlockEntityTypeRegistry.CORRUPTED_BEACON_BLOCK_ENTITY.get(), CorruptedBeaconBlockEntity::tick);
     }
 
-    // forge handles experience for a mining player here rather than through spawnAfterBreak, so it needs both
     @Override
     public int getExpDrop(BlockState state, LevelReader level, RandomSource randomSource, BlockPos pos, int fortuneLevel, int silkTouchLevel) {
         return 50 + randomSource.nextInt(51);
@@ -57,7 +54,6 @@ public class CorruptedBeaconBlock extends BaseEntityBlock {
     public void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
         super.spawnAfterBreak(state, level, pos, tool, dropExperience);
         if (dropExperience) {
-            // 50 to 100 experience points
             int xp = 50 + level.getRandom().nextInt(51);
             this.popExperience(level, pos, xp);
         }

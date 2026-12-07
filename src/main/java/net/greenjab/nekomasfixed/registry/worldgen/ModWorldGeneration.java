@@ -11,12 +11,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * The mod's 3 custom {@code Feature<?>} subclasses, each reusing a vanilla configuration codec.
- * Registration only - which biomes they generate in is data, one
- * {@code data/nekomasfixed/forge/biome_modifier/} file per feature; see {@code BiomeAdditions}'s
- * javadoc for the biome, decoration step and placed feature of each.
- */
 public class ModWorldGeneration {
     public static final DeferredRegister<Feature<?>> FEATURES =
             DeferredRegister.create(ForgeRegistries.FEATURES, NekomasFixed.NAMESPACE);

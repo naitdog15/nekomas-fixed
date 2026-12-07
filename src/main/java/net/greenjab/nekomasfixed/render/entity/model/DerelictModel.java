@@ -7,8 +7,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-// no separate baby mesh - like vanilla zombie/husk/drowned, babies reuse this model and get their
-// proportions from HumanoidModel's own young scale-down, only the texture switches per age
 public class DerelictModel extends ZombieModel<Derelict> {
 
     public DerelictModel(ModelPart modelPart) {

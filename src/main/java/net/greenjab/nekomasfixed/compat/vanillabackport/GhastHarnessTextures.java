@@ -15,18 +15,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.lang.reflect.Method;
 
-/**
- * reached by name via reflection, never a hard reference to a class that may not be installed - if
- * the register call is missing these four simply render untextured, never a crash.
- * the map is read fresh every frame the ghast is drawn, so entries can arrive after the renderer
- * was built; they just need to land on the main thread, which is what enqueueWork is for.
- * client side only - a dedicated server never draws a ghast or loads this class.
- */
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class GhastHarnessTextures {
 
-    // verified with javap against VB 1.2.1: this class and register(ItemStack, ResourceLocation) exist, but
-    // GhastHarnessHandler is deprecated-for-removal in VB 1.2.1; a later VB may drop it. register() fails soft (one warning, no crash).
     private static final String HANDLER = "com.blackgear.vanillabackport.client.level.entities.layer.GhastHarnessHandler";
     private static final String TEXTURE_PATH = "textures/entity/ghast/harness/";
 
@@ -50,8 +41,6 @@ public final class GhastHarnessTextures {
             put(handoff, ItemRegistry.INDIGO_HARNESS, "indigo_harness");
             put(handoff, ItemRegistry.MAROON_HARNESS, "maroon_harness");
         } catch (Throwable failure) {
-            // older builds of the supplying mod have no handler for this - harnesses stay wearable
-            // but render bare, and this warning is the only hint why.
             NekomasFixed.LOGGER.warn("No {} in the installed Vanilla Backport, so the four harnesses "
                     + "will render untextured. A newer build of it supplies one.", HANDLER);
         }

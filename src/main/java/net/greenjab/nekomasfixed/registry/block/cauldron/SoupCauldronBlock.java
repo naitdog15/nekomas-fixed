@@ -97,7 +97,6 @@ public class SoupCauldronBlock extends BaseEntityBlock implements EntityBlock {
             ItemStack soup = new ItemStack(ItemRegistry.SPECIAL_STEW.get());
             List<ItemStack> copiedInputs = be.getInputs().stream().map(ItemStack::copy).toList();
             StackData.writeOrRemove(soup, SpecialSoupItem.KEY_INGREDIENTS, SpecialSoupItem.INGREDIENTS_CODEC, copiedInputs, List.of());
-            // vanilla's dyed-item tag shape, so any tint layer can read the blend straight off the stack
             soup.getOrCreateTagElement("display").putInt("color", blendFoodColors(copiedInputs));
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemUtils.createFilledResult(stack, player, soup));
             level.setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
@@ -113,7 +112,6 @@ public class SoupCauldronBlock extends BaseEntityBlock implements EntityBlock {
         return InteractionResult.FAIL;
     }
 
-    /** The cauldron plus its tinted broth is the baked model; the block entity only animates it. */
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;

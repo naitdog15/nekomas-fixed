@@ -19,10 +19,6 @@ public final class NekomasFixedClientConfig {
     private NekomasFixedClientConfig() {
     }
 
-    /**
-     * this spec is client-only, so it is never loaded on a dedicated server and reading a value
-     * there throws. common code that only matters on a client asks through here.
-     */
     public static boolean enabled(ForgeConfigSpec.BooleanValue value) {
         return FMLEnvironment.dist.isClient() && value.get();
     }

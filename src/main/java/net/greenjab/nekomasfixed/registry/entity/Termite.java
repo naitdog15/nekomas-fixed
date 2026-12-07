@@ -57,26 +57,20 @@ public class Termite extends Monster {
     private static final EntityDataAccessor<Termite.State> STATE;
     private static final EntityDataAccessor<Boolean> LADEN;
     private static final EntityDataAccessor<Optional<BlockPos>> CHEW_TARGET;
-    /** Length of the swipe animation, and how long the SWIPING state lasts. */
     private static final int SWIPE_TICKS = 20;
+    // timed off tickCount: AnimationState only advances from the renderer.
     private int swipeStartTick = Integer.MIN_VALUE;
 
-    // Server-side bookkeeping. None of it is synched - the client has no goals to run and reads only
-    // the synched state and target.
     private int hungerCooldown;
     private int ladenTicks;
     private int chewProgress;
     private boolean hurtSinceChewStart;
     private int nextSearchTick;
-    /** Logs and hives nothing could path to, held with the game time they become worth trying again. */
     private final Map<BlockPos, Long> unreachableTargets = new LinkedHashMap<>();
 
     public Termite(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
-        // Step height and safe fall distance are set via setMaxUpStep(float) / an overridden
-        // getMaxFallDistance() rather than attributes.
         this.setMaxUpStep(1.0F);
-        // Stagger the first block search so a mound's worth of termites do not all scan on one tick.
         this.nextSearchTick = this.random.nextInt(40);
     }
 
@@ -140,10 +134,6 @@ public class Termite extends Monster {
                     this.swipeAnimationState.start(this.tickCount);
                     this.swipeStartTick = this.tickCount;
                 }
-                // chewAnimationState was just stopped above, so this restarts the loop from frame
-                // zero every time CHEWING is (re)published - the client re-runs this handler on
-                // every incoming value for STATE with no equality check. startIfStopped over start
-                // just keeps the call idempotent; it doesn't preserve loop phase here.
                 case CHEWING -> this.chewAnimationState.startIfStopped(this.tickCount);
                 case IDLING -> {
                 }
@@ -168,7 +158,6 @@ public class Termite extends Monster {
         return this.entityData.get(CHEW_TARGET);
     }
 
-    /** How far through the current chew the termite is. Server side only - the counter is not synched. */
     public float getChewProgress() {
         return (float) this.chewProgress / NekomasFixedConfig.TERMITE_CHEW_TICKS.get();
     }
@@ -182,7 +171,6 @@ public class Termite extends Monster {
         this.ladenTicks = 0;
     }
 
-    /** One shared timer for all three block searches - only one of them can be looking at a time. */
     boolean searchTimerElapsed() {
         return this.tickCount >= this.nextSearchTick;
     }
@@ -193,7 +181,6 @@ public class Termite extends Monster {
 
     void markTargetUnreachable(BlockPos pos) {
         this.unreachableTargets.entrySet().removeIf(entry -> entry.getValue() <= this.level().getGameTime());
-        // Bounded on purpose: this is a hint, not a record, and it must not grow with the world.
         if (this.unreachableTargets.size() >= 8) {
             Iterator<BlockPos> iterator = this.unreachableTargets.keySet().iterator();
             iterator.next();
@@ -214,7 +201,6 @@ public class Termite extends Monster {
         return true;
     }
 
-    /** A hive worth walking to: loaded, still a hive with a live block entity, and with room inside. */
     boolean isUsableHive(BlockPos pos) {
         Level level = this.level();
         if (!level.isLoaded(pos) || !level.getBlockState(pos).is(BlockRegistry.TERMITE_HIVE.get())) {
@@ -230,10 +216,6 @@ public class Termite extends Monster {
                 .orElse(null);
     }
 
-    /**
-     * Cells a termite can stand in to work on a block: the four sides at its own height, the four a
-     * step below for a block whose neighbours are cut away, and for a block it can climb, the top.
-     */
     static Set<BlockPos> approachSpots(Level level, BlockPos block, boolean includeTop) {
         Set<BlockPos> spots = new HashSet<>();
         for (Direction direction : Direction.Plane.HORIZONTAL) {
@@ -252,11 +234,6 @@ public class Termite extends Monster {
         return spots;
     }
 
-    /**
-     * The termite pathfinds as a 1x1x1 mob, so one clear block with a sturdy face under it is a legal
-     * standing cell. The sturdy floor also stops navigation quietly relocating the spot: it walks an
-     * air destination down to whatever is below it.
-     */
     static boolean isStandable(Level level, BlockPos spot) {
         BlockPos below = spot.below();
         if (!level.isLoaded(spot) || !level.isLoaded(below)) {
@@ -268,10 +245,6 @@ public class Termite extends Monster {
         return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
     }
 
-    /**
-     * Paths to a cell beside the block, never at the block: navigation retargets a solid destination
-     * to the first open space above it, which sends a termite up a whole trunk or mound dome.
-     */
     boolean pathBeside(BlockPos block, boolean includeTop, double speed) {
         Set<BlockPos> spots = approachSpots(this.level(), block, includeTop);
         if (spots.isEmpty()) {
@@ -281,7 +254,6 @@ public class Termite extends Monster {
         return path != null && this.getNavigation().moveTo(path, speed);
     }
 
-    /** Starts a chew: the target is synched before the state so the client never sees CHEWING without one. */
     public void beginChew(BlockPos pos) {
         this.hurtSinceChewStart = false;
         this.chewProgress = 0;
@@ -289,7 +261,6 @@ public class Termite extends Monster {
         this.setState(State.CHEWING);
     }
 
-    /** Idempotent - safe to call whether or not a chew is actually in progress. */
     public void clearChew() {
         this.getNavigation().stop();
         this.chewProgress = 0;
@@ -339,8 +310,6 @@ public class Termite extends Monster {
         }
     }
 
-    // 1.20.1's AnimationState only accumulates time from the renderer, so the swipe is timed off the
-    // entity's own tick counter instead - the server has to end the state too.
     @Override
     public void tick() {
         super.tick();
@@ -357,8 +326,6 @@ public class Termite extends Monster {
             }
             if (this.isLaden()) {
                 this.ladenTicks++;
-                // Two minutes carrying wood with no mound to unload at: the termite drops the load
-                // quietly and waits out the usual cooldown rather than wandering laden forever.
                 if (this.ladenTicks > 2400) {
                     this.setLaden(false);
                     this.resetHunger();
@@ -373,8 +340,6 @@ public class Termite extends Monster {
         CHEW_TARGET = SynchedEntityData.defineId(Termite.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     }
 
-    // One goal for going home: the pair this replaces held no flags between them, so a strolling
-    // termite kept re-pathing on top of them, and both scanned the world before checking the time.
     private static class EnterMoundGoal extends Goal {
         private static final double SPEED = 0.4;
         private final Termite termite;
@@ -393,7 +358,6 @@ public class Termite extends Monster {
 
         @Override
         public boolean canUse() {
-            // Cheap checks first: the hive search reads thousands of block states.
             if (!this.termite.canEnterMound() || !this.termite.searchTimerElapsed()) {
                 return false;
             }
@@ -414,10 +378,6 @@ public class Termite extends Monster {
         public void start() {
             this.travelTicks = 0;
             if (approachSpots(this.termite.level(), this.hivePos, true).isEmpty()) {
-                // Nowhere to stand beside this hive, so walking to it can never work - drop it now
-                // instead of holding MOVE, LOOK and JUMP for the whole travel window over a mound
-                // the termite cannot get to. A path that merely fails to build is left to the
-                // once-a-second retry in tick(): navigation refuses to plan at all in mid-air.
                 this.termite.markTargetUnreachable(this.hivePos);
                 this.hivePos = null;
                 return;
@@ -451,8 +411,6 @@ public class Termite extends Monster {
         }
     }
 
-    // A termite that has hollowed a log carries the wood to the nearest mound with room in it. The
-    // hive is checked again every tick because it can be broken or filled while the walk is going on.
     private static class ReturnLadenGoal extends Goal {
         private static final double SPEED = 0.4;
         private final Termite termite;
@@ -510,8 +468,6 @@ public class Termite extends Monster {
 
         @Override
         public void tick() {
-            // The selector only re-polls canContinueToUse every other tick, so the full set of
-            // conditions is re-tested here rather than trusted in between.
             if (this.hivePos == null || !this.termite.isLaden() || this.termite.getTarget() != null
                     || this.termite.level().isNight() || !this.termite.isUsableHive(this.hivePos)) {
                 return;
@@ -519,8 +475,6 @@ public class Termite extends Monster {
             this.termite.getLookControl().setLookAt(Vec3.atCenterOf(this.hivePos));
             double distanceSqr = this.termite.distanceToSqr(Vec3.atCenterOf(this.hivePos));
             boolean navigationDone = this.termite.getNavigation().isDone();
-            // Hives sit anywhere on the mound's shell, several blocks up, so a walk that has run out
-            // of path close to the dome counts as arrived.
             if (distanceSqr <= 6.25 || (navigationDone && distanceSqr <= 16.0)) {
                 this.deposit();
                 return;
@@ -542,7 +496,6 @@ public class Termite extends Monster {
                 this.termite.markTargetUnreachable(hive);
                 return false;
             }
-            // A best-effort partial path still comes back non-null, so ask whether it actually arrives.
             Path path = this.termite.getNavigation().createPath(spots, 0);
             if (path == null || !path.canReach()) {
                 this.termite.markTargetUnreachable(hive);
@@ -560,18 +513,12 @@ public class Termite extends Monster {
             }
             this.termite.setLaden(false);
             this.termite.resetHunger();
-            // Cleared here so the tick that runs before the selector drops this goal does nothing.
             this.hivePos = null;
         }
     }
 
-    // Walk to a spot beside a hollowable log, turn to face it, and gnaw for the configured time.
-    // Everything that can go wrong mid-chew - the log changing, the termite being shoved, night
-    // falling, the config or the griefing rule going off - is re-tested every tick, so a chew either
-    // completes on a log the termite is still standing at or leaves no trace at all.
     private static class ChewLogGoal extends Goal {
         private static final double SPEED = 0.4;
-        /** How long the walk to the log may take before the termite gives up on it. */
         private static final int APPROACH_LIMIT = 300;
         private final Termite termite;
         private BlockPos logPos;
@@ -583,8 +530,7 @@ public class Termite extends Monster {
 
         ChewLogGoal(Termite termite) {
             this.termite = termite;
-            // JUMP as well as MOVE and LOOK: FloatGoal holds only JUMP, and without it a chewing
-            // termite pushed into water would keep chewing while FloatGoal bobbed it.
+            // without JUMP, FloatGoal bobs a chewing termite in water.
             this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
         }
 
@@ -608,8 +554,7 @@ public class Termite extends Monster {
                     || !ForgeEventFactory.getMobGriefingEvent(level, mob)) {
                 return false;
             }
-            // isNight rather than isDay: isDay is false in a thunderstorm and in every fixed-time
-            // dimension, which would put the nether wood this mod maps out of reach for good.
+            // isNight, not isDay: isDay is false in fixed-time dimensions.
             if (mob.isLaden() || mob.getTarget() != null || level.isNight() || mob.hungerCooldown > 0) {
                 return false;
             }
@@ -641,8 +586,6 @@ public class Termite extends Monster {
 
         @Override
         public void start() {
-            // Being hurt only cancels the chew it happened during - it must not keep blocking every
-            // attempt after that one, or a termite hurt once while chewing would never chew again.
             this.termite.hurtSinceChewStart = false;
             this.approachTicks = 0;
             this.repathAttempts = 0;
@@ -654,8 +597,6 @@ public class Termite extends Monster {
 
         @Override
         public void stop() {
-            // The selector calls this without consulting the goal when Float or the mound goal takes
-            // over, so it has to be the one place that always tidies a chew away.
             this.termite.clearChew();
             this.logPos = null;
             this.standPos = null;
@@ -671,9 +612,6 @@ public class Termite extends Monster {
             if (this.logPos == null || this.standPos == null) {
                 return;
             }
-            // A finished chew leaves this goal running until the selector next polls it, so the
-            // tick in between does nothing at all rather than re-running the walk to a log that
-            // is already hollow.
             if (mob.isLaden()) {
                 return;
             }
@@ -701,7 +639,6 @@ public class Termite extends Monster {
                 this.finish();
                 return;
             }
-            // After the finish check, so the last gnaw does not land on top of the log giving way.
             if (mob.chewProgress % 12 == 0) {
                 this.playChewSound();
             }
@@ -742,7 +679,6 @@ public class Termite extends Monster {
             Level level = mob.level();
             int probed = 0;
             for (BlockPos cursor : BlockPos.withinManhattan(mob.blockPosition(), 12, 4, 12)) {
-                // isLoaded first: reading a block state at an unloaded position would load the chunk.
                 if (!level.isLoaded(cursor)) {
                     continue;
                 }
@@ -769,7 +705,6 @@ public class Termite extends Monster {
                     return true;
                 }
                 mob.markTargetUnreachable(log);
-                // Pathfinding is the expensive part of this search - three logs is the budget.
                 if (probed >= 3) {
                     return false;
                 }
@@ -785,8 +720,6 @@ public class Termite extends Monster {
             mob.setYRot(yaw);
             mob.setYBodyRot(yaw);
             mob.setYHeadRot(yaw);
-            // Another mod may be protecting this log - ask before committing to a chew on wood that
-            // was never going to give way, and drop it as unreachable instead of parking here.
             if (!ForgeHooks.canEntityDestroy(mob.level(), this.logPos, mob)) {
                 mob.markTargetUnreachable(this.logPos);
                 this.logPos = null;
@@ -814,16 +747,11 @@ public class Termite extends Monster {
 
         private boolean logIntact() {
             Level level = this.termite.level();
-            // Block states are shared instances, so identity is the exact-state check.
             return this.expectedState != null
                     && level.isLoaded(this.logPos)
                     && level.getBlockState(this.logPos) == this.expectedState;
         }
 
-        /**
-         * A 0.5-wide mob is steered to the middle of its node but counted as having reached it up to
-         * 0.75 away, so anything tighter than that would never be satisfied.
-         */
         private boolean atStandingSpot() {
             return this.termite.distanceToSqr(Vec3.atBottomCenterOf(this.standPos)) <= 0.5625;
         }
@@ -839,9 +767,6 @@ public class Termite extends Monster {
             Level level = mob.level();
             BlockState old = this.expectedState;
             BlockState hollow = HollowLogType.getHollowState(old);
-            // Last look at everything immediately before the swap: a chew that cannot finish cleanly
-            // leaves the log exactly as it was. Another mod may be protecting the block, and it gets
-            // the final say right here, before the swap actually happens.
             if (!this.chewConditionsHold() || hollow.is(Blocks.AIR)
                     || !ForgeHooks.canEntityDestroy(level, this.logPos, mob)
                     || !level.setBlock(this.logPos, hollow, 3)) {
@@ -859,10 +784,6 @@ public class Termite extends Monster {
         }
     }
 
-    // EntityDataSerializer.simpleEnum(Termite.State.class) is byte-identical to the
-    // old ByteBufCodecs.idMapper wire form for a bare 2-constant enum whose declared index equals its
-    // ordinal - so the wire contract is simply "ordinal". PACKET_CODEC, INDEX_TO_VALUE and getIndex()
-    // are dropped, not ported. New states only ever get appended at the end for the same reason.
     public enum State {
         IDLING,
         SWIPING,

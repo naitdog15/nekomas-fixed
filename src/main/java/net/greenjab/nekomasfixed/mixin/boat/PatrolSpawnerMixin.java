@@ -33,8 +33,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// injects at the Math.ceil call since the player and spawn pos are already resolved there;
-// cancels with 0 because these boats are spawned directly, outside vanilla's counted budget.
+// returns 0: boat patrols sit outside the counted budget
 @Mixin(PatrolSpawner.class)
 public class PatrolSpawnerMixin {
 
@@ -120,7 +119,7 @@ public class PatrolSpawnerMixin {
         return true;
     }
 
-    // index also picks the escorts' wood variant; pale oak has no case and falls through to dark oak.
+    // pale oak has no case, falls to dark oak
     @Unique private Boat createSmallBoat(ServerLevel level, int boatType) {
         Boat boat = EntityType.BOAT.create(level);
         if (boat != null) {

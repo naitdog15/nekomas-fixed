@@ -14,9 +14,6 @@ import net.minecraft.util.Mth;
 
 import java.util.Arrays;
 
-// spin is worked out in prepareMobModel, the hook that still has partialTick to hand
-// bodyRot: no animation hook gets raw body yaw, so WildfireRenderer sets this field directly before
-// rendering, same pattern as BasePlateModel.yaw
 public class WildfireModel extends HierarchicalModel<WildfireEntity> {
 	private final ModelPart root;
 	private final ModelPart[] rods;

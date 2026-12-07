@@ -7,8 +7,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-// Block RegistryObjects are dereferenced with .get() only inside each entry's own supplier lambda -
-// Forge resolves RegisterEvent<Block> before RegisterEvent<BlockEntityType>, same ordering ItemRegistry relies on.
 public class BlockEntityTypeRegistry {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =

@@ -37,7 +37,6 @@ public class MagmaCauldronBlock extends AbstractCauldronBlock {
         return Items.CAULDRON.getDefaultInstance();
     }
 
-    /** {@code lavaHurt} already ignites and burns; the thaw is what the lava layer adds on top. */
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (this.isEntityInsideContent(state, pos, entity)) {
@@ -51,14 +50,12 @@ public class MagmaCauldronBlock extends AbstractCauldronBlock {
         builder.add(MAGMA_LEVEL);
     }
 
-    // See HoneyCauldronBlock.java's javadoc on this exact pattern.
     public static final Map<Item, CauldronInteraction> MAGMA = CauldronInteraction.newInteractionMap();
 
     private static Map<Item, CauldronInteraction> createBehaviorMap() {
         return MAGMA;
     }
 
-    /** See HoneyCauldronBlock.registerInteractions()'s javadoc. */
     public static void registerInteractions() {
         MAGMA.put(Items.AIR, (state, level, pos, player, hand, stack) -> {
             if(state.getValue(MAGMA_LEVEL) == MAX_LEVEL) {

@@ -45,14 +45,12 @@ public class HoneyCauldronBlock extends AbstractCauldronBlock {
         builder.add(HONEY_LEVEL);
     }
 
-    // same factory vanilla's EMPTY/WATER/LAVA/POWDER_SNOW maps use; populated by registerInteractions(), not here
     public static final Map<Item, CauldronInteraction> HONEY = CauldronInteraction.newInteractionMap();
 
     private static Map<Item, CauldronInteraction> createBehaviorMap() {
         return HONEY;
     }
 
-    // called from FMLCommonSetupEvent#enqueueWork by CauldronBehaviour.register(), not at class-load time
     public static void registerInteractions() {
         HONEY.put(Items.AIR, (state, level, pos, player, hand, stack) -> {
             if(state.getValue(HONEY_LEVEL) == MAX_LEVEL) {

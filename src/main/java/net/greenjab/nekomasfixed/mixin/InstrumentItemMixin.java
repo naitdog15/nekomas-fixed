@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// DataComponents.INSTRUMENT/InstrumentComponent don't exist on 1.20.1 (see BlockBehaviourMixin).
-// InstrumentItem#use still returns InteractionResultHolder<ItemStack> here, not bare InteractionResult.
 @Mixin(InstrumentItem.class)
 public class InstrumentItemMixin {
     @Inject(method = "use", at = @At("HEAD"))
@@ -40,7 +38,7 @@ public class InstrumentItemMixin {
             for(Entity entity : serverWorld.getAllEntities()) {
                 if (entity instanceof IronGolem ironGolem) {
                     if (player.hasEffect(MobEffects.BAD_OMEN))
-                        ironGolem.addEffect(GoatHornType.fromInstrument(instrumentKey).getStatusEffect());
+                        ironGolem.addEffect(new MobEffectInstance(GoatHornType.fromInstrument(instrumentKey).getStatusEffect()));
                 }
                 if (entity instanceof TamableAnimal tameable && tameable.isTame()) tameable.addEffect(glow);
                 if (entity instanceof AbstractHorse horse && horse.isTamed()) horse.addEffect(glow);

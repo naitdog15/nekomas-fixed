@@ -8,8 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-// generic renderer also carries a bridge method of the same name, hence the explicit descriptor.
-// see MinecartModelMixin for the cart's shape/wheels half of this.
+// explicit descriptor: bridge method shares the name
 @Mixin(MinecartRenderer.class)
 public class AbstractMinecartEntityRendererMixin {
 

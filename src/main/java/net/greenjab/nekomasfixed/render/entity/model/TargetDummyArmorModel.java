@@ -4,8 +4,6 @@ import net.greenjab.nekomasfixed.registry.entity.TargetDummy;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 
-// armor rides vanilla's shared PLAYER_INNER/OUTER_ARMOR mesh instead of a mod-owned one; this class's
-// remaining job is reading the six named-part rotations directly off the entity
 public class TargetDummyArmorModel extends HumanoidModel<TargetDummy> {
 	public TargetDummyArmorModel(ModelPart modelPart) {
 		super(modelPart);

@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-// A Wildfire's fireballs hit harder than a blaze's, and harder again once it is soul-lit.
 @Mixin(SmallFireball.class)
 public class SmallFireballMixin {
 

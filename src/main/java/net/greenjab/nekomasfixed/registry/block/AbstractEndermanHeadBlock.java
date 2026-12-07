@@ -29,7 +29,6 @@ public abstract class AbstractEndermanHeadBlock extends BaseEntityBlock implemen
 		this.registerDefaultState(this.stateDefinition.any().setValue(POWER, 0));
 	}
 
-	// like vanilla skulls, Equipable routes through the block (not the item) for the head slot; right-click doesn't equip it
 	@Override
 	public EquipmentSlot getEquipmentSlot() {
 		return EquipmentSlot.HEAD;
@@ -90,7 +89,6 @@ public abstract class AbstractEndermanHeadBlock extends BaseEntityBlock implemen
 		super.onRemove(state, level, pos, newState, moved);
 	}
 
-	/** Split out so the wall variant can notify along its own facing instead. */
 	protected void notifyNeighborsOnRemoval(BlockState state, Level level, BlockPos pos) {
 		if (state.getValue(POWER)>0) {
 			this.updateNeighbors(state.setValue(POWER, 0), level, pos);

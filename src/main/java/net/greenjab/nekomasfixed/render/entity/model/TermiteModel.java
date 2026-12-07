@@ -26,7 +26,6 @@ public class TermiteModel extends HierarchicalModel<Termite> {
     private static final float LADEN_SACK_X_SCALE = 1.30F;
     private static final float LADEN_SACK_Y_SCALE = 1.25F;
     private static final float LADEN_SACK_Z_SCALE = 1.30F;
-    // keeps the swollen sack's underside off the legs, growing it backwards instead of into the body
     private static final float LADEN_SACK_Y_SHIFT = 0.35F;
     private static final float LADEN_SACK_Z_SHIFT = 0.15F;
 
@@ -97,7 +96,6 @@ public class TermiteModel extends HierarchicalModel<Termite> {
 
     @Override
     public void setupAnim(Termite entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        // Keyframe channels add to whatever a part already holds, so every frame starts from the baked pose.
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float speed = 4.0F;
@@ -114,7 +112,6 @@ public class TermiteModel extends HierarchicalModel<Termite> {
         this.head.yRot = headYaw * 0.017453292F;
         this.head.xRot = headPitchClamped * 0.017453292F;
 
-        // The swell is a base size the chew channel then pulses around, so it is applied before the animations run.
         if (entity.isLaden()) {
             this.sack.xScale = LADEN_SACK_X_SCALE;
             this.sack.yScale = LADEN_SACK_Y_SCALE;
@@ -123,7 +120,6 @@ public class TermiteModel extends HierarchicalModel<Termite> {
             this.sack.z += LADEN_SACK_Z_SHIFT;
         }
 
-        // animate() writes nothing while its state is stopped, so gating these on the entity's own state would be redundant.
         this.animate(entity.swipeAnimationState, TermiteAnimations.ANIM_TERMITE_SWIPE, ageInTicks);
         this.animate(entity.chewAnimationState, TermiteAnimations.ANIM_TERMITE_CHEW, ageInTicks);
     }

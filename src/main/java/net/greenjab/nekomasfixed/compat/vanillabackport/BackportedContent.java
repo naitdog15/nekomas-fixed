@@ -7,15 +7,8 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * a handle can be empty even when Vanilla Backport is present - it lets a pack turn individual
- * features off - so always ask {@code isPresent()} before using one.
- * handles are live, not fetched once: they refill on every registry rebuild, so they stay right
- * across a reload or joining a server with a different set of mods.
- */
 public final class BackportedContent {
 
-    /** Vanilla Backport registers its content into the vanilla namespace, not its own. */
     private static final String NAMESPACE = "minecraft";
 
     public static final RegistryObject<Item> OPEN_EYEBLOSSOM = item("open_eyeblossom");

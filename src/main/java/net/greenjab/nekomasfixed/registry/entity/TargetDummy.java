@@ -51,13 +51,6 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 import java.util.function.Predicate;
 
-/**
- * Profile ownership (for a player-head-styled dummy) is a plain nullable {@code GameProfile} synced
- * via {@code EntityDataSerializers.COMPOUND_TAG} plus {@code NbtUtils.writeGameProfile}/
- * {@code readGameProfile} - the same NBT shape {@code SkullBlockEntity} uses for player-head owners.
- * The click-position-based "empty hand removes whichever slot was clicked" behaviour falls through to
- * vanilla ArmorStand's own click-to-equip resolution via {@code Mob.getEquipmentSlotForItem}.
- */
 public class TargetDummy extends ArmorStand implements Shearable {
 	protected static final EntityDataAccessor<CompoundTag> PROFILE = SynchedEntityData.defineId(TargetDummy.class, EntityDataSerializers.COMPOUND_TAG);
 	protected static final EntityDataAccessor<Boolean> ZOMBIE = SynchedEntityData.defineId(TargetDummy.class, EntityDataSerializers.BOOLEAN);
@@ -65,12 +58,6 @@ public class TargetDummy extends ArmorStand implements Shearable {
 			&& abstractMinecartEntity.getMinecartType() == AbstractMinecart.Type.RIDEABLE;
 	private int lastHitValue;
 	public long lastHitTime;
-	/**
-	 * 1.20.1's {@link Explosion} applies its knockback by calling {@link #setDeltaMovement(Vec3)}
-	 * directly on the very next statement after {@code hurt}, and has no per-entity knockback
-	 * multiplier to zero out. A dummy is a fixed prop, so arm this when a blast damages us and swallow
-	 * exactly that one velocity write; every other movement still goes through untouched.
-	 */
 	private boolean ignoreNextExplosionPush;
 
 	public TargetDummy(EntityType<? extends TargetDummy> entityType, Level level) {
@@ -98,7 +85,6 @@ public class TargetDummy extends ArmorStand implements Shearable {
 		this.entityData.define(ZOMBIE, false);
 	}
 
-	/** {@code null} when no profile has been set. */
 	@Nullable
 	public GameProfile getTargetDummyProfile() {
 		CompoundTag tag = this.entityData.get(PROFILE);
@@ -239,17 +225,11 @@ public class TargetDummy extends ArmorStand implements Shearable {
 		lastHitValue = damage;
 	}
 
-	/**
-	 * Runs its own hit pipeline instead of {@code LivingEntity#hurt}'s: no invulnerability window (every
-	 * swing must register), no health bookkeeping, no knockback ({@code KNOCKBACK_RESISTANCE} is 1.0).
-	 * <p>Client-guarded like vanilla's {@code ArmorStand#hurt}, since 1.20.1 has one two-sided hurt.
-	 */
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (!(this.level() instanceof ServerLevel level)) {
 			return false;
 		}
-		// 1.20.1's Explosion pushes us on the statement right after this call.
 		if (NekomasFixedConfig.TARGET_DUMMY_RESISTS_EXPLOSIONS.get() && source.is(DamageTypeTags.IS_EXPLOSION)) {
 			this.ignoreNextExplosionPush = true;
 		}
@@ -263,7 +243,6 @@ public class TargetDummy extends ArmorStand implements Shearable {
 		} else if (this.isInvulnerableTo(source)) {
 			return false;
 		} else if (source.is(DamageTypeTags.IS_EXPLOSION)) {
-			// staying planted is the whole point of the setting - survive the blast, keep the readout
 			if (NekomasFixedConfig.TARGET_DUMMY_RESISTS_EXPLOSIONS.get()) {
 				return false;
 			}
@@ -275,8 +254,6 @@ public class TargetDummy extends ArmorStand implements Shearable {
 		} else {
 			amount = this.getDamageAfterArmorAbsorb(source, amount);
 			amount = this.getDamageAfterMagicAbsorb(source, amount);
-			// 1.20.1's DamageSource carries no weapon stack; the attacker's held item is what the
-			// weapon-item accessor resolves to for a melee hit anyway.
 			ItemStack weapon = attacker.getMainHandItem();
 			if (weapon.is(Items.SHEARS)) {
 				if (source.isCreativePlayer()) {
@@ -480,9 +457,6 @@ public class TargetDummy extends ArmorStand implements Shearable {
 		return !this.isInvisible();
 	}
 
-	// Thin delegates onto ArmorStand's own built-in pose tracking (setHeadPose/getHeadPose/...) -
-	// same public names the renderer would look for, backed by the base class instead of a
-	// hand-rolled duplicate of a system 1.20.1's ArmorStand already has natively.
 	public void setHeadRotation(Rotations angle) { this.setHeadPose(angle); }
 	public void setBodyRotation(Rotations angle) { this.setBodyPose(angle); }
 	public void setLeftArmRotation(Rotations angle) { this.setLeftArmPose(angle); }

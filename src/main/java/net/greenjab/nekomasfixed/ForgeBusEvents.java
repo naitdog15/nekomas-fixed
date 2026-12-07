@@ -37,20 +37,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/**
- * {@code @Mod.EventBusSubscriber(bus = FORGE)} registers by annotation when FML constructs the mod,
- * so {@link NekomasFixed}'s constructor must not also call
- * {@code MinecraftForge.EVENT_BUS.register(...)} here - doing both would fire every handler twice.
- */
+// annotation registers this class, so no EVENT_BUS.register here
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ForgeBusEvents {
     private ForgeBusEvents() {
     }
 
-    // vetoing here refuses the interaction rather than unregistering anything - the ghast's own mod
-    // owns the harness equip. both interact events fire for a mob, hence two handlers.
-    // a joining client has its own copy of the common config, and forge sends it nothing, so the
-    // settings that both sides act on have to come down the wire.
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -84,8 +76,6 @@ public final class ForgeBusEvents {
         if (HarnessHelper.isModHarness(stack)) event.setCanceled(true);
     }
 
-    // creepers already keep away from ocelots on their own, so every other monster is given the same goal -
-    // but only for the trusting ones, the wild ones still get no respect
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onMonsterJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
@@ -100,8 +90,7 @@ public final class ForgeBusEvents {
         LootTableAdditions.modify(event);
     }
 
-    // vanilla only wires charged-creeper mob-head drops per hardcoded victim type, with no branch for
-    // EnderMan, so the shipped loot table needs its own roll here.
+    // vanilla has no EnderMan branch for charged-creeper head drops
     @SubscribeEvent
     public static void onEndermanDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof EnderMan enderMan)) return;
@@ -126,14 +115,11 @@ public final class ForgeBusEvents {
         });
     }
 
-    /**
-     * only natural and chunk-generation spawns are stopped (globally or per mob) - spawn eggs, spawners, reinforcements and
-     * {@code /summon} all take other paths and are left alone, matching what a player expects.
-     */
+    // natural and chunk-gen spawns only; eggs, spawners and /summon are left alone
     @SubscribeEvent
     public static void onSpawnPlacementCheck(MobSpawnEvent.SpawnPlacementCheck event) {
         MobSpawnType spawnType = event.getSpawnType();
-        // CHUNK_GENERATION is how vanilla seeds passive mobs (moobloom) while a chunk is first generated
+        // vanilla seeds passive mobs with CHUNK_GENERATION
         if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return;
         if (NekomasFixedConfig.NATURAL_MOB_SPAWNS.get() && NekomasFixedConfig.naturalSpawnEnabled(event.getEntityType())) return;
 

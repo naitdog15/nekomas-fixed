@@ -32,8 +32,7 @@ public class NetherFortressPiecesCastleEntranceMixin {
     @Unique
     private static final int Y = 15;
 
-    // A wrap rather than @ModifyArgs: ModLauncher cannot load the synthetic Args classes Mixin
-    // generates for that injector (NoClassDefFoundError at StructurePieceType bootstrap).
+    // not @ModifyArgs: its Args classes fail under ModLauncher
     @WrapOperation(method = "createPiece", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;orientBox(IIIIIIIIILnet/minecraft/core/Direction;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;"))
     private static BoundingBox largerRoom(int minX, int minY, int minZ, int xOff, int yOff, int zOff,
                                           int xSize, int ySize, int zSize, Direction facing, Operation<BoundingBox> original) {
@@ -143,8 +142,7 @@ public class NetherFortressPiecesCastleEntranceMixin {
         ci.cancel();
     }
 
-    // settings go in as plain tag data rather than a live block reference, since the trial spawner
-    // mod this room asks for may not be present at all.
+    // plain tag data: the trial spawner mod may be absent
     @Unique
     private static void placeTrialSpawner(NetherFortressPieces.NetherBridgePiece piece, WorldGenLevel level, BoundingBox chunkBB) {
         if (!NekomasFixedConfig.TRIAL_SPAWNERS_IN_FORTRESS_ROOMS.get() || !TrialsContent.TRIAL_SPAWNER.isPresent()) {

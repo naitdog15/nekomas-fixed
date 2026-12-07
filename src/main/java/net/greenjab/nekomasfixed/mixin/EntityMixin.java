@@ -24,8 +24,6 @@ import net.greenjab.nekomasfixed.config.NekomasFixedConfig;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// drop hook sits on spawnAtLocation(ItemStack, float) - the overload every other one funnels into -
-// so it catches the drop however the sheep produced it.
 @Mixin(Entity.class)
 public abstract class EntityMixin {
 
@@ -81,8 +79,6 @@ public abstract class EntityMixin {
         }
     }
 
-    // copper crown always counts; the rest of the tag is other mods' armour, counted only when the
-    // config option for it is on.
     @Unique
     private static final EquipmentSlot[] COPPER_ARMOUR_SLOTS =
             { EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD };

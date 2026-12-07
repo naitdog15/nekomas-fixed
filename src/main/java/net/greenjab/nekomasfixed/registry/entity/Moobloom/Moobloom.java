@@ -122,8 +122,6 @@ public class Moobloom extends Cow {
         } else if (itemStack.is(Items.BOWL) && !this.isBaby()) {
             Level level = this.level();
             if (!level.isClientSide() && level instanceof ServerLevel) {
-                // This version has no DataComponents.SUSPICIOUS_STEW_EFFECTS component; the effect is
-                // stored via SuspiciousStewItem.saveMobEffect(stack, MobEffect, durationTicks) instead.
                 ItemStack stew = new ItemStack(Items.SUSPICIOUS_STEW);
                 MoobloomVariants variant = MoobloomVariants.fromPath(this.entityData.get(VARIANT));
                 SuspiciousStewItem.saveMobEffect(stew, variant.effect, variant.effectDuration);
@@ -142,7 +140,7 @@ public class Moobloom extends Cow {
         level.playSound(null, this, SoundEvents.SHEEP_SHEAR, shearedSoundCategory, 1.0F, 1.0F);
 
             for(int i = 0; i < shears.getCount(); ++i) {
-                ItemEntity itemEntity = this.spawnAtLocation(MoobloomVariants.fromPath(this.entityData.get(VARIANT)).flower, 1.0F);
+                ItemEntity itemEntity = this.spawnAtLocation(MoobloomVariants.fromPath(this.entityData.get(VARIANT)).flower.copy(), 1.0F);
                 if (itemEntity != null) {
                     itemEntity.setDeltaMovement(itemEntity.getDeltaMovement().add((this.random.nextFloat() - this.random.nextFloat()) * 0.1F, this.random.nextFloat() * 0.05F, (this.random.nextFloat() - this.random.nextFloat()) * 0.1F));
                 }
@@ -223,9 +221,6 @@ public class Moobloom extends Cow {
         }
     }
 
-    // Half-size calf hitbox. Derived per call from the registered adult box rather than cached in a
-    // static, so nothing here touches the entity-type registry before it has been populated; the
-    // matching calf eye height already comes from Cow's own getStandingEyeHeight.
     @Override
     public EntityDimensions getDimensions(Pose pose) {
         EntityDimensions dimensions = super.getDimensions(pose);

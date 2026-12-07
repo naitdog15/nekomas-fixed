@@ -27,9 +27,11 @@ public class ModTags {
     public static final TagKey<Block> SIEVABLE_BLOCKS = TagKey.create(Registries.BLOCK, NekomasFixed.id("sievable_blocks"));
     public static final TagKey<Block> SPEAR_SHATTER = TagKey.create(Registries.BLOCK, NekomasFixed.id("spear_shatter"));
 
+    public static final TagKey<Item> TURTLE_HELMETS = TagKey.create(Registries.ITEM, NekomasFixed.id("turtle_helmets"));
     public static final TagKey<Item> CLAMTAG = TagKey.create(Registries.ITEM, NekomasFixed.id("clams"));
     public static final TagKey<Item> SPEARS = TagKey.create(Registries.ITEM, NekomasFixed.id("spears"));
     public static final TagKey<Item> SICKLES = TagKey.create(Registries.ITEM, NekomasFixed.id("sickles"));
+    public static final TagKey<Item> FLOWER_CROWNS = TagKey.create(Registries.ITEM, NekomasFixed.id("flower_crowns"));
     public static final TagKey<Item> STACKED_CAKES = TagKey.create(Registries.ITEM, NekomasFixed.id("stacked_cakes"));
     public static final TagKey<Item> FOOD_ITEMS = TagKey.create(Registries.ITEM, NekomasFixed.id("food_items"));
     public static final TagKey<Item> MOOBLOOM_FLOWERS = TagKey.create(Registries.ITEM, NekomasFixed.id("moobloom_flowers"));

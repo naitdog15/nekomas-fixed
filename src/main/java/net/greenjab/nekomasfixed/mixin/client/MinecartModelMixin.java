@@ -18,9 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// createBodyLayer is shared by every minecart variant (hopper/chest/furnace/etc), so replacing it
-// here covers all of them. shape is chosen at bake time, so toggling the config needs a resource
-// reload; the texture half of the same switch applies at once.
+// shape is chosen at bake time: config change needs a resource reload
 @Mixin(MinecartModel.class)
 public class MinecartModelMixin {
 
@@ -52,8 +50,7 @@ public class MinecartModelMixin {
         }
         if (this.nekomasfixed$wheel1 == null) return;
 
-        // roll is driven by how far into the block the cart sits along whichever axis it is facing,
-        // signed so the wheels turn the way the cart is actually moving
+        // signed so the wheels turn with movement
         float yaw = entity.getYRot();
         double travelled = (entity.getX() - (int) entity.getX()) * (Mth.degreesDifferenceAbs(yaw, 180.0F) < 90.0F ? 1 : -1)
                 + (entity.getZ() - (int) entity.getZ()) * (Mth.degreesDifferenceAbs(yaw, 90.0F) < 90.0F ? 1 : -1);

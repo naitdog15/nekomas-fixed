@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "nekomasfixed:block/ghost_pepper_shrub_stage4"
+  }
+}

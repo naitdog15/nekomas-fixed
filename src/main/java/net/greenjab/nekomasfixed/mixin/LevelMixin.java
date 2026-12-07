@@ -10,11 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-// getSignal/hasNeighborSignal live on SignalGetter as defaults with no override anywhere in the
-// level hierarchy, so there's no method body to hook - this gives Level the overrides it never had,
-// catching every block that asks a Level about redstone power in one place. wire and pistons ask
-// through their own methods, see RedstoneWireEvaluatorMixin and PistonBaseBlockMixin; charges are
-// put down in RedstoneStrikerItem and run out in ServerLevelMixin.
 @Mixin(Level.class)
 public abstract class LevelMixin implements SignalGetter {
     @Unique

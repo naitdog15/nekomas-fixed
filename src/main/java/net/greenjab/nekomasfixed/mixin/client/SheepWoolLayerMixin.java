@@ -11,8 +11,7 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-// texture field is read twice per render (glow outline + coloured pass); both need the spotted
-// swap, so every occurrence is matched here rather than just one.
+// texture read twice per render; match every occurrence
 @Mixin(SheepFurLayer.class)
 public abstract class SheepWoolLayerMixin {
 

@@ -55,7 +55,6 @@ public class ClamBlockEntity extends RandomizableContainerBlockEntity implements
 		}
 	}
 
-	// createMenu returns null (no screen), but getName() is still reachable and a null here would crash it
 	@Override
 	protected Component getDefaultName() {
 		return this.getBlockState().getBlock().getName();
@@ -68,7 +67,6 @@ public class ClamBlockEntity extends RandomizableContainerBlockEntity implements
 
 	@Override
 	public CompoundTag getUpdateTag() {
-		// force the Items list even when empty, or removing the pearl leaves the client rendering the old one
 		CompoundTag tag = new CompoundTag();
 		ContainerHelper.saveAllItems(tag, this.inventory, true);
 		return tag;
@@ -133,7 +131,6 @@ public class ClamBlockEntity extends RandomizableContainerBlockEntity implements
 		return 1;
 	}
 
-	// derived by the block from state+contents right before the drop is built; deliberately not saved
 	public void setState(int cstate) {
 		state = cstate;
 	}

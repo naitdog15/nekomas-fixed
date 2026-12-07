@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Block.class)
 public class BlockMixin {
-    // 1.20.1: Enchantments.SILK_TOUCH is a plain Enchantment here, not a Holder<Enchantment>; use
-    // EnchantmentHelper.getItemEnchantmentLevel/getEnchantments(ItemStack) instead of ItemStack#getEnchantments().
     @Inject(method = "playerDestroy", at = @At("HEAD"))
     private void customAfterBreak(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack destroyedWith, CallbackInfo ci) {
         if (NekomasFixedConfig.MAGMA_BREAKS_TO_LAVA.get() && state.is(Blocks.MAGMA_BLOCK) && player != null) {

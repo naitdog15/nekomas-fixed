@@ -13,14 +13,6 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * ArmorModelSet doesn't exist on 1.20.1: HumanoidArmorLayer shares one inner/outer model pair per
- * mob family (ModelLayers.ZOMBIE_INNER_ARMOR etc), so Derelict/Rime/Drenched/TargetDummy reuse those
- * instead of baking mod-owned duplicates.
- * <p>
- * No BabyZombieModel/createBabyArmorMeshSet either - vanilla gives baby zombies the adult model and
- * relies on HumanoidModel's built-in scale-down, so Rime/Derelict do too (only the texture switches).
- */
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModModelLayerRegistry {
 
@@ -53,6 +45,7 @@ public class ModModelLayerRegistry {
 
     public static final ModelLayerLocation TARGET_DUMMY = register("target_dummy");
     public static final ModelLayerLocation TARGET_DUMMY_BASE = register("target_dummy_base");
+    public static final ModelLayerLocation FLOWER_CROWN = register("flower_crown");
 
     public static final ModelLayerLocation WILD_FIRE = register("wild_fire");
     public static final ModelLayerLocation TERMITE = register("termite");
@@ -119,6 +112,7 @@ public class ModModelLayerRegistry {
 
         event.registerLayerDefinition(TARGET_DUMMY, TargetDummyModel::getTexturedModelData);
         event.registerLayerDefinition(TARGET_DUMMY_BASE, BasePlateModel::getTexturedModelData);
+        event.registerLayerDefinition(FLOWER_CROWN, FlowerCrownModel::getTexturedModelData);
 
         event.registerLayerDefinition(WILD_FIRE, WildfireModel::getTexturedModelData);
         event.registerLayerDefinition(WILDFIRE_TRIDENT, TridentModel::createLayer);

@@ -12,20 +12,8 @@ import java.util.Optional;
 
 public class WildfireMovementUtil {
 
-	/** The value vanilla's own long-jump behaviour uses for mob gravity when solving a jump arc. */
 	public static final double MOB_GRAVITY = 0.08;
 
-	/**
-	 * Solves the launch velocity that lands something fired from {@code from} at {@code target}, given
-	 * a launch angle and the falling speed of whatever is being launched.
-	 * <p>
-	 * Vanilla keeps this math private inside {@code LongJumpToRandomPos} and hard-codes mob gravity in
-	 * it, which is no use to the Wildfire: it needs the same solver both for its own leap and for
-	 * lobbing a fire bomb, which falls far slower. Same arc as vanilla's, gravity passed in, and
-	 * without vanilla's landing-spot collision sweep (the Wildfire aims at a live target, not a block).
-	 *
-	 * @return empty when no arc at that angle reaches the target within {@code maxVelocity}
-	 */
 	public static Optional<Vec3> calculateLaunchVector(Vec3 from, Vec3 target, double gravity, float maxVelocity, int angleDegrees) {
 		Vec3 pullBack = new Vec3(target.x - from.x, 0.0, target.z - from.z).normalize().scale(0.5);
 		Vec3 delta = target.subtract(pullBack).subtract(from);

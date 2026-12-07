@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** Renders a thrown wildfire trident the same way vanilla renders a thrown trident. */
 public class ThrownWildfireTridentRenderer extends EntityRenderer<WildfireTrident> {
 	public static final ResourceLocation TEXTURE = NekomasFixed.id("textures/entity/wildfire_trident/default.png");
 	private final TridentModel model;

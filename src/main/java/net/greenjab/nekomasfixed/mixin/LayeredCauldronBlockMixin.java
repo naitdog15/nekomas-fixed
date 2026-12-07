@@ -19,8 +19,6 @@ import java.util.function.Predicate;
 @Mixin(LayeredCauldronBlock.class)
 public class LayeredCauldronBlockMixin {
 
-    // 1.20.1 has no precipitationType field - a cauldron carries the predicate it fills from instead,
-    // same as handlePrecipitation itself uses to decide whether it fills.
     @Shadow @Final private Predicate<Biome.Precipitation> fillPredicate;
 
     @Inject(method = "handlePrecipitation", at = @At(value = "HEAD"), cancellable = true)

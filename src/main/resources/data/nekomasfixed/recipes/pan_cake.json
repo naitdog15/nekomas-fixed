@@ -15,7 +15,7 @@
       "item": "minecraft:honey_bottle"
     },
     "E": {
-      "tag": "minecraft:eggs"
+      "tag": "forge:eggs"
     }
   },
   "pattern": [

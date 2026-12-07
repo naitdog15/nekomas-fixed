@@ -10,10 +10,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-// ItemContainerContents is replaced by a plain List<ItemStack>-based ContainerTooltipData;
-// extractImage(..., GuiGraphicsExtractor) becomes 1.20.1's real renderImage(Font, x, y, GuiGraphics)
 public class ContainerTooltipComponent implements ClientTooltipComponent {
-    /** 1.20.1 has no GUI sprite atlas: the bundle's slot background is a corner of this one sheet. */
     private static final ResourceLocation BUNDLE_TEXTURE = new ResourceLocation("textures/gui/container/bundle.png");
     private static final int BUNDLE_TEXTURE_SIZE = 128;
     private static final int SLOT_SPRITE_SIZE = 18;

@@ -41,14 +41,12 @@ public class SlimeCauldronBlock extends AbstractCauldronBlock {
         builder.add(SLIME_LEVEL);
     }
 
-    // See HoneyCauldronBlock.java's javadoc on this exact pattern.
     public static final Map<Item, CauldronInteraction> SLIME = CauldronInteraction.newInteractionMap();
 
     private static Map<Item, CauldronInteraction> createBehaviorMap() {
         return SLIME;
     }
 
-    /** See HoneyCauldronBlock.registerInteractions()'s javadoc. */
     public static void registerInteractions() {
         SLIME.put(Items.AIR, (state, level, pos, player, hand, stack) -> {
             if(state.getValue(SLIME_LEVEL) == MAX_LEVEL) {

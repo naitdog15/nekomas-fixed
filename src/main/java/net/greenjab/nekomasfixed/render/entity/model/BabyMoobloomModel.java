@@ -4,8 +4,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-// no MeshTransformer/MeshDefinition#apply() here - the original BABY_TRANSFORMER pass is already
-// baked into this hand-authored baby mesh
 public class BabyMoobloomModel extends MoobloomModel {
     public BabyMoobloomModel(final ModelPart root) {
         super(root);

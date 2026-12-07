@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-// render-thread only. push returns the previous value for pop so nested renders restore correctly.
+// render thread only
 public final class GlintContext {
     @Nullable
     private static ItemStack current;

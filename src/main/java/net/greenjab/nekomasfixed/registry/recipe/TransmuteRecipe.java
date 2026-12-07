@@ -18,9 +18,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
-/** Recolours an item instead of replacing it: one stack matching input plus one matching material
- * anywhere in the grid produce a single result that carries the input stack's NBT over - a shapeless
- * recipe can't do that, since it always assembles a fresh copy of its declared result. */
 public class TransmuteRecipe implements CraftingRecipe {
 
     public static final RecipeSerializer<TransmuteRecipe> SERIALIZER = new Serializer();
@@ -55,7 +52,6 @@ public class TransmuteRecipe implements CraftingRecipe {
             } else if (!hasMaterial && this.material.test(stack)) {
                 hasMaterial = true;
             } else {
-                // A third stack, or a second one of either role - not this recipe.
                 return false;
             }
         }
@@ -114,7 +110,6 @@ public class TransmuteRecipe implements CraftingRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        // The same object RecipeRegistry hands to the registry, so this is the registered serializer.
         return SERIALIZER;
     }
 
@@ -130,7 +125,6 @@ public class TransmuteRecipe implements CraftingRecipe {
             return new TransmuteRecipe(id, group, category, input, material, resultFromJson(json));
         }
 
-        /** Accepts the ingredient object/array form and the {@code "#tag"} / {@code "item"} shorthand. */
         private static Ingredient ingredientFromJson(JsonObject json, String key) {
             if (!json.has(key)) {
                 throw new JsonSyntaxException("Missing " + key + " for transmute recipe");
@@ -149,7 +143,6 @@ public class TransmuteRecipe implements CraftingRecipe {
             return Ingredient.fromJson(element, false);
         }
 
-        /** A bare item id, or an object naming the item under {@code id} or {@code item}. */
         private static Item resultFromJson(JsonObject json) {
             if (!json.has("result")) {
                 throw new JsonSyntaxException("Missing result for transmute recipe");

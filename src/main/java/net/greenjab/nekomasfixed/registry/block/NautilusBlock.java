@@ -43,7 +43,6 @@ import java.util.List;
 public class NautilusBlock extends BaseEntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
-	/** BlockItem reads placement overrides out of this tag, so the shell keeps its guest. */
 	private static final String BLOCK_STATE_TAG = "BlockStateTag";
 	private final NautilusBlockType nautilusBlockType;
 
@@ -53,7 +52,6 @@ public class NautilusBlock extends BaseEntityBlock {
 		this.nautilusBlockType = nautilusBlockType;
 	}
 
-	/** The shell is a plain baked model; the block entity only holds the passenger. */
 	@Override
 	public RenderShape getRenderShape(BlockState state) {
 		return RenderShape.MODEL;
@@ -97,7 +95,7 @@ public class NautilusBlock extends BaseEntityBlock {
 				for (Entity entity : list) {
 					if (!player.isSecondaryUseActive()
 							&& entity instanceof Mob mob
-							&& mob.canBeLeashed(player)
+							&& !(mob instanceof net.minecraft.world.entity.monster.Enemy)
 							&& entity.isAlive()
 							&& entity.distanceToSqr(Vec3.atCenterOf(pos))<10) {
 						AABB area = AABB.ofSize(entity.getBoundingBox().getCenter(), 32.0, 32.0, 32.0);
@@ -145,8 +143,6 @@ public class NautilusBlock extends BaseEntityBlock {
 		return new NautilusBlockEntity(pos, state);
 	}
 
-	// occupied rides over in the placement tag already, so without this the shell shows occupied but empty;
-	// only runs server-side, since the client only knows about the guest through the occupied property.
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
 		super.setPlacedBy(level, pos, state, placer, itemStack);

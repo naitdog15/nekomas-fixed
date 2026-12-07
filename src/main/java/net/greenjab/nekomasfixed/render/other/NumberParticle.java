@@ -25,16 +25,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-// Particle#render only gets a raw VertexConsumer, no font/buffer source, so digits can't be drawn
-// from inside it - this carries motion/lifetime/curve only (NO_RENDER), text drawn a stage later
-// from an AFTER_PARTICLES handler that has a real buffer source
-// billboard transform matches vanilla's own name-tag one (camera rotation, then the -0.025 flip)
+// digits get drawn from an AFTER_PARTICLES handler, not here
 public class NumberParticle extends Particle {
 
     // client thread only; no synchronization needed
     private static final List<NumberParticle> ACTIVE = new ArrayList<>();
-    // an evicted particle (once a render type holds too many) is never ticked to death, so the oldest
-    // is dropped here instead of waiting for a death that won't arrive
     private static final int MAX_ACTIVE = 512;
 
     private final double damage;
@@ -71,7 +66,6 @@ public class NumberParticle extends Particle {
         return ParticleRenderType.NO_RENDER;
     }
 
-    /** Nothing goes through the particle sheet; {@link Events} draws the digits instead. */
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
     }
@@ -99,7 +93,6 @@ public class NumberParticle extends Particle {
         public Factory() {
         }
 
-        // returning null simply spawns nothing, so with the config off none of these are created, ticked or drawn
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level,
                                         double x, double y, double z, double damage, double h, double i) {
@@ -127,8 +120,6 @@ public class NumberParticle extends Particle {
             PoseStack poseStack = event.getPoseStack();
             float partialTicks = event.getPartialTick();
 
-            // dead particles are dropped here rather than in remove(), so a world change that throws
-            // the whole particle engine away cannot leave this list holding onto an old level
             Iterator<NumberParticle> iterator = ACTIVE.iterator();
             while (iterator.hasNext()) {
                 NumberParticle particle = iterator.next();

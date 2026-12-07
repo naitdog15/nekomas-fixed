@@ -28,8 +28,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 
-// lightning selection is inlined in tick(BooleanSupplier) rather than sitting behind a per-chunk
-// hook, so both injectors below share that method's head.
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
     @Shadow
@@ -74,8 +72,6 @@ public abstract class ServerLevelMixin {
         }
     }
 
-    // copper crown always counts; the rest of the tag is other mods' armour, counted only when the
-    // config option for it is on.
     @Unique
     private static final EquipmentSlot[] COPPER_ARMOUR_SLOTS =
             { EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD };

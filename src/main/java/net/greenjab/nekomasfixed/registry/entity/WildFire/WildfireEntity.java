@@ -43,19 +43,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 
-/**
- * A nether-fortress boss that fights the way a breeze does - sliding, leaping and lobbing fire -
- * behind a ring of four spinning shield plates that thin out as its health drops. Killing it the
- * first time only strips the plates: it comes back soul-lit at full health for a second phase (see
- * the wildfire {@code LivingEntityMixin}).
- *
- * <p>Its brain is the standard imperative kind - {@link #brainProvider()} declares the memories and
- * sensors, {@link WildfireAi} wires the activities - and everything it needs beyond the base game's
- * vocabulary lives in {@link WildfireRegistrations}.
- */
 public class WildfireEntity extends Monster {
 
-	/** Wind charges only exist alongside New Trials, so the plates ask for it by id. */
 	private static final ResourceLocation WIND_CHARGE = ResourceLocation.fromNamespaceAndPath("ntrials", "wind_charge_projectile");
 	public float eyeOffset = 0.5F;
 	public float clientFireTime = 0;
@@ -124,6 +113,7 @@ public class WildfireEntity extends Monster {
 				MemoryModuleType.NEAREST_ATTACKABLE, MemoryModuleType.NEAREST_LIVING_ENTITIES,
 				MemoryModuleType.NEAREST_PLAYERS, MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
 				MemoryModuleType.LIKED_NOTEBLOCK_COOLDOWN_TICKS,
+				MemoryModuleType.TOUCH_COOLDOWN, MemoryModuleType.SNIFF_COOLDOWN,
 				WildfireRegistrations.BREEZE_SHOOT.get(), WildfireRegistrations.BREEZE_LEAVING_WATER.get(),
 				WildfireRegistrations.BREEZE_SHOOT_COOLDOWN.get(), WildfireRegistrations.BREEZE_SHOOT_CHARGING.get(),
 				WildfireRegistrations.BREEZE_SHOOT_RECOVERING.get(), WildfireRegistrations.BREEZE_JUMP_TARGET.get(),
@@ -254,7 +244,6 @@ public class WildfireEntity extends Monster {
 			int newShields = (int)Mth.clamp(5*this.getHealth()/this.getMaxHealth(), 0, 4);
 			setShieldsActive(newShields);
 			if (newShields < lastShields) {
-				// The shield break is the closest thing in the sound library to a plate popping off.
 				level.playSound(null, this, SoundEvents.SHIELD_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
 			} else if (newShields > lastShields) {
 				level.playSound(null, this, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7F, 2.0F);
@@ -332,12 +321,6 @@ public class WildfireEntity extends Monster {
 		this.entityData.set(WILDFIRE_FLAGS, b);
 	}
 
-	/**
-	 * The plate roll deliberately sits ahead of {@code super.hurt}, so a blocked arrow neither deals
-	 * damage nor opens the 10-tick invulnerability window - the next arrow gets its own roll. Damage
-	 * that gets past the plates falls through to LivingEntity's normal pipeline, keeping vanilla
-	 * invulnerability timing, knockback and hurt sounds intact.
-	 */
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if(this == source.getEntity())return false;
@@ -353,10 +336,6 @@ public class WildfireEntity extends Monster {
 		return super.hurt(source, amount);
 	}
 
-	/**
-	 * The plates bat wind charges away as readily as arrows. Matched by id rather than by type, so
-	 * this costs nothing and means nothing when no wind charge is installed.
-	 */
 	private static boolean isWindCharge(Entity entity) {
 		return WIND_CHARGE.equals(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()));
 	}

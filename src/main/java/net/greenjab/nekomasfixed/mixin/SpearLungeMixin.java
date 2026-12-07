@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// a spear carrier hitting glass or ice at speed goes through it. the speed is read at the head of the
-// tick because the collision has already zeroed the delta movement by the tail.
 @Mixin(Player.class)
 public abstract class SpearLungeMixin {
 
@@ -34,12 +32,9 @@ public abstract class SpearLungeMixin {
     @Unique
     private Vec3 lastTickVelocity = Vec3.ZERO;
 
-    // no known-speed accessor on this version. a player's position can't stand in for it (the move packet resets
-    // the old position), but the server's own delta movement is what elytra flight and its wall damage run on.
     @Inject(method = "tick", at = @At("HEAD"))
     private void captureMomentum(CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        // the move packet can already have zeroed the delta by the time the tick starts, so last tick's is kept and the faster of the two used
         Vec3 now = player.getDeltaMovement();
         this.preCollisionVelocity = now.horizontalDistanceSqr() >= this.lastTickVelocity.horizontalDistanceSqr() ? now : this.lastTickVelocity;
         this.preCollisionSpeed = this.preCollisionVelocity.horizontalDistance();

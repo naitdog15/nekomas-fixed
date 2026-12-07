@@ -30,14 +30,12 @@ public class IceCauldronBlock extends AbstractCauldronBlock {
         return Items.CAULDRON.getDefaultInstance();
     }
 
-    // See HoneyCauldronBlock.java's javadoc on this exact pattern.
     public static final Map<Item, CauldronInteraction> ICE = CauldronInteraction.newInteractionMap();
 
     private static Map<Item, CauldronInteraction> createBehaviorMap() {
         return ICE;
     }
 
-    /** See HoneyCauldronBlock.registerInteractions()'s javadoc. */
     public static void registerInteractions() {
         ICE.put(Items.AIR, (state, level, pos, player, hand, stack) -> {
             if (!level.isClientSide()) {
@@ -49,7 +47,6 @@ public class IceCauldronBlock extends AbstractCauldronBlock {
         });
     }
 
-    /** Powder-snow flag is what drives the freeze counter, so standing in the ice chills the same way. */
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (this.isEntityInsideContent(state, pos, entity)) {

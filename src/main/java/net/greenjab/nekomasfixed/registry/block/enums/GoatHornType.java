@@ -33,7 +33,6 @@ public enum GoatHornType implements StringRepresentable {
         return this.effect;
     }
 
-    /** Takes the instrument's registry key directly — the horn's instrument lives in stack NBT here. */
     public static GoatHornType fromInstrument(ResourceKey<Instrument> key) {
         if (key == null) return CALL;
         if (key == Instruments.CALL_GOAT_HORN) return CALL;

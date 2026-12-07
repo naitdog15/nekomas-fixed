@@ -44,12 +44,9 @@ public class SpearEntity extends Entity {
 	@Override
 	protected void defineSynchedData() {
 		this.entityData.define(DIRECTION, Direction.UP);
-		// The dispenser always calls setStack before the entity reaches the level, so an empty
-		// default is only ever seen by an entity that never got planted.
 		this.entityData.define(SPEAR, ItemStack.EMPTY);
 	}
 
-	/** Low enough that the planted spear looks at the ankles rather than over the shoulder. */
 	@Override
 	protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
 		return 0.3F;
@@ -78,7 +75,6 @@ public class SpearEntity extends Entity {
 		tag.putInt("Warmup", this.warmup);
 	}
 
-	/** How far the stab reaches past the hitbox, along the facing axis only. */
 	private Vec3 reachVector() {
 		Vec3 unit = Vec3.atLowerCornerOf(getDirection().getNormal());
 		return unit.multiply(unit).scale(0.4);
@@ -94,7 +90,6 @@ public class SpearEntity extends Entity {
 				AABB box = this.getBoundingBox().inflate(b.x, b.y, b.z);
 				List<LivingEntity> list = this.level().getEntitiesOfClass(LivingEntity.class, box);
 				if (!list.isEmpty()) {
-					// The trident stab is the closest thing in the game to a spear going in.
 					this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_HIT,
 							this.getSoundSource(), 1.0F, 1f, false);
 					for (int i = 0; i < 12; i++) {
@@ -128,14 +123,8 @@ public class SpearEntity extends Entity {
 		}
 	}
 
-	/** What a planted spear hits for when its item declares no attack damage of its own. */
 	private static final float BASE_SPEAR_DAMAGE = 8.0F;
 
-	/**
-	 * A planted spear hits as hard as the spear it was made from. The stack's own attack-damage
-	 * modifiers are what carry that per-material difference, so they are read straight off the held
-	 * item and added to the one point of damage every swing starts from.
-	 */
 	private static float spearDamage(ItemStack stack) {
 		double bonus = 0.0;
 		for (AttributeModifier modifier : stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE)) {
@@ -171,7 +160,6 @@ public class SpearEntity extends Entity {
 				DamageSource damageSource = this.damageSources().playerAttack(player);
 				float damage = spearDamage(stack) + EnchantmentHelper.getDamageBonus(stack, target.getMobType());
 				if (target.hurt(damageSource, damage)) {
-					// Both halves of the enchantment follow-up, the way a thrown trident does it.
 					EnchantmentHelper.doPostHurtEffects(target, player);
 					EnchantmentHelper.doPostDamageEffects(player, target);
 				}

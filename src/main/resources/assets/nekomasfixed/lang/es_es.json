@@ -129,6 +129,9 @@
   "item.nekomasfixed.huge_cherry_boat": "Barca de cerezo enorme",
 
   "item.nekomasfixed.special_stew": "Estofado especial",
+  "item.nekomasfixed.ghost_pepper": "Chile fantasma",
+  "block.nekomasfixed.ghost_pepper_shrub": "Arbusto de chile fantasma",
+  "effect.nekomasfixed.spicy": "Picante",
   "component.nekomasfixed.storedtime": "Tiempo guardado: %s",
 
   "block.nekomasfixed.aqua_wool": "Lana aguamarina",

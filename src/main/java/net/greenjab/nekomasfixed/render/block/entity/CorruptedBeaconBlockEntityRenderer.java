@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-// BeaconRenderer only takes a BeaconBlockEntity here, so this draws the same beam through its static method
 public class CorruptedBeaconBlockEntityRenderer implements BlockEntityRenderer<CorruptedBeaconBlockEntity> {
 
     public CorruptedBeaconBlockEntityRenderer(BlockEntityRendererProvider.Context context) {

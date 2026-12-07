@@ -21,7 +21,6 @@ import java.util.List;
 
 public class SpecialSoupItem extends Item {
 
-    // written by SoupCauldronBlock when it ladles the stew out; this class only reads it back
     public static final String KEY_INGREDIENTS = "ingredients";
     public static final Codec<List<ItemStack>> INGREDIENTS_CODEC = ItemStack.CODEC.listOf();
 

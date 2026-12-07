@@ -171,6 +171,9 @@
   "item.nekomasfixed.huge_bamboo_boat": "Огромная бамбуковая лодка",
 
   "item.nekomasfixed.special_stew": "Особая похлёбка",
+  "item.nekomasfixed.ghost_pepper": "Призрачный перец",
+  "block.nekomasfixed.ghost_pepper_shrub": "Куст призрачного перца",
+  "effect.nekomasfixed.spicy": "Жжение",
   "effect.nekomasfixed.lightning": "Молния",
   "component.nekomasfixed.storedtime": "Записанное время: %s",
 

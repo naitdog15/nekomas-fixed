@@ -5,13 +5,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/**
- * Frozen wire contract: booleans, in the order below. Do not reorder, retype, add or remove a
- * field without also bumping {@link SyncHandler}'s PROTOCOL.
- *
- * <p>Plain final class, not a record, for the same reason as {@link UpdateClockPayload}:
- * {@code SimpleChannel#registerMessage} wants an instance encode reference and a static decode one.
- */
+// wire format is frozen: changing a field means bumping SyncHandler.PROTOCOL
 public final class ConfigFlagsPayload {
 
     private final boolean turtleArmourAbilities;
@@ -54,10 +48,6 @@ public final class ConfigFlagsPayload {
                 buf.readBoolean());
     }
 
-    /**
-     * Unlike {@link UpdateClockPayload} there is nothing here that a dedicated server must not
-     * load and no DistExecutor hop is needed.
-     */
     public void handle(Supplier<NetworkEvent.Context> ctxSupplier) {
         NetworkEvent.Context ctx = ctxSupplier.get();
         ctx.enqueueWork(() -> ServerFlags.fromServer(turtleArmourAbilities, offhandAttack,

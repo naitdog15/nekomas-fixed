@@ -320,7 +320,6 @@ public class ClamBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
 			clamBlockEntity.setState(cstate);
 			if (!level.isClientSide() && player.getAbilities().instabuild) {
 				ItemStack itemStack = getItemStack(this.getClamType());
-				// contents ride along in the block-entity tag; the open/pearl model comes off the state
 				clamBlockEntity.saveToItem(itemStack);
 				StackData.writeClamState(itemStack, cstate);
 				ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, itemStack);

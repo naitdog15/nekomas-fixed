@@ -26,7 +26,6 @@ public class CustomArrowItem extends ArrowItem {
         super(properties);
     }
 
-    // same shape as vanilla's arrow dispenser entry; must run after item registration
     public static void registerDispenserBehaviour() {
         DispenserBlock.registerBehavior(ItemRegistry.TIPPED_ARROW_CUSTOM.get(), new AbstractProjectileDispenseBehavior() {
             @Override

@@ -9,8 +9,6 @@ import java.util.List;
 public class PollinatingMoobloomGoal extends Goal {
     private final Bee bee;
     private Moobloom target;
-    // canUse() runs every tick for every bee, and the scan below is not cheap, so only look
-    // about once a second. The offset keeps a hive's worth of bees off the same tick.
     private int nextScanTick;
     private int runTicks;
 
@@ -51,7 +49,6 @@ public class PollinatingMoobloomGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        // the 200 stops a bee locking onto a moobloom it can never path to and never pollinating again
         return NekomasFixedConfig.BEES_POLLINATE_MOOBLOOMS.get() && this.runTicks < 200
                 && target != null && target.isAlive() && !bee.hasNectar() && !target.getEntityData().get(Moobloom.SHEARED);
     }

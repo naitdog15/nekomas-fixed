@@ -9,9 +9,6 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
-// 1.20.1's QuadrupedModel ctor has no 1-arg overload; the extra six params are vanilla's young/baby
-// auto-scale knobs, passed as identity values since babies use a separate BabyMoobloomModel swapped
-// in by MoobloomRenderer - the built-in young branch must stay a no-op or it double-applies
 public class MoobloomModel extends QuadrupedModel<Moobloom> {
 
     public MoobloomModel(ModelPart root) {

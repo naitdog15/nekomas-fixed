@@ -44,10 +44,6 @@ import javax.annotation.Nullable;
 import java.util.Iterator;
 import java.util.function.Supplier;
 
-/**
- * Chest support mirrors vanilla's {@code ChestBoat} ({@code ContainerEntity} + {@code HasCustomInventoryScreen})
- * but as a flag on this entity rather than a separate entity type - every entry point must check {@link #hasChest()}.
- */
 public class BigBoat extends Boat implements HasCustomInventoryScreen, ContainerEntity {
 
 	private static final int CONTAINER_SIZE = 27;
@@ -307,8 +303,6 @@ public class BigBoat extends Boat implements HasCustomInventoryScreen, Container
 		return i;
 	}
 
-	/** {@code Boat#destroy(DamageSource)} calls this internally (spawnAtLocation) - overriding it also
-	 * fixes getPickResult()'s drop for free, since vanilla builds that from the same hook. */
 	@Override
 	public Item getDropItem() {
 		return this.dropItemSupplier.get();
@@ -346,17 +340,11 @@ public class BigBoat extends Boat implements HasCustomInventoryScreen, Container
 		return !(other==front||other==back) && super.canCollideWith(other);
 	}
 
-	/** A bigger hull soaks 20% of every hit before Boat's own damage/wobble bookkeeping sees it. */
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		return super.hurt(source, amount*0.8f);
 	}
 
-	/**
-	 * Automation that goes through the item-handler capability rather than {@link net.minecraft.world.Container}
-	 * only sees the boat while the chest is actually on it - dropping the capability when there is no
-	 * chest keeps a plain boat from advertising 27 invisible slots.
-	 */
 	private LazyOptional<?> itemHandler = LazyOptional.of(() -> new InvWrapper(this));
 
 	@Override

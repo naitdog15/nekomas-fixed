@@ -16,10 +16,6 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-// this version's ClientTooltipComponent is getHeight()/getWidth(Font)/renderImage(Font,x,y,GuiGraphics),
-// not 26.2's extractImage(...); renderEntityInInventoryFollowsMouse here still takes an origin+scale,
-// not 26.2's renamed extractEntityInInventoryFollowsMouse rectangle - only reason the call below differs
-// image only - the "Holding: ..." text is AnimalComponent#tooltipLine() on appendHoverText
 public class AnimalTooltipComponent implements ClientTooltipComponent {
     private static LivingEntity cachedEntity;
     private static Level cachedLevel;
@@ -63,8 +59,6 @@ public class AnimalTooltipComponent implements ClientTooltipComponent {
         int height = this.getHeight();
         int centerX = x + width / 2;
         int bottomY = y + height;
-        // 1.20.1's helper wants the offset from the render origin to the "mouse", not the mouse
-        // position itself; feeding it the same wandering point keeps the slow turn the preview had.
         InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, centerX, bottomY, 40,
                 centerX - (x - 15.0F + dx), (bottomY - 50.0F) - (y + 30.0F + dy), livingEntity);
     }

@@ -9,10 +9,6 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import javax.annotation.Nullable;
 
-/**
- * 1.20.1 has no InstantaneousMobEffect class - override isInstantenous() (Mojang's spelling, one "a")
- * and applyInstantenousEffect instead. LIGHTNING_BOLT.create(Level) takes no spawn-reason arg here.
- */
 public class LightningEffect extends MobEffect {
     public LightningEffect(MobEffectCategory category, int color) {
         super(category, color);

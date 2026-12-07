@@ -17,9 +17,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// anchored on the bee handing over its nectar, the one point in releaseOccupant that only runs for
-// a honey delivery. the hive's stored-bee record is package-private so can't appear in this handler's
-// signature - the three values needed are captured instead.
 @Mixin(BeehiveBlockEntity.class)
 public class BeehiveBlockEntityMixin {
 

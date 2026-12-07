@@ -12,9 +12,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-// none of these three carry behaviour of their own - Dismount and Leeching apply in the damage
-// pipeline, Shatter on the slingshot. category is a coarse per-item-class test, not a list; the
-// mod's own sickle and slingshot are widened onto Weapon/Bow in EnchantmentMixin.
 public class EnchantmentRegistry {
 
     public static final DeferredRegister<Enchantment> ENCHANTMENTS =
@@ -76,7 +73,6 @@ public class EnchantmentRegistry {
             return 20 + (level - 1) * 10;
         }
 
-        /** Not offered at the enchanting table: it comes off loot and out of trades. */
         @Override
         public boolean isTreasureOnly() {
             return true;

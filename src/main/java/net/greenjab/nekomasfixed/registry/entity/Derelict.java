@@ -26,11 +26,6 @@ public class Derelict extends Zombie {
         }
     }
 
-    /**
-     * The cloud only ever puffs on a hit that actually landed, so this runs after super - which keeps
-     * vanilla's invulnerability window, knockback and shield handling exactly as they are; a hit
-     * swallowed by the window returns false and leaves the cooldown untouched.
-     */
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean isDamaged = super.hurt(source, amount);

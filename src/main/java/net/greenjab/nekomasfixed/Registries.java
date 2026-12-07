@@ -10,11 +10,13 @@ import net.greenjab.nekomasfixed.registry.registries.EnchantmentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemGroupRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.registry.registries.LootFunctionRegistry;
 import net.greenjab.nekomasfixed.registry.registries.OtherRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ParticleRegistry;
 import net.greenjab.nekomasfixed.registry.registries.RecipeRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ScreenHandlerRegistry;
 import net.greenjab.nekomasfixed.registry.registries.SoundRegistry;
+import net.greenjab.nekomasfixed.registry.registries.VillagerRegistry;
 import net.greenjab.nekomasfixed.registry.worldgen.ModWorldGeneration;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -22,25 +24,14 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * each package supplies its own DeferredRegister statics; this file adds exactly one
- * {@code X.register(modBus)} line per registry, called once from {@link NekomasFixed}'s
- * constructor. a missing line here is a silent registration failure - a new holder class gets its
- * line here, never in any other file.
- */
 public final class Registries {
     private Registries() {
     }
 
-    /**
-     * Forge's own javadoc says to use Keys#ENTITY_DATA_SERIALIZERS for a DeferredRegister here -
-     * never touch {@code EntityDataSerializers.registerSerializer(...)} instead, it assigns ids by
-     * insertion order and risks a silent client/server desync.
-     */
+    // use Keys#ENTITY_DATA_SERIALIZERS, never EntityDataSerializers.registerSerializer
     public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS =
             DeferredRegister.create(ForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, NekomasFixed.NAMESPACE);
 
-    /** {@code Termite.State}'s synched-data serializer; consumed where {@code Termite} defines its synched data. */
     public static final RegistryObject<EntityDataSerializer<Termite.State>> TERMITE_STATE =
             ENTITY_DATA_SERIALIZERS.register("termite_state",
                     () -> EntityDataSerializer.simpleEnum(Termite.State.class));
@@ -48,7 +39,6 @@ public final class Registries {
     public static void registerAll(IEventBus modBus) {
         ENTITY_DATA_SERIALIZERS.register(modBus);
 
-        // registry/registries/**
         BlockRegistry.BLOCKS.register(modBus);
         BlockRegistry.VANILLA_BLOCKS.register(modBus);
         ItemRegistry.ITEMS.register(modBus);
@@ -65,8 +55,10 @@ public final class Registries {
         OtherRegistry.SENSOR_TYPES.register(modBus);
         SoundRegistry.SOUND_EVENTS.register(modBus);
         LootConditionRegistry.LOOT_CONDITIONS.register(modBus);
+        LootFunctionRegistry.LOOT_FUNCTIONS.register(modBus);
+        VillagerRegistry.POI_TYPES.register(modBus);
+        VillagerRegistry.PROFESSIONS.register(modBus);
 
-        // entities/AI/worldgen
         WildfireRegistrations.MEMORY_MODULE_TYPES.register(modBus);
         WildfireRegistrations.SOUND_EVENTS.register(modBus);
         ModWorldGeneration.FEATURES.register(modBus);

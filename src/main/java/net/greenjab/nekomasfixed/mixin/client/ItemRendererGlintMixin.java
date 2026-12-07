@@ -6,22 +6,40 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.greenjab.nekomasfixed.render.other.TintedGlint;
 import net.greenjab.nekomasfixed.util.GlintContext;
 import net.greenjab.nekomasfixed.registry.other.PrismGlint;
+import net.greenjab.nekomasfixed.NekomasFixedClient;
+import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.minecraft.Util;
+import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// tints item foil for prism-coloured stacks. compass/clock and glint_translucent stay vanilla.
+// compass/clock and glint_translucent stay vanilla
 @Mixin(ItemRenderer.class)
 public class ItemRendererGlintMixin {
+
+    @Shadow
+    @Final
+    private ItemModelShaper itemModelShaper;
+
+    @Inject(method = "render", at = @At("HEAD"))
+    private void nekomasfixed$slingshotFrame(ItemStack stack, ItemDisplayContext context, boolean leftHand, PoseStack poseStack,
+                                             MultiBufferSource buffer, int light, int overlay, BakedModel model, CallbackInfo ci) {
+        if (!stack.is(ItemRegistry.SLINGSHOT.get()) || model == itemModelShaper.getItemModel(stack)) return;
+        BakedModel frame = itemModelShaper.getModelManager().getModel(NekomasFixedClient.SLINGSHOT_PULLING);
+        if (model == frame) return;
+        ((ItemRenderer) (Object) this).render(stack, context, leftHand, poseStack, buffer, light, overlay, frame);
+    }
 
     @Inject(method = "render", at = @At("HEAD"))
     private void nekomasfixed$glintEnter(ItemStack stack, ItemDisplayContext context, boolean leftHand, PoseStack poseStack,

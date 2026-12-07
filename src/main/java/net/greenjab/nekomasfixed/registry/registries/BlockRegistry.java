@@ -5,6 +5,7 @@ import net.greenjab.nekomasfixed.registry.block.*;
 import net.greenjab.nekomasfixed.registry.block.cauldron.*;
 import net.greenjab.nekomasfixed.registry.block.enums.ClamType;
 import net.greenjab.nekomasfixed.registry.block.enums.NautilusBlockType;
+import net.greenjab.nekomasfixed.util.ModColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
@@ -24,11 +25,6 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/**
- * Two DeferredRegisters: BLOCKS (nekomasfixed) and VANILLA_BLOCKS (CLOCK/WALL_CLOCK stay
- * minecraft: so existing worlds' placed clocks aren't orphaned). Blocks.shulkerBox(...) and
- * Blocks.never are private vanilla helpers, spelled out below instead of reached via an AT.
- */
 public class BlockRegistry {
 
     public static final DeferredRegister<Block> BLOCKS =
@@ -50,16 +46,15 @@ public class BlockRegistry {
     public static final RegistryObject<Block> NAUTILUS_BLOCK = register("nautilus_block", settings -> new NautilusBlock(NautilusBlockType.REGULAR, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(1F).sound(SoundType.CORAL_BLOCK).pushReaction(PushReaction.DESTROY));
     public static final RegistryObject<Block> ZOMBIE_NAUTILUS_BLOCK = register("zombie_nautilus_block", settings -> new NautilusBlock(NautilusBlockType.ZOMBIE, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(1F).sound(SoundType.CORAL_BLOCK).pushReaction(PushReaction.DESTROY));
     public static final RegistryObject<Block> CORAL_NAUTILUS_BLOCK = register("coral_nautilus_block",settings -> new NautilusBlock(NautilusBlockType.CORAL, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(1F).sound(SoundType.CORAL_BLOCK).pushReaction(PushReaction.DESTROY));
-    // fully qualified - MelonBlock exists in both wildcard-imported packages here
     public static final RegistryObject<Block> GLISTERING_MELON = register("glistering_melon", settings -> new net.greenjab.nekomasfixed.registry.block.MelonBlock(true, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY));
     public static final RegistryObject<Block> GEYSER = register("geyser", GeyserBlock::new , BlockBehaviour.Properties.of().randomTicks().strength(0.5f, 0.5f).lightLevel(ignored -> 15));
+    public static final RegistryObject<Block> GHOST_PEPPER_SHRUB = register("ghost_pepper_shrub", GhostPepperShrubBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().noCollission().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY));
     public static final RegistryObject<Block> KILN = register("kiln", KilnBlock::new,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.GILDED_BLACKSTONE).requiresCorrectToolForDrops().strength(3.5f));
     public static final RegistryObject<Block> PYROTECHNICS_TABLE = register("pyrotechnics_table", PyrotechnicsTableBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).ignitedByLava());
     public static final RegistryObject<Block> CORRUPTED_BEACON = register("corrupted_beacon", CorruptedBeaconBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(5F).requiresCorrectToolForDrops().lightLevel(ignored -> 15).instrument(NoteBlockInstrument.HAT).noOcclusion().isRedstoneConductor(BlockRegistry::never));
     public static final RegistryObject<Block> ENDERMAN_HEAD = register("enderman_head", FloorEndermanHeadHead::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1F).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY).instrument(NoteBlockInstrument.CUSTOM_HEAD));
-    // copyLootTable reads ENDERMAN_HEAD.get() internally, so this must build inside one deferred
-    // lambda, not the eager 3-arg register()
     public static final RegistryObject<Block> WALL_ENDERMAN_HEAD = register("wall_enderman_head",
             () -> new WallEndermanHeadHead(copyLootTable(ENDERMAN_HEAD).mapColor(MapColor.COLOR_BLACK).strength(1F).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> GLOW_TORCH = register(
@@ -105,8 +100,6 @@ public class BlockRegistry {
     public static final RegistryObject<Block> HOLLOW_DARK_OAK_LOG = register("hollow_dark_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.DARK_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> HOLLOW_MANGROVE_LOG = register("hollow_mangrove_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.MANGROVE_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> HOLLOW_CHERRY_LOG = register("hollow_cherry_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.CHERRY_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
-    // pale oak arrives in 1.21.4 - borrows dark oak's material properties since it doesn't exist
-    // as a block on 1.20.1
     public static final RegistryObject<Block> HOLLOW_PALE_OAK_LOG = register("hollow_pale_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.DARK_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> HOLLOW_BAMBOO_BLOCK = register("hollow_bamboo_block", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.BAMBOO_BLOCK).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> HOLLOW_CRIMSON_STEM = register("hollow_crimson_stem", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.CRIMSON_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
@@ -128,11 +121,11 @@ public class BlockRegistry {
     public static final RegistryObject<Block> CLOCK = registerVanilla("clock", FloorClockBlock::new, BlockBehaviour.Properties.of().noCollission().mapColor(MapColor.COLOR_YELLOW).strength(0.2F).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY));
     public static final RegistryObject<Block> WALL_CLOCK = registerVanilla("wall_clock",
             () -> new WallClockBlock(copyLootTable(CLOCK).noCollission().mapColor(MapColor.COLOR_YELLOW).strength(0.2F).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY)));
-    public static final RegistryObject<Block> HONEY_CAULDRON = register("honey_cauldron", HoneyCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON));
-    public static final RegistryObject<Block> MAGMA_CAULDRON = register("magma_cauldron", MagmaCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON));
-    public static final RegistryObject<Block> SLIME_CAULDRON = register("slime_cauldron", SlimeCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON));
-    public static final RegistryObject<Block> ICE_CAULDRON = register("ice_cauldron", IceCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON));
-    public static final RegistryObject<Block> SOUP_CAULDRON = register("soup_cauldron", SoupCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON));
+    public static final RegistryObject<Block> HONEY_CAULDRON = register("honey_cauldron", HoneyCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON));
+    public static final RegistryObject<Block> MAGMA_CAULDRON = register("magma_cauldron", MagmaCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON));
+    public static final RegistryObject<Block> SLIME_CAULDRON = register("slime_cauldron", SlimeCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON));
+    public static final RegistryObject<Block> ICE_CAULDRON = register("ice_cauldron", IceCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON));
+    public static final RegistryObject<Block> SOUP_CAULDRON = register("soup_cauldron", SoupCauldronBlock::new, BlockBehaviour.Properties.copy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON));
 
 
 
@@ -183,6 +176,14 @@ public class BlockRegistry {
     public static final RegistryObject<Block> AQUA_BED = registerBedBlock("aqua_bed", DyeColor.LIGHT_BLUE);
     public static final RegistryObject<Block> INDIGO_BED = registerBedBlock("indigo_bed", DyeColor.MAGENTA);
     public static final RegistryObject<Block> MAROON_BED = registerBedBlock("maroon_bed", DyeColor.RED);
+    public static final RegistryObject<Block> AMBER_BANNER = registerBannerBlock("amber_banner", ModColors.AMBER, DyeColor.YELLOW);
+    public static final RegistryObject<Block> AQUA_BANNER = registerBannerBlock("aqua_banner", ModColors.AQUA, DyeColor.LIGHT_BLUE);
+    public static final RegistryObject<Block> INDIGO_BANNER = registerBannerBlock("indigo_banner", ModColors.INDIGO, DyeColor.MAGENTA);
+    public static final RegistryObject<Block> MAROON_BANNER = registerBannerBlock("maroon_banner", ModColors.MAROON, DyeColor.RED);
+    public static final RegistryObject<Block> AMBER_WALL_BANNER = registerWallBannerBlock("amber_wall_banner", ModColors.AMBER, DyeColor.YELLOW, AMBER_BANNER);
+    public static final RegistryObject<Block> AQUA_WALL_BANNER = registerWallBannerBlock("aqua_wall_banner", ModColors.AQUA, DyeColor.LIGHT_BLUE, AQUA_BANNER);
+    public static final RegistryObject<Block> INDIGO_WALL_BANNER = registerWallBannerBlock("indigo_wall_banner", ModColors.INDIGO, DyeColor.MAGENTA, INDIGO_BANNER);
+    public static final RegistryObject<Block> MAROON_WALL_BANNER = registerWallBannerBlock("maroon_wall_banner", ModColors.MAROON, DyeColor.RED, MAROON_BANNER);
 
     public static final RegistryObject<Block> AMBER_CANDLE = register("amber_candle", CandleBlock::new, createCandleSettings(MapColor.COLOR_YELLOW));
     public static final RegistryObject<Block> AQUA_CANDLE = register("aqua_candle", CandleBlock::new, createCandleSettings(MapColor.WARPED_NYLIUM));
@@ -335,10 +336,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block> MAROON_SPOTTED_CARPET = register("maroon_spotted_carpet", CarpetBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.GUITAR).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
 
 
-    // settings (arg 3) is evaluated eagerly at field-init time, so this overload is only safe with
-    // no cross-reference to another RegistryObject in this file - see the single-lambda overload
-    // below for those. No Properties.setId() on 1.20.1 (a 1.20.5+ addition) - DeferredRegister
-    // keys off the supplier's own id instead.
+    // settings is evaluated eagerly, so no RegistryObject cross-refs here
     private static RegistryObject<Block> register(String id, BlockBehaviour.Properties settings) {
         return register(id, Block::new, settings);
     }
@@ -358,8 +356,6 @@ public class BlockRegistry {
     public static BlockBehaviour.Properties createCandleSettings(MapColor mapColor) {
         return BlockBehaviour.Properties.of().mapColor(mapColor).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY);
     }
-    // Supplier<Block>, not Block, so callers never need a bare .get() at field-init time -
-    // lootFrom(Supplier) stays lazy until loot-table lookup time.
     private static BlockBehaviour.Properties copyLootTable(Supplier<? extends Block> block) {
         return BlockBehaviour.Properties.of().lootFrom(block);
     }
@@ -371,8 +367,6 @@ public class BlockRegistry {
     private static RegistryObject<Block> registerStainedGlassPaneBlock(String id, DyeColor color) {
         return register(id, (settings) -> new StainedGlassPaneBlock(color, settings), BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion());
     }
-    // vanilla's shulkerBox(...) recipe spelled out here - open box doesn't suffocate/block sight,
-    // always conducts redstone
     private static RegistryObject<Block> registerShulkerBoxBlock(String id, DyeColor color) {
         BlockBehaviour.StatePredicate closed = (state, world, pos) ->
                 !(world.getBlockEntity(pos) instanceof ShulkerBoxBlockEntity shulkerBox) || shulkerBox.isClosed();
@@ -381,8 +375,6 @@ public class BlockRegistry {
                         .dynamicShape().noOcclusion().isSuffocating(closed).isViewBlocking(closed)
                         .pushReaction(PushReaction.DESTROY).isRedstoneConductor(BlockRegistry::always));
     }
-    // Supplier<Block>, not Block - base.get() only runs inside the deferred lambda, after the base
-    // block is registered
     private static RegistryObject<Block> registerOldStairsBlock(String id, Supplier<? extends Block> base) {
         return register(id, () -> new StairBlock(base.get().defaultBlockState(), BlockBehaviour.Properties.copy(base.get())));
     }
@@ -396,8 +388,6 @@ public class BlockRegistry {
         return false;
     }
 
-    // no bounce-restitution property on 1.20.1 - BedBlock.bounceUp() hard-codes the 0.66 factor,
-    // so these beds already bounce like vanilla ones without declaring it
     private static RegistryObject<Block> registerBedBlock(String id, DyeColor color) {
         return register(id,
                 settings -> new BedBlock(color, settings),
@@ -411,6 +401,17 @@ public class BlockRegistry {
                         .ignitedByLava()
                         .pushReaction(PushReaction.DESTROY)
         );
+    }
+
+    private static BlockBehaviour.Properties bannerProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS)
+                .noCollission().strength(1.0F).sound(SoundType.WOOD).ignitedByLava();
+    }
+    private static RegistryObject<Block> registerBannerBlock(String id, ModColors ancient, DyeColor dye) {
+        return register(id, settings -> new AncientBannerBlock(ancient, dye, settings), bannerProperties());
+    }
+    private static RegistryObject<Block> registerWallBannerBlock(String id, ModColors ancient, DyeColor dye, RegistryObject<Block> banner) {
+        return register(id, () -> new AncientWallBannerBlock(ancient, dye, bannerProperties().lootFrom(banner)));
     }
 
 }

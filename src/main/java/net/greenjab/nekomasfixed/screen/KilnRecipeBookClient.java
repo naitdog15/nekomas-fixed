@@ -20,14 +20,6 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.Set;
 
-/**
- * three tabs (search / blocks / misc) plus the rule sorting a kiln recipe into one of them.
- * everything here is client-only ({@link RecipeBookCategories} and its registration event both
- * are), which is why {@link ModRecipeBookType#KILN} - needed by the common {@link KilnMenu} - lives
- * on its own instead.
- * the search tab holds no recipes of its own; it's an aggregate over the other two, like vanilla's
- * furnace search tab, or it opens empty.
- */
 @OnlyIn(Dist.CLIENT)
 public final class KilnRecipeBookClient {
     private KilnRecipeBookClient() {
@@ -55,7 +47,6 @@ public final class KilnRecipeBookClient {
         }
     }
 
-    /** fuel is the same list the vanilla furnaces accept - a kiln burns anything they do. */
     public static final class KilnRecipeBookComponent extends AbstractFurnaceRecipeBookComponent {
         @Override
         protected Set<Item> getFuelItems() {

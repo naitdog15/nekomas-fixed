@@ -60,7 +60,6 @@ import java.util.Map;
 
 public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, SimpleWaterloggedBlock{
     public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 15);
-    // two-thick bark on the four faces around the log's own axis, leaving the ends open
     private static final VoxelShape SIDE_DOWN = Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
     private static final VoxelShape SIDE_UP = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
     private static final VoxelShape SIDE_WEST = Block.box(0.0, 0.0, 0.0, 2.0, 16.0, 16.0);
@@ -68,7 +67,6 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
     private static final VoxelShape SIDE_EAST_Y = Block.box(14.0, 0.0, 0.0, 16.0, 15.0, 16.0);
     private static final VoxelShape SIDE_NORTH = Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 2.0);
     private static final VoxelShape SIDE_SOUTH = Block.box(0.0, 0.0, 14.0, 16.0, 16.0, 16.0);
-    /** what a stored block fills the bore with */
     private static final VoxelShape CORE = Block.box(2.0, 2.0, 2.0, 14.0, 14.0, 14.0);
 
     private static final Map<Direction.Axis, VoxelShape> SHAPES_BY_AXIS = Maps.newEnumMap(Map.of(
@@ -101,7 +99,6 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    /** The log itself is a baked model; the block entity only draws whatever is stuffed inside it. */
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -154,7 +151,6 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
         return SimpleWaterloggedBlock.super.canPlaceLiquid(level, pos, state, fluid);
     }
 
-    /** Water still shows through a pane or a block of glass stuffed in the bore, nothing else. */
     private static boolean isGlassLike(ItemStack stack) {
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
         return id != null && id.getPath().contains("glass");
@@ -173,14 +169,12 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack stack = player.getItemInHand(hand);
-        // axe-stripping is left to AxeItem#useOn through getToolModifiedState below, so Forge's tool-modification event can veto it
         if (level instanceof ServerLevel serverLevel) {
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof HollowLogBlockEntity logBE) {
                 if (stack.getItem() instanceof BlockItem blockItem) {
                     if (blockItem.getBlock().defaultBlockState().is(BlockTags.FLOWERS) && logBE.getStoredBlock().is(BlockTags.FLOWER_POTS)) {
-                        // FLOWERS tag membership doesn't guarantee a FlowerPotBlock mapping (tall flowers are
-                        // unpottable) - the null branch below is intentional, never collapse to .get(key).get().
+                        // tall flowers have no pot mapping, keep the null branch
                         Block plant = blockItem.getBlock();
                         java.util.function.Supplier<? extends Block> pottedSupplier =
                                 ((FlowerPotBlock) Blocks.FLOWER_POT).getFullPotsView().get(ForgeRegistries.BLOCKS.getKey(plant));
@@ -228,7 +222,6 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
         return super.use(state, level, pos, player, hand, hit);
     }
 
-    // AxeItem#useOn asks this hook for both sneaking and plain right-clicks (use() passes an axe through).
     @Override
     public BlockState getToolModifiedState(BlockState state, UseOnContext context, ToolAction toolAction, boolean simulate) {
         if (toolAction == ToolActions.AXE_STRIP) {
@@ -242,7 +235,6 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        // axe-strip and same-block state changes keep the block entity, so the contents stay put
         if (newState.getBlock() instanceof HollowLogBlock) return;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof HollowLogBlockEntity be && !be.getStoredStack().isEmpty()) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), be.getStoredStack().copy());

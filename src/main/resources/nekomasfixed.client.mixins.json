@@ -5,7 +5,10 @@
   "minVersion": "0.8",
   "client": [
     "AbstractMinecartEntityRendererMixin",
+    "BannerRendererMixin",
     "BedRendererMixin",
+    "BlockEntityWithoutLevelRendererMixin",
+    "CustomHeadLayerMixin",
     "EquipmentLayerRendererMixin",
     "FlameFeatureRendererMixin",
     "HumanoidArmorLayerGlintMixin",

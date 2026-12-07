@@ -18,18 +18,13 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Map;
 
-/**
- * every other package's own registration/event logic lives in its own holder class; this
- * constructor only fans out to them.
- */
 @Mod(NekomasFixed.NAMESPACE)
 public class NekomasFixed {
     public static final String MOD_NAME = "Nekoma' Fixed Minecraft";
     public static final String NAMESPACE = "nekomasfixed";
     public static final Logger LOGGER = LoggerFactory.getLogger(NAMESPACE);
 
-    // ModBusEvents/ForgeBusEvents/ModBusClientEvents self-register via FML's annotation scan - don't
-    // add a manual .register() call for them here.
+    // ModBusEvents, ForgeBusEvents and ModBusClientEvents self-register
     public NekomasFixed() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         Registries.registerAll(modBus);
@@ -42,8 +37,6 @@ public class NekomasFixed {
         return ResourceLocation.fromNamespaceAndPath(NAMESPACE, path);
     }
 
-    /** 1.20.1 has no data-component ItemEnchantments; enchantments live in the vanilla
-     * Map&lt;Enchantment, Integer&gt; returned by EnchantmentHelper. */
     public static int enchantLevel(ItemStack stack, String name) {
         int level = 0;
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(stack);

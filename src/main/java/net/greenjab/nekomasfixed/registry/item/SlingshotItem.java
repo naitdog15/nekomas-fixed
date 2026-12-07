@@ -58,8 +58,6 @@ public class SlingshotItem extends ProjectileWeaponItem {
         playerEntity.awardStat(Stats.ITEM_USED.get(this));
     }
 
-    // resin clump isn't in this version on its own - only exists if another mod supplies it,
-    // so it's looked up by name and ignored quietly when absent
     private static boolean isResinClump(ItemStack stack) {
         return NekomasFixedConfig.BACKPORTED_SLINGSHOT_AMMO.get()
                 && BackportedContent.RESIN_CLUMP.isPresent()

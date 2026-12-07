@@ -27,14 +27,10 @@ public class FakeBoat extends Entity {
         super(fakeBoatEntityEntityType, level);
     }
 
-	// Nothing of this entity's own is synced - it is a positional stand-in for the hull it belongs to,
-	// and everything worth sending to the client already lives on the owner.
 	@Override
 	protected void defineSynchedData() {
 	}
 
-	// Sits flush with the hull it stands in for, so the eyes belong at the top of the box rather than
-	// at the usual fraction of it - the same place a boat puts them.
 	@Override
 	protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
 		return dimensions.height;
@@ -58,7 +54,6 @@ public class FakeBoat extends Entity {
 		return false;
 	}
 
-	/** A hit on either half of the hull is a hit on the real boat, unless it came from someone aboard. */
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (owner==null || owner.getPassengers().contains(source.getEntity())) return false;
@@ -104,9 +99,6 @@ public class FakeBoat extends Entity {
 
 			for (Entity entity : list) {
 				if (!entity.hasPassenger(owner) && !owner.getPassengers().contains(entity)) {
-					// Water animals are shoved aside rather than boarded, the same exception vanilla makes
-					// for its own boats; the passenger count is the room check, and it already accounts
-					// for whether a chest is taking up a seat.
 					if (bl
 							&& owner.getPassengers().size() < owner.getMaxPassengers()
 							&& !entity.isPassenger()

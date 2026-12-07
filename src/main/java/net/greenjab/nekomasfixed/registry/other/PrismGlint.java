@@ -18,9 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** One armour-glint colour set: the 20 dye glints plus the 10 treasure ones. A plain table rather
- * than a registry, since 1.20.1 has no synced dynamic registries and the set is fixed. The stack
- * only stores the id. */
 public final class PrismGlint {
 
     private static final Map<String, PrismGlint> ALL = new LinkedHashMap<>();
@@ -72,7 +69,6 @@ public final class PrismGlint {
         return glint;
     }
 
-    /** extra is a raw colour appended after the dye colours, or -1 for none. */
     private static PrismGlint treasure(String id, int cycleTicks, @Nullable ResourceLocation texture, int extra, String... dyeNames) {
         int[] colors = new int[dyeNames.length + (extra >= 0 ? 1 : 0)];
         for (int i = 0; i < dyeNames.length; i++) {
@@ -110,7 +106,6 @@ public final class PrismGlint {
         return id == null ? null : byId(id);
     }
 
-    /** opaque 0xFFRRGGBB at the given wall-clock time. */
     public int colorAt(long millis) {
         if (colors.length == 1) {
             return 0xFF000000 | colors[0];

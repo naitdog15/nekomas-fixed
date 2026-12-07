@@ -73,7 +73,6 @@ public class FoxMixin {
                 foxEntity.setItemInHand(InteractionHand.MAIN_HAND, Items.GLASS_BOTTLE.getDefaultInstance());
             }
         }else if(stack.is(Items.BUCKET) && randInt){
-            // no Entity#getNearestViewDirection on this version - snap the look vector to an axis by hand
             Vec3 look = foxEntity.getViewVector(1.0F);
             Direction viewDir = Direction.getNearest(look.x, look.y, look.z);
             if(world.getFluidState(foxEntity.blockPosition().below().relative(viewDir)).is(Fluids.WATER)){

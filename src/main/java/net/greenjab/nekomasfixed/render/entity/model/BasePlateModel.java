@@ -10,8 +10,6 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
-// yaw needs partialTick, unavailable in setupAnim's 5-float signature, so BasePlateFeatureRenderer
-// sets this field before calling setupAnim - same pattern as WildfireModel.bodyRot
 public class BasePlateModel extends TargetDummyArmorModel {
 
 	private final ModelPart basePlate;
@@ -22,14 +20,11 @@ public class BasePlateModel extends TargetDummyArmorModel {
 		this.basePlate = modelPart.getChild("base_plate");
 	}
 
-	/** The seven parts {@code HumanoidModel}'s constructor looks up. */
 	private static final String[] HUMANOID_PARTS = {
 			"head", "hat", "body", "right_arm", "left_arm", "right_leg", "left_leg"
 	};
 
 	public static LayerDefinition getTexturedModelData() {
-		// humanoid parts still have to exist or the inherited constructor can't find them - 1.20.1 has
-		// no way to strip cubes off a built mesh, so they go in empty
 		MeshDefinition modelData = new MeshDefinition();
 		PartDefinition modelPartData = modelData.getRoot();
 		for (String part : HUMANOID_PARTS) {

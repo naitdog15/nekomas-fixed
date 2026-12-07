@@ -25,11 +25,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import javax.annotation.Nullable;
 
-// an Item constructor calls createIntrusiveHolder, which would crash at registry freeze for a
-// lazy, never-registered StandingAndWallBlockItem - so this class instantiates NO Item at all,
-// instead mirroring StandingAndWallBlockItem's placement logic directly against the two Block
-// instances. called from a mixin on Item#useOn gated on Items.CLOCK; see ClientSyncHandler/SyncHandler
-// for the networking side.
+// an Item ctor here breaks registry freeze, so none is built
 public final class ClockPlacement {
     private ClockPlacement() {
     }
@@ -62,8 +58,6 @@ public final class ClockPlacement {
         if (placedState.is(state.getBlock())) {
             placedState = updateBlockStateFromTag(pos, level, stack, placedState);
             BlockItem.updateCustomBlockEntityTag(level, player, pos, stack);
-            // stored time lives on our own stack data, not BlockEntityTag, so the vanilla restore above
-            // never carries it. check key presence, not value - 0 is a real (midnight) reading.
             if (StackData.contains(stack, StackData.KEY_STORED_TIME) && level.getBlockEntity(pos) instanceof ClockBlockEntity clock) clock.setStoredTime(StackData.readStoredTime(stack).time());
             placedState.getBlock().setPlacedBy(level, pos, placedState, player, stack);
             if (player instanceof ServerPlayer serverPlayer) {
@@ -81,8 +75,6 @@ public final class ClockPlacement {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    // StandingAndWallBlockItem#getPlacementState's exact loop (attachmentDirection = DOWN), reproduced
-    // directly against the two Block instances.
     @Nullable
     private static BlockState getPlacementState(BlockPlaceContext context, Block floorBlock, Block wallBlock) {
         BlockState wallState = wallBlock.getStateForPlacement(context);
@@ -100,13 +92,10 @@ public final class ClockPlacement {
         return result != null && context.getLevel().isUnobstructed(result, pos, CollisionContext.empty()) ? result : null;
     }
 
-    /** {@code BlockItem#placeBlock}'s default body. */
     private static boolean placeBlock(BlockPlaceContext context, BlockState state) {
         return context.getLevel().setBlock(context.getClickedPos(), state, 11);
     }
 
-    // mirrors BlockItem#updateBlockStateFromTag exactly (applies a BlockStateTag NBT compound to the
-    // placed state) rather than via a mixin invoker, since it only needs the public StateDefinition/Property API.
     private static BlockState updateBlockStateFromTag(BlockPos pos, Level level, ItemStack stack, BlockState placedState) {
         BlockState state = placedState;
         CompoundTag tag = stack.getTag();
@@ -130,7 +119,6 @@ public final class ClockPlacement {
         return state;
     }
 
-    /** {@code BlockItem#updateState}'s exact body. */
     private static <T extends Comparable<T>> BlockState updateState(BlockState state, Property<T> property, String value) {
         return property.getValue(value).map(parsed -> state.setValue(property, parsed)).orElse(state);
     }

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nekomasfixed:allium_flower_crown"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_allium": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:allium"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_allium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nekomasfixed:allium_flower_crown"
+    ]
+  }
+}

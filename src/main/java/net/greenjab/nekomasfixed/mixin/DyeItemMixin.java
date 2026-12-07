@@ -24,15 +24,10 @@ import java.util.Map;
 
 import static net.greenjab.nekomasfixed.util.ModColors.*;
 
-// On 1.20.1, DyeItem#tryApplyToSign(Level, SignBlockEntity, boolean, Player) has no ItemStack
-// parameter — the dye identity comes from `this` (the mixin's own target instance) instead, since
-// it is an instance method on the dye item itself.
 @Mixin(DyeItem.class)
 public class DyeItemMixin {
 
-    // the four extra dyes borrow a vanilla DyeColor, and every DyeItem files itself into byColor on
-    // construction - letting them would leave DyeItem.byColor(YELLOW) answering "amber", which a bred
-    // sheep's colour lookup and the shepherd's dye trade both read. mod dyes skip the map instead.
+    // mod dyes skip byColor so vanilla's yellow etc stay put
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", remap = false))
     private Object keepVanillaDyeForBorrowedColor(Map<DyeColor, DyeItem> itemByColor, Object color, Object dye, Operation<Object> original) {
         if (dye instanceof ModDyeItems) return null;

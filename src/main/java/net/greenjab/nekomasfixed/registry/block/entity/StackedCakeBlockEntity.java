@@ -45,7 +45,6 @@ public class StackedCakeBlockEntity extends BlockEntity {
         CANDLE_STATE = readState(tag, "candle");
     }
 
-    /** A layer that will not encode is left out entirely, and reads back as no layer at all. */
     private static void putState(CompoundTag tag, String key, BlockState state) {
         DataResult<Tag> encoded = BlockState.CODEC.encodeStart(NbtOps.INSTANCE, state);
         encoded.error().ifPresent(error -> LOGGER.error("nekomasfixed: could not save the stacked cake's '{}': {}", key, error.message()));

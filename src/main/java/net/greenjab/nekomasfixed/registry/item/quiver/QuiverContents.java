@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-// mutable copy of a quiver's arrows; newest stack first. written back with StackData.writeQuiver.
 public class QuiverContents {
     public static final int MAX_ARROWS = 9 * 64;
 
@@ -33,7 +32,6 @@ public class QuiverContents {
         return total;
     }
 
-    /** moves up to the free space out of toAdd; returns how many went in. */
     public int tryInsert(ItemStack toAdd) {
         if (!canItemBeInQuiver(toAdd)) return 0;
         int amount = Math.min(toAdd.getCount(), MAX_ARROWS - getTotalArrowCount());

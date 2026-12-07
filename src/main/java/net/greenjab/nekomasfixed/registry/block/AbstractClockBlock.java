@@ -141,7 +141,6 @@ public abstract class AbstractClockBlock extends BaseEntityBlock {
 		super.onRemove(state, level, pos, newState, moved);
 	}
 
-	/** Split out so the wall variant can notify along its own facing instead. */
 	protected void notifyNeighborsOnRemoval(BlockState state, Level level, BlockPos pos) {
 		if (state.getValue(POWERED)) {
 			this.updateNeighbors(state.setValue(POWERED, false), level, pos);

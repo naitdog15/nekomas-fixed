@@ -19,7 +19,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class FireBomb extends Projectile {
 
-    /** Deliberately far below mob gravity - the bomb is lobbed on a long, lazy arc. */
     static final double GRAVITY = 0.03;
 
     private static final ExplosionDamageCalculator EXPLOSION_BEHAVIOR = new ExplosionDamageCalculator()  {
@@ -65,8 +64,6 @@ public class FireBomb extends Projectile {
         this.updateRotation();
         this.checkInsideBlocks();
         super.tick();
-        // The impact goes straight through, gated by the projectile impact event the way every
-        // other projectile in the game gates it.
         if (hitResult.getType() != HitResult.Type.MISS && this.isAlive()
                 && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hitResult)) {
             this.onHit(hitResult);
@@ -79,7 +76,6 @@ public class FireBomb extends Projectile {
         if (!(entity instanceof WildfireEntity)) {
             super.onHitEntity(entityHitResult);
             if (!this.level().isClientSide()) {
-                // A null DamageSource makes Explosion build the standard entity-attributed one itself.
                 this.level().explode(this, null, EXPLOSION_BEHAVIOR, entity.getX(), entity.getY() + 1, entity.getZ(), 1, net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(this.level(), this.getOwner()), Level.ExplosionInteraction.MOB);
                 this.discard();
             }

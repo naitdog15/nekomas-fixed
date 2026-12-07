@@ -188,9 +188,6 @@ public class PyrotechnicsMenu extends AbstractContainerMenu {
         return false;
     }
 
-    // vanilla's own NBT shape: an Explosion compound with byte Type/Trail/Flicker and int-array
-    // Colors/FadeColors, and a Fireworks compound with byte Flight plus an Explosions list of those.
-    // type bytes are vanilla's numbering: 0 small ball, 1 large ball, 2 star, 3 creeper, 4 burst.
     private static final Map<Item, Byte> TYPE_MODIFIER_MAP = Map.of(
             Items.FIRE_CHARGE, (byte) 1,   // large ball
             Items.FEATHER, (byte) 4,        // burst

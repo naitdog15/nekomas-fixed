@@ -16,13 +16,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-// needs the full serialized entity NBT, not a tooltip summary - both live callers (shell destroyed,
-// nautilus block entity releasing its guest) actually reconstruct and spawn the entity from this.
-// no 1.20.1 counterpart to the Fabric-side TypedEntityData/TagValueOutput/etc, so this is plain
-// codecs instead, read/written through StackData under key "animal", never a 1.21+ data component.
 public record AnimalComponent(List<AnimalComponent.StoredEntityData> animal) {
-    // 1.20.1 NBT keys, not the post-1.21 snake_case names (fall_distance, sleeping_pos, etc) -
-    // those don't exist in this NBT and pruning them silently keeps stale state
     public static final List<String> IRRELEVANT_ANIMAL_NBT_KEYS = Arrays.asList(
             "Air", "ArmorDropChances", "HandDropChances", "Brain", "CanPickUpLoot", "DeathTime",
             "FallDistance", "FallFlying", "Fire", "HurtByTimestamp", "HurtTime", "LeftHanded", "Motion",
@@ -56,8 +50,6 @@ public record AnimalComponent(List<AnimalComponent.StoredEntityData> animal) {
 
     public static final AnimalComponent DEFAULT = new AnimalComponent(List.of());
 
-    // variant may not be namespaced here (unlike the original's assumed split(":")[1], which would
-    // throw) - take the last segment when there is one, else the whole string
     public Optional<Component> tooltipLine() {
         if (this.animal.isEmpty()) {
             return Optional.empty();

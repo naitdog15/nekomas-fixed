@@ -13,10 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// result slot is filled imperatively here, so the check must sit at the head of createResult and
-// clear the slot itself the way the no-recipe branch does - leaving it alone would keep whatever the
-// previous ingredients produced on screen. containers are declared on ItemCombinerMenu, not
-// SmithingMenu, hence extending it instead of shadowing them.
 @Mixin(SmithingMenu.class)
 public abstract class SmithingMenuMixin extends ItemCombinerMenu {
 

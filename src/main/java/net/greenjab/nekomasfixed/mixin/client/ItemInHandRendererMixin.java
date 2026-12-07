@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
-// only one 20.0f literal in renderArmWithItem (bow draw tick count), so no ordinal is needed here.
+// only one 20.0f literal here, no ordinal
 @Mixin(ItemInHandRenderer.class)
 public class ItemInHandRendererMixin {
 

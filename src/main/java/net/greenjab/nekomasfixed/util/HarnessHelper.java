@@ -5,10 +5,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * ghast harness wearing/removal/slot is owned by whatever supplies the happy ghast; this only gates
- * the creative tab listing and the equip interaction for this mod's own four.
- */
 public final class HarnessHelper {
 
     private HarnessHelper() {

@@ -7,11 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-/**
- * Client-side receiver for {@link UpdateClockPayload}, reached only through
- * {@code DistExecutor.unsafeRunWhenOn(Dist.CLIENT, ...)} in {@code UpdateClockPayload.handle} —
- * never called directly from common code.
- */
 @OnlyIn(Dist.CLIENT)
 public final class ClientSyncHandler {
     private ClientSyncHandler() {

@@ -38,8 +38,6 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-// 1.20.1 port: render types are cloned vanilla glint composites (GlintRenderTypes) with the
-// texture swapped for a recoloured DynamicTexture. render thread only.
 public final class TintedGlint {
     private static final Logger LOGGER = LoggerFactory.getLogger("nekomasfixed/TintedGlint");
 

@@ -35,7 +35,6 @@ import java.util.Set;
 
 public class TermitehiveBlockEntity extends BlockEntity {
     static final Logger LOGGER = LogUtils.getLogger();
-    // mirrors AnimalComponent.IRRELEVANT_ANIMAL_NBT_KEYS plus the two pollination counters
     static final List<String> IRRELEVANT_TERMITE_NBT_KEYS = Arrays.asList(
             "Air",
             "ArmorDropChances",
@@ -74,8 +73,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
         super(BlockEntityTypeRegistry.TERMITE_HIVE_BLOCK_ENTITY.get(), pos, state);
     }
 
-    // setChanged empties the hive (swarm comes out), so restoring a populated hive must go through
-    // addTermite - which deliberately does not mark it - never load a tag then call this.
     @Override
     public void setChanged() {
         this.angerTermites(TermitehiveBlockEntity.TermiteState.EMERGENCY);
@@ -91,7 +88,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
     }
 
     public void angerTermites(TermitehiveBlockEntity.TermiteState termiteState) {
-        // Nothing to swarm out into before the hive is in a world; the occupants stay put until it is.
         if (this.level == null) {
             return;
         }
@@ -108,7 +104,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
     }
 
 
-    // nothing inside the hive changes here, so deliberately nothing to mark dirty - that would empty it
     public void onTermiteDeposit(net.greenjab.nekomasfixed.registry.entity.Termite termite) {
         if (this.level == null) {
             return;
@@ -127,7 +122,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
             entity.stopRiding();
             entity.ejectPassengers();
             entity.dropLeash(true, true);
-            // unload before it settles in, so the load isn't still on its back when the hive releases it
             if (entity.isLaden()) {
                 this.onTermiteDeposit(entity);
                 entity.setLaden(false);
@@ -233,8 +227,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
         }
     }
 
-    // no key at all when empty, so copying this block entity onto a stack never stamps a leftover
-    // empty list; writes the live tick counts so a termite keeps its queue position across a save.
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
@@ -269,7 +261,6 @@ public class TermitehiveBlockEntity extends BlockEntity {
 
     }
 
-    // kept as a plain CompoundTag with its own "id" key, via EntityNbtHelper - same shape AnimalComponent.StoredEntityData uses
     public record TermiteData(CompoundTag entityData, int ticksInHive, int minTicksInHive) {
         public static final Codec<TermitehiveBlockEntity.TermiteData> CODEC = RecordCodecBuilder.create(
                  instance -> instance.group(

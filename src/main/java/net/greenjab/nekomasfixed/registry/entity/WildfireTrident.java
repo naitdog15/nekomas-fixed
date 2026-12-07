@@ -25,12 +25,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 
-/**
- * Mirrors vanilla's {@code ThrownTrident} structurally: a stored {@code tridentItem} field (rather
- * than a base-class pickup slot) and a single abstract {@code protected ItemStack getPickupItem()}
- * to fill in, with {@code EnchantmentHelper.doPostHurtEffects}/{@code doPostDamageEffects} called
- * separately on hit.
- */
 public class WildfireTrident extends AbstractArrow {
 	private static final EntityDataAccessor<Byte> LOYALTY = SynchedEntityData.defineId(WildfireTrident.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Boolean> ENCHANTED = SynchedEntityData.defineId(WildfireTrident.class, EntityDataSerializers.BOOLEAN);
@@ -131,7 +125,6 @@ public class WildfireTrident extends AbstractArrow {
 		this.playSound(hitSound, 1.0F, 1.0F);
 	}
 
-	/** The stack this trident was thrown as - 1.20.1's AbstractArrow has no weapon-item hook of its own. */
 	public ItemStack getWeaponItem() {
 		return this.tridentItem.copy();
 	}

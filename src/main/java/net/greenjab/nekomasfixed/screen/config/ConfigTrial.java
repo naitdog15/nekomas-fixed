@@ -10,11 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/**
- * every toggle reads its current value out of the toml files and writes it straight back, so the
- * screen and a hand-edited file can never disagree; closing the screen saves both.
- * categories mirror the files' own grouping, with mod-gated options collected under Connected Mods.
- */
 public class ConfigTrial {
 
     public static Screen createConfigScreen(Screen parentScreen) {
@@ -178,7 +173,6 @@ public class ConfigTrial {
                 .build());
     }
 
-    // for the handful of settings that are only read while the game starts
     private static void restartToggle(ConfigCategory category, ConfigEntryBuilder entryBuilder,
                                       ForgeConfigSpec spec, ForgeConfigSpec.BooleanValue option, int tooltipLines) {
         String key = tomlKey(option);
@@ -194,7 +188,6 @@ public class ConfigTrial {
                 .build());
     }
 
-    // isLoaded check first means a value is never demanded before the spec exists.
     private static boolean read(ForgeConfigSpec spec, ForgeConfigSpec.BooleanValue option) {
         return spec.isLoaded() ? option.get() : option.getDefault();
     }

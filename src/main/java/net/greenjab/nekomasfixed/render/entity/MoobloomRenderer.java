@@ -15,8 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.HashMap;
 import java.util.Map;
 
-// no AgeableMobRenderer here: the baby model is a bespoke mesh, not an auto-scaled adult, so
-// this.model (protected on LivingEntityRenderer) is swapped by hand before super.render() runs
 public class MoobloomRenderer extends MobRenderer<Moobloom, MoobloomModel> {
     private static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
     private final MoobloomModel adultModel;

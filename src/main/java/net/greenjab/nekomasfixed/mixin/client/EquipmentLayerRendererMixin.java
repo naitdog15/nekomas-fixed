@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-// getArmorResource is a Forge addition, not vanilla, hence remap = false. layer suffix follows the
-// same rule the model's own inner/outer choice uses: leggings slot is layer 2, else layer 1.
+// Forge addition, so remap = false
 @Mixin(HumanoidArmorLayer.class)
 public class EquipmentLayerRendererMixin {
 

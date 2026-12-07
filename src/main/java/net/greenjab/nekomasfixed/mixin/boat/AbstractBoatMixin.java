@@ -17,8 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// invFriction is a private field, so it's @Shadow-ed instead of captured as a local; the illager
-// hook rides a FIELD read (isClientSide), not an INVOKE, since that's what the check actually is.
+// FIELD read (isClientSide), not INVOKE
 @Mixin(Boat.class)
 public abstract class AbstractBoatMixin {
 

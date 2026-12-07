@@ -25,8 +25,6 @@ import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-// items opt in via Item#initializeClient -> IClientItemExtensions#getCustomRenderer(); only reached
-// when the item model declares builtin/entity, otherwise it draws as a flat sprite
 @Mod.EventBusSubscriber(modid = NekomasFixed.NAMESPACE, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class NekomasFixedBEWLR extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation TRIDENT_TEXTURE = NekomasFixed.id("textures/entity/wildfire_trident/default.png");

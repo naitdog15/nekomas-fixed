@@ -26,7 +26,6 @@ public class TermiteAnimations {
                     new Keyframe(0.5F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
             )).build();
 
-    /** Two bites a cycle: the pincher opens and snaps, the head rocks into the log, the abdomen breathes. */
     public static final AnimationDefinition ANIM_TERMITE_CHEW = AnimationDefinition.Builder.withLength(0.56F)
             .looping()
             .addAnimation("pincher", new AnimationChannel(AnimationChannel.Targets.SCALE,

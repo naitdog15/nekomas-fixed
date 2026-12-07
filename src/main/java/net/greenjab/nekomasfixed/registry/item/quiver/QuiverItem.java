@@ -23,7 +23,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-// bundle-shaped: the contents tooltip comes from ItemStackMixin (it reuses the container grid).
 public class QuiverItem extends Item {
     private static final int FULL_BAR_COLOR = 0xFF5454;
     private static final int BAR_COLOR = 0x7087FF;

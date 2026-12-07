@@ -61,7 +61,6 @@ public class StackedCakeBlock extends AbstractCandleBlock implements EntityBlock
         return NekomasFixedConfig.STACKED_CAKES.get() && !state.getValue(CANDLE) && isFullLayer(slices) && layerCount(slices) < configuredCakeSize();
     }
 
-    // deviation from upstream: with stacking off, a candle goes on any full layer instead of being impossible when size > 1
     private static boolean canCandle(BlockState state) {
         int slices = state.getValue(SLICES);
         return !state.getValue(CANDLE) && isFullLayer(slices) && (!NekomasFixedConfig.STACKED_CAKES.get() || layerCount(slices) >= configuredCakeSize());
@@ -101,7 +100,6 @@ public class StackedCakeBlock extends AbstractCandleBlock implements EntityBlock
             if (height == 2) yMinT = 8 + 8*(1-0.2);
             final double yMin = yMinT;
             final double yMax = yMin + 8 * scale;
-            // one box per remaining-slice count, 0 through 6 (6 being a whole layer)
             VoxelShape[] sliceShapes = new VoxelShape[7];
             for (int slices = 0; slices < sliceShapes.length; slices++) {
                 sliceShapes[slices] = Block.box(8+(7 - (slices+1) * 2)*scale, yMin, 8-7*scale, 8+7*scale, yMax, 8+7*scale);

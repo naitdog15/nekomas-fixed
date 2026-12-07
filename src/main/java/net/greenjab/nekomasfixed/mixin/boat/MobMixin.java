@@ -10,8 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-// A pirate patrol spawns on open water, where the block below is never a valid spawn surface, so the
-// surface test is waived for patrol spawns in air.
 @Mixin(Mob.class)
 public class MobMixin {
 

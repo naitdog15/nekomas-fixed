@@ -83,9 +83,6 @@ public class WildfireBombTask extends Behavior<WildfireEntity> {
 				brain.getMemory(WildfireRegistrations.BREEZE_SHOOT_RECOVERING.get()).isEmpty()) {
 				brain.setMemoryWithExpiry(WildfireRegistrations.BREEZE_SHOOT_RECOVERING.get(), Unit.INSTANCE, SHOOT_COOLDOWN_EXPIRY);
 
-				// The lob solves against the bomb's own fall speed, not the mob's - that's why the jump
-				// solver can't be reused as-is. The config switch instead solves on mob gravity, so the
-				// bomb falls slower than the arc assumed and sails long.
 				double lobGravity = NekomasFixedConfig.WILDFIRE_BOMB_ARC.get()
 						? FireBomb.GRAVITY
 						: WildfireMovementUtil.MOB_GRAVITY;

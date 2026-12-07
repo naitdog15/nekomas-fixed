@@ -20,11 +20,7 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-/**
- * vanilla's BoatItem only places EntityType.BOAT/CHEST_BOAT and stamps a Boat.Type onto them, so it
- * can't place this mod's boat types. same placement logic driven by a supplied entity type instead;
- * the supplier is a RegistryObject, dereferenced only on right-click, never during registration.
- */
+// vanilla BoatItem can't place this mod's boat types
 public class ModBoatItem extends Item {
 
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
@@ -44,7 +40,6 @@ public class ModBoatItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
 
-        // Don't place a boat inside whatever the player is already looking at within reach.
         Vec3 viewVector = player.getViewVector(1.0F);
         List<Entity> inTheWay = level.getEntities(player,
                 player.getBoundingBox().expandTowards(viewVector.scale(5.0D)).inflate(1.0D), ENTITY_PREDICATE);

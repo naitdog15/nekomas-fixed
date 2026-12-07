@@ -23,7 +23,6 @@ public class SpearRenderer extends EntityRenderer<SpearEntity> {
 		this.itemRenderer = context.getItemRenderer();
 	}
 
-	/** Nothing here is drawn from an entity texture - the spear is its own item model. */
 	@Override
 	public ResourceLocation getTextureLocation(SpearEntity entity) {
 		return MissingTextureAtlasSprite.getLocation();

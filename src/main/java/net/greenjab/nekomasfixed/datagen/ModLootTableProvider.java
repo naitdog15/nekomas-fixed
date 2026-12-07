@@ -8,8 +8,6 @@ import net.minecraft.world.level.block.Block;
 import java.util.Set;
 import java.util.stream.Stream;
 
-/** vanilla's BlockLootSubProvider constructor needs an explosion-resistant item set (empty, none of
- * these are) and a FeatureFlagSet, and getKnownBlocks() for its dangling-loot-table validation. */
 public class ModLootTableProvider extends BlockLootSubProvider {
     public ModLootTableProvider() {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags());

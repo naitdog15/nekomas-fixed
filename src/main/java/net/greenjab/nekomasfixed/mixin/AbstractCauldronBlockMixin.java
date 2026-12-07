@@ -20,9 +20,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// 1.20.1 delta: the 26.2 split useItemOn(ItemStack, ...) does not exist (see BlockBehaviourMixin's
-// header) — retargeted onto the combined use(BlockState, Level, BlockPos, Player, InteractionHand,
-// BlockHitResult), with the item read via player.getItemInHand(hand).
 @Mixin(AbstractCauldronBlock.class)
 public class AbstractCauldronBlockMixin {
 

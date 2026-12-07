@@ -7,12 +7,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-// spins a shape authored facing north around the Y axis, the way vanilla's wall-mounted blocks hand-write theirs
 public final class RotatedShapes {
     private RotatedShapes() {
     }
 
-    /** Keyed by the direction the block faces; {@code north} is the shape as authored. */
     public static Map<Direction, VoxelShape> horizontal(VoxelShape north) {
         Map<Direction, VoxelShape> shapes = Maps.newEnumMap(Direction.class);
         for (Direction direction : Direction.Plane.HORIZONTAL) {

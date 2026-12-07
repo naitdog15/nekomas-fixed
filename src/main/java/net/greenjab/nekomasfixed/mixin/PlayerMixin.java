@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.compat.CompatMods;
+import net.greenjab.nekomasfixed.registry.item.FlowerCrownItem;
 import net.greenjab.nekomasfixed.registry.item.SickleItem;
 import net.greenjab.nekomasfixed.registry.item.quiver.QuiverDraw;
 import net.greenjab.nekomasfixed.registry.other.ComboComponent;
@@ -21,10 +22,12 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -38,12 +41,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Random;
 
-// Player has a hurt of its own that difficulty-scales then calls super.hurt, so player-specific
-// hooks go on the former while LivingEntityMixin still reaches players through the latter - no
-// reason to duplicate a hook here beyond the helmet, which must catch the blow before scaling touches it.
-// combo damage rides the first getAttributeValue(ATTACK_DAMAGE) inside attack, where base damage
-// exists before attack-strength scaling touches it; the dual-sickle override rides getAttackStrengthScale,
-// what attack reads at that point.
 @Mixin(Player.class)
 public class PlayerMixin {
 
@@ -63,8 +60,6 @@ public class PlayerMixin {
         }
     }
 
-    // 1.20.1 moved the turtle-helmet check out of tick() into its own turtleHelmetTick(), so that
-    // call is the anchor here rather than the isEyeInFluid probe inside it.
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;turtleHelmetTick()V"))
     private void customTickLogics(CallbackInfo ci) {
         Player PE = (Player)(Object)this;
@@ -88,7 +83,7 @@ public class PlayerMixin {
         }
     }
 
-    // quiver arrows only come into play when nothing is held; vanilla handles every other case
+    // quiver arrows only when nothing is held
     @Inject(method = "getProjectile", at = @At("HEAD"), cancellable = true)
     private void quiverProjectile(ItemStack weapon, CallbackInfoReturnable<ItemStack> cir) {
         Player PE = (Player)(Object)this;
@@ -123,7 +118,12 @@ public class PlayerMixin {
                 return true;
             }
         }
-        // this line was causing the sickle issue
+
+        if (target instanceof LivingEntity livingTarget
+                && livingTarget.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof FlowerCrownItem crown
+                && PE.getRandom().nextFloat() < 0.5F) {
+            livingTarget.addEffect(new MobEffectInstance(crown.variant.effect, 100, 0, false, true, true));
+        }
 
         return original.call(target, source, damage);
     }
@@ -140,8 +140,7 @@ public class PlayerMixin {
         if (ServerFlags.offhandAttack() && player.getItemInHand(InteractionHand.MAIN_HAND).is(ModTags.SICKLES) && player.getItemInHand(InteractionHand.OFF_HAND).is(ModTags.SICKLES)) cir.setReturnValue(1f);
     }
 
-    // Player#hurt is reachable on the client, and the combo table is a single shared map - a
-    // client-side hurt clearing it would wipe the count the server is still keeping in single-player.
+    // the combo map is shared, so only the server clears it
     @Inject(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;scalesWithDifficulty()Z"))
     private void cancelCombo(DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
         Player PE = (Player)(Object)this;
@@ -149,16 +148,12 @@ public class PlayerMixin {
         ModData.combos.remove(PE.getUUID());
     }
 
-    // attack() calls getAttributeValue on itself, so 1.20.1 compiles the owner as Player even though
-    // the method is declared up on LivingEntity - LivingEntity as the owner matches nothing here.
-    // Ordinal 0 is still the ATTACK_DAMAGE read; 1 is ATTACK_KNOCKBACK and 2 is Forge's entity reach.
+    // owner is Player here, not LivingEntity
     @ModifyExpressionValue(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getAttributeValue(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D", ordinal = 0))
     private double comboDamage(double original){
         if (!ServerFlags.sickleCombo()) return original;
         Player player = (Player)(Object)this;
         ItemStack attackingItemStack = player.getMainHandItem();
-        // 1.20.1 has no default data component for this, so it's an item property not stack state -
-        // a stack with its own value wins, a freshly crafted sickle falls back to its tier's value.
         ComboComponent combo = StackData.read(attackingItemStack, StackData.KEY_COMBO_MULTIPLIER,
                 ComboComponent.CODEC,
                 attackingItemStack.getItem() instanceof SickleItem sickle
@@ -185,14 +180,12 @@ public class PlayerMixin {
         return q;
     }
 
-    // Player#hurt scales the blow by difficulty before handing on to LivingEntity#hurt, so the helmet
-    // must catch it here too to soak what was actually swung. sentinel is LivingEntityMixin's - means
-    // "wholly absorbed".
+    // 0.00123f is LivingEntityMixin's "fully absorbed" sentinel
     @ModifyVariable(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;removeEntitiesOnShoulder()V"), ordinal = 0, argsOnly = true)
     private float turtleHelmetMaceBlock(float damage, @Local(argsOnly = true) DamageSource source) {
         Player PE = (Player)(Object)this;
         if (NekomasFixedConfig.MACE_INTERACTIONS.get()
-                && PE.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)
+                && PE.getItemBySlot(EquipmentSlot.HEAD).is(ModTags.TURTLE_HELMETS)
                 && isMaceSmash(source)) {
             PE.getItemBySlot(EquipmentSlot.HEAD).hurtAndBreak((int) damage, PE,
                     holder -> holder.broadcastBreakEvent(EquipmentSlot.HEAD));
@@ -201,9 +194,12 @@ public class PlayerMixin {
         return damage;
     }
 
-    // a mace raises no damage source of its own, so a smash is recognised off the swing instead - a
-    // mace in hand and a drop behind it. matched by id, which doubles as the presence check: with
-    // the mace's mod absent no item carries that id and this is simply never true.
+    @WrapOperation(method = "turtleHelmetTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
+    private boolean turtleHelmetTags(ItemStack stack, Item item, Operation<Boolean> original) {
+        return stack.is(ModTags.TURTLE_HELMETS);
+    }
+
+    // no mace damage source, so a smash is a mace in hand plus a drop; false when the mace mod is absent
     @Unique
     private static boolean isMaceSmash(DamageSource source) {
         if (!(source.getDirectEntity() instanceof LivingEntity attacker) || attacker.fallDistance <= 1.5F) {

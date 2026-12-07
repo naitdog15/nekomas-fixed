@@ -65,7 +65,6 @@ public class Drenched extends AbstractSkeleton {
         this.setMaxUpStep(1.0F);
     }
 
-    // Step height is set via setMaxUpStep(float) in the constructor - there's no STEP_HEIGHT attribute here.
     public static AttributeSupplier.Builder createDrenchedAttributes() {
         return Skeleton.createAttributes();
     }
@@ -110,9 +109,6 @@ public class Drenched extends AbstractSkeleton {
         return ItemRegistry.CLAM.get();
     }
 
-    // Mirrors vanilla Drowned.checkDrownedSpawnRules: direct spawnReason comparison instead of a
-    // spawner-type helper method, and no light-requirement bypass branch, so darkness is always
-    // required to spawn, same as a regular Drowned.
     public static boolean canSpawn(EntityType<Drenched> type, ServerLevelAccessor level, MobSpawnType spawnReason, BlockPos pos, RandomSource random) {
         if (!level.getFluidState(pos.below()).is(FluidTags.WATER) && spawnReason != MobSpawnType.SPAWNER) return false;
         Holder<Biome> registryEntry = level.getBiome(pos);
@@ -198,8 +194,6 @@ public class Drenched extends AbstractSkeleton {
         return livingEntity != null && livingEntity.isInWater();
     }
 
-    // 1.20.1 has no separate in-water travel hook; the swim drive goes in travel() itself, the same
-    // place and the same shape vanilla Drowned uses.
     @Override
     public void travel(Vec3 movementInput) {
         if (this.isEffectiveAi() && this.isUnderWater() && this.isTargetingUnderwater()) {
@@ -382,34 +376,6 @@ public class Drenched extends AbstractSkeleton {
             this.drenched.setTargetingUnderwater(false);
         }
     }
-
-    /*static class AnchorAttackGoal extends ProjectileAttackGoal {
-        private final DrenchedEntity drenched;
-
-        public AnchorAttackGoal(RangedAttackMob rangedAttackMob, double d, int i, float f) {
-            super(rangedAttackMob, d, i, f);
-            this.drenched = (DrenchedEntity)rangedAttackMob;
-        }
-
-        @Override
-        public boolean canStart() {
-            return super.canStart() && this.drenched.getMainHandStack().isOf(ItemRegistry.ANCHOR.get());
-        }
-
-        @Override
-        public void start() {
-            super.start();
-            this.drenched.setAttacking(true);
-            this.drenched.setCurrentHand(Hand.MAIN_HAND);
-        }
-
-        @Override
-        public void stop() {
-            super.stop();
-            this.drenched.clearActiveItem();
-            this.drenched.setAttacking(false);
-        }
-    }*/
 
     static class WanderAroundOnSurfaceGoal extends Goal {
         private final PathfinderMob mob;
