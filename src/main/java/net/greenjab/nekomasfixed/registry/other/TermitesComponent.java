@@ -23,6 +23,6 @@ public record TermitesComponent(List<TermitehiveBlockEntity.TermiteData> termite
 
 	@Override
 	public void addToTooltip(Item.TooltipContext context, Consumer<Component> textConsumer, TooltipFlag type, DataComponentGetter components) {
-		textConsumer.accept(Component.translatable("container.termitehive.termite", this.termites.size(), 3).withStyle(ChatFormatting.GRAY));
+		textConsumer.accept(Component.translatable("container.termitehive.termite", this.termites.size(), 2).withStyle(ChatFormatting.GRAY));
 	}
 }

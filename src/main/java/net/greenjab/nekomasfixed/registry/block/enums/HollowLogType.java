@@ -25,16 +25,36 @@ public enum HollowLogType {
     BAMBOO(Blocks.BAMBOO_BLOCK, BlockRegistry.HOLLOW_BAMBOO_BLOCK),
     CRIMSON(Blocks.CRIMSON_STEM, BlockRegistry.HOLLOW_CRIMSON_STEM),
     WARPED(Blocks.WARPED_STEM, BlockRegistry.HOLLOW_WARPED_STEM),
-    BAOBAB(BlockRegistry.BAOBAB_LOG, BlockRegistry.HOLLOW_BAOBAB_LOG);
+    BAOBAB(BlockRegistry.BAOBAB_LOG, BlockRegistry.HOLLOW_BAOBAB_LOG),
+
+    STRIPPED_OAK(Blocks.STRIPPED_OAK_LOG, BlockRegistry.STRIPPED_HOLLOW_OAK_LOG),
+    STRIPPED_SPRUCE(Blocks.STRIPPED_SPRUCE_LOG, BlockRegistry.STRIPPED_HOLLOW_SPRUCE_LOG),
+    STRIPPED_BIRCH(Blocks.STRIPPED_BIRCH_LOG, BlockRegistry.STRIPPED_HOLLOW_BIRCH_LOG),
+    STRIPPED_JUNGLE(Blocks.STRIPPED_JUNGLE_LOG, BlockRegistry.STRIPPED_HOLLOW_JUNGLE_LOG),
+    STRIPPED_ACACIA(Blocks.STRIPPED_ACACIA_LOG, BlockRegistry.STRIPPED_HOLLOW_ACACIA_LOG),
+    STRIPPED_DARK_OAK(Blocks.STRIPPED_DARK_OAK_LOG, BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG),
+    STRIPPED_MANGROVE(Blocks.STRIPPED_MANGROVE_LOG, BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG),
+    STRIPPED_CHERRY(Blocks.STRIPPED_CHERRY_LOG, BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG),
+    STRIPPED_PALE_OAK(Blocks.STRIPPED_PALE_OAK_LOG, BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG),
+    STRIPPED_BAMBOO(Blocks.STRIPPED_BAMBOO_BLOCK, BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK),
+    STRIPPED_CRIMSON(Blocks.STRIPPED_CRIMSON_STEM, BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM),
+    STRIPPED_WARPED(Blocks.STRIPPED_WARPED_STEM, BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM),
+    STRIPPED_BAOBAB(BlockRegistry.STRIPPED_BAOBAB_LOG, BlockRegistry.STRIPPED_HOLLOW_BAOBAB_LOG);
 
     private final Block baseLog;
     private final Block hollowLog;
 
     private static final Map<Block, Block> BASE_TO_HOLLOW = new HashMap<>();
+    private static final Map<Block, Block> HOLLOW_TO_STRIPPED = new HashMap<>();
 
     static {
         for (HollowLogType type : values()) {
             BASE_TO_HOLLOW.put(type.baseLog, type.hollowLog);
+        }
+        for (HollowLogType type : values()) {
+            if (type.name().startsWith("STRIPPED_")) {
+                HOLLOW_TO_STRIPPED.put(valueOf(type.name().substring(9)).hollowLog, type.hollowLog);
+            }
         }
     }
 
@@ -45,6 +65,10 @@ public enum HollowLogType {
 
     public static Block getHollowBlock(Block baseLog) {
         return BASE_TO_HOLLOW.getOrDefault(baseLog, Blocks.AIR);
+    }
+
+    public static Block getStrippedBlock(Block hollowLog) {
+        return HOLLOW_TO_STRIPPED.get(hollowLog);
     }
 
     public static BlockState getHollowState(BlockState baseLog) {

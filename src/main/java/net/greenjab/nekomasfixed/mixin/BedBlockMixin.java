@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.mixin;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.greenjab.nekomasfixed.util.MessyBedAccessor;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.BedBlock;
@@ -37,7 +38,7 @@ public class BedBlockMixin implements MessyBedAccessor {
 
     @Inject(method =  "useWithoutItem", at = @At("HEAD"), cancellable = true)
         protected void onUse(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
-        if(!world.isClientSide()){
+        if(!world.isClientSide() && ModConfigValues.enableMessyBeds.get()){
             BlockPos otherPos = state.getValue(BedBlock.PART) == BedPart.FOOT ? pos.relative(state.getValue(BedBlock.FACING)) :pos.relative(state.getValue(BedBlock.FACING).getOpposite()) ;
             if(player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && state.getValue(MessyBedAccessor.IS_MESSY)){
                 BlockState otherState = world.getBlockState(otherPos);

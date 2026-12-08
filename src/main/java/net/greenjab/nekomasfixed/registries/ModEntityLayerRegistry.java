@@ -5,6 +5,7 @@ import net.greenjab.nekomasfixed.render.block.entity.model.ClamBlockModel;
 import net.greenjab.nekomasfixed.render.block.entity.model.ClockBlockModel;
 import net.greenjab.nekomasfixed.render.block.entity.model.EndermanEyesBlockModel;
 import net.greenjab.nekomasfixed.render.block.entity.model.EndermanHeadBlockModel;
+import net.greenjab.nekomasfixed.render.entity.feature.WearableLayers;
 import net.greenjab.nekomasfixed.render.entity.model.*;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -60,6 +61,16 @@ public class ModEntityLayerRegistry {
     public static final ModelLayerLocation SUSPICIOUS_SPIDER = new ModelLayerLocation(NekomasFixed.id("suspicious_spider"), "main");
     public static final ModelLayerLocation RIME = new ModelLayerLocation(NekomasFixed.id("zombie/rime"), "main");
     public static final ModelLayerLocation DERELICT = new ModelLayerLocation(NekomasFixed.id("zombie/derelict"), "main");
+    public static final ModelLayerLocation RIME_BABY = new ModelLayerLocation(NekomasFixed.id("zombie/rime"), "baby");
+    public static final ModelLayerLocation RIME_OUTER_LAYER = new ModelLayerLocation(NekomasFixed.id("zombie/rime"), "outer");
+    public static final ModelLayerLocation RIME_BABY_OUTER_LAYER = new ModelLayerLocation(NekomasFixed.id("zombie/rime"), "baby_outer");
+    public static final ModelLayerLocation DERELICT_BABY = new ModelLayerLocation(NekomasFixed.id("zombie/derelict"), "baby");
+    public static final ModelLayerLocation DERELICT_OUTER_LAYER = new ModelLayerLocation(NekomasFixed.id("zombie/derelict"), "outer");
+    public static final ModelLayerLocation DERELICT_BABY_OUTER_LAYER = new ModelLayerLocation(NekomasFixed.id("zombie/derelict"), "baby_outer");
+
+    public static final ModelLayerLocation FLOWER_CROWN = register("flower_crown", "main");
+    public static final ModelLayerLocation GOAT_HORN_HELMET = register("goat_horn_helmet", "main");
+    public static final ModelLayerLocation GOAT_HORN_HELMET_TRIM = register("goat_horn_helmet", "trim");
 
     public static ModelLayerLocation BAOBAB_BOAT = register("boat/baobab", "main");
     public static ModelLayerLocation BAOBAB_CHEST_BOAT = register("chest_boat/baobab", "main");
@@ -75,6 +86,7 @@ public class ModEntityLayerRegistry {
     public static void registerEntityModelLayer() {
         System.out.println("register EntityModelLayer");
         EntityRenderersEvent.RegisterLayerDefinitions.BUS.addListener(ModEntityLayerRegistry::registerLayers);
+        EntityRenderersEvent.AddLayers.BUS.addListener(WearableLayers::addLayers);
     }
 
     private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions e) {
@@ -85,9 +97,16 @@ public class ModEntityLayerRegistry {
         e.registerLayerDefinition(ModEntityLayerRegistry.MOOBLOOM_BABY, MoobloomEntityModel::getBabyTexturedModelData);
         e.registerLayerDefinition(ModEntityLayerRegistry.SUSPICIOUS_SPIDER, SuspiciousSpiderEntityModel::getTexturedModelData);
         e.registerLayerDefinition(ModEntityLayerRegistry.DRENCHED, DrenchedEntityModel::getTexturedModelData);
-        e.registerLayerDefinition(ModEntityLayerRegistry.RIME, RimeEntityModel::getTexturedModelData);
-        e.registerLayerDefinition(ModEntityLayerRegistry.DERELICT, DerelictEntityModel::getTexturedModelData);
+        e.registerLayerDefinition(ModEntityLayerRegistry.RIME, RimeModel::createBodyLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.RIME_BABY, RimeModel::createBabyBodyLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.RIME_OUTER_LAYER, RimeModel::createOuterLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.RIME_BABY_OUTER_LAYER, RimeModel::createBabyOuterLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.DERELICT, DerelictModel::createBodyLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.DERELICT_BABY, DerelictModel::createBabyBodyLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.DERELICT_OUTER_LAYER, DerelictModel::createOuterLayer);
+        e.registerLayerDefinition(ModEntityLayerRegistry.DERELICT_BABY_OUTER_LAYER, DerelictModel::createBabyOuterLayer);
 
+        e.registerLayerDefinition(net.greenjab.nekomasfixed.render.block.entity.TerracottaDecoratedPotBlockEntityRenderer.CUSTOM_POT_SIDES, net.greenjab.nekomasfixed.render.block.entity.TerracottaDecoratedPotBlockEntityRenderer::createSidesLayer);
         e.registerLayerDefinition(ModEntityLayerRegistry.CLAM, ClamBlockModel::getTexturedModelData);
         e.registerLayerDefinition(ModEntityLayerRegistry.CLOCK, ClockBlockModel::getTexturedModelData);
         e.registerLayerDefinition(ModEntityLayerRegistry.ENDERMAN_HEAD, EndermanHeadBlockModel::getTexturedModelData);
@@ -126,5 +145,9 @@ public class ModEntityLayerRegistry {
 
         e.registerLayerDefinition(ModEntityLayerRegistry.WILD_FIRE, WildfireEntityModel::getTexturedModelData);
         e.registerLayerDefinition(ModEntityLayerRegistry.WILDFIRE_TRIDENT, TridentModel::createLayer);
+
+        e.registerLayerDefinition(ModEntityLayerRegistry.FLOWER_CROWN, FlowerCrownModel::getTexturedModelData);
+        e.registerLayerDefinition(ModEntityLayerRegistry.GOAT_HORN_HELMET, GoatHornHelmetModel::getTexturedModelData);
+        e.registerLayerDefinition(ModEntityLayerRegistry.GOAT_HORN_HELMET_TRIM, GoatHornHelmetModel::getTexturedModelDataForTrim);
     }
 }

@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.block.entity;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.greenjab.nekomasfixed.registry.block.AbstractEndermanHeadBlock;
 import net.greenjab.nekomasfixed.registry.block.FloorEndermanHeadHead;
 import net.greenjab.nekomasfixed.registry.registries.BlockEntityTypeRegistry;
@@ -81,6 +82,10 @@ public class EndermanHeadBlockEntity extends BlockEntity implements ItemOwner {
 	}
 
 	public static void tick(Level world, BlockPos pos, BlockState state, EndermanHeadBlockEntity blockEntity) {
+		if (!ModConfigValues.endermanHeadActivates.get()) {
+			if (state.getValue(AbstractEndermanHeadBlock.POWER) != 0) world.setBlock(pos, state.setValue(AbstractEndermanHeadBlock.POWER, 0), 3);
+			return;
+		}
 		int power = state.getValue(AbstractEndermanHeadBlock.POWER);
 		int newPower = 0;
 		if (world instanceof ServerLevel serverWorld && world.getGameTime() % 10L==0L) {

@@ -25,6 +25,12 @@ public class BlockDyeMap {
     public static final EnumMap<AllDyes, Block> FROGLIGHT = new EnumMap<>(AllDyes.class);
     public static final EnumMap<AllDyes, Block> SHULKER_BOX = new EnumMap<>(AllDyes.class);
     public static final EnumMap<AllDyes, Block> BED = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> WOOL_SLABS = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> WOOL_STAIRS = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> CONCRETE_SLABS = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> CONCRETE_STAIRS = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> SPOTTED_WOOL_SLABS = new EnumMap<>(AllDyes.class);
+    public static final EnumMap<AllDyes, Block> SPOTTED_WOOL_STAIRS = new EnumMap<>(AllDyes.class);
 
     //this class provides all the mappings for both datagen and server side logic... its used by tagProvider and DyedBRushItem
 
@@ -406,5 +412,67 @@ public class BlockDyeMap {
         BED.put(AllDyes.AQUA, BlockRegistry.AQUA_BED);
         BED.put(AllDyes.INDIGO, BlockRegistry.INDIGO_BED);
         BED.put(AllDyes.MAROON, BlockRegistry.MAROON_BED);
+
+        WOOL_SLABS.put(AllDyes.AMBER, BlockRegistry.AMBER_WOOL_SLAB);
+        WOOL_SLABS.put(AllDyes.AQUA, BlockRegistry.AQUA_WOOL_SLAB);
+        WOOL_SLABS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_WOOL_SLAB);
+        WOOL_SLABS.put(AllDyes.MAROON, BlockRegistry.MAROON_WOOL_SLAB);
+
+        WOOL_STAIRS.put(AllDyes.AMBER, BlockRegistry.AMBER_WOOL_STAIRS);
+        WOOL_STAIRS.put(AllDyes.AQUA, BlockRegistry.AQUA_WOOL_STAIRS);
+        WOOL_STAIRS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_WOOL_STAIRS);
+        WOOL_STAIRS.put(AllDyes.MAROON, BlockRegistry.MAROON_WOOL_STAIRS);
+
+        CONCRETE_SLABS.put(AllDyes.AMBER, BlockRegistry.AMBER_CONCRETE_SLAB);
+        CONCRETE_SLABS.put(AllDyes.AQUA, BlockRegistry.AQUA_CONCRETE_SLAB);
+        CONCRETE_SLABS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_CONCRETE_SLAB);
+        CONCRETE_SLABS.put(AllDyes.MAROON, BlockRegistry.MAROON_CONCRETE_SLAB);
+
+        CONCRETE_STAIRS.put(AllDyes.AMBER, BlockRegistry.AMBER_CONCRETE_STAIRS);
+        CONCRETE_STAIRS.put(AllDyes.AQUA, BlockRegistry.AQUA_CONCRETE_STAIRS);
+        CONCRETE_STAIRS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_CONCRETE_STAIRS);
+        CONCRETE_STAIRS.put(AllDyes.MAROON, BlockRegistry.MAROON_CONCRETE_STAIRS);
+
+        SPOTTED_WOOL_SLABS.put(AllDyes.WHITE, BlockRegistry.WHITE_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.LIGHT_GRAY, BlockRegistry.LIGHT_GRAY_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.GRAY, BlockRegistry.GRAY_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.BLACK, BlockRegistry.BLACK_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.BROWN, BlockRegistry.BROWN_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.RED, BlockRegistry.RED_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.ORANGE, BlockRegistry.ORANGE_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.YELLOW, BlockRegistry.YELLOW_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.LIME, BlockRegistry.LIME_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.GREEN, BlockRegistry.GREEN_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.CYAN, BlockRegistry.CYAN_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.LIGHT_BLUE, BlockRegistry.LIGHT_BLUE_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.BLUE, BlockRegistry.BLUE_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.PURPLE, BlockRegistry.PURPLE_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.MAGENTA, BlockRegistry.MAGENTA_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.PINK, BlockRegistry.PINK_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.AMBER, BlockRegistry.AMBER_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.AQUA, BlockRegistry.AQUA_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_SPOTTED_WOOL_SLAB);
+        SPOTTED_WOOL_SLABS.put(AllDyes.MAROON, BlockRegistry.MAROON_SPOTTED_WOOL_SLAB);
+
+        SPOTTED_WOOL_STAIRS.put(AllDyes.WHITE, BlockRegistry.WHITE_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.LIGHT_GRAY, BlockRegistry.LIGHT_GRAY_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.GRAY, BlockRegistry.GRAY_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.BLACK, BlockRegistry.BLACK_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.BROWN, BlockRegistry.BROWN_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.RED, BlockRegistry.RED_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.ORANGE, BlockRegistry.ORANGE_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.YELLOW, BlockRegistry.YELLOW_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.LIME, BlockRegistry.LIME_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.GREEN, BlockRegistry.GREEN_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.CYAN, BlockRegistry.CYAN_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.LIGHT_BLUE, BlockRegistry.LIGHT_BLUE_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.BLUE, BlockRegistry.BLUE_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.PURPLE, BlockRegistry.PURPLE_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.MAGENTA, BlockRegistry.MAGENTA_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.PINK, BlockRegistry.PINK_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.AMBER, BlockRegistry.AMBER_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.AQUA, BlockRegistry.AQUA_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.INDIGO, BlockRegistry.INDIGO_SPOTTED_WOOL_STAIRS);
+        SPOTTED_WOOL_STAIRS.put(AllDyes.MAROON, BlockRegistry.MAROON_SPOTTED_WOOL_STAIRS);
     }
 }

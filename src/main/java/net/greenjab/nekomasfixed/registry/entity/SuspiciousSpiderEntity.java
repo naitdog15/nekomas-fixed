@@ -1,5 +1,9 @@
 package net.greenjab.nekomasfixed.registry.entity;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -33,8 +37,14 @@ public class SuspiciousSpiderEntity extends Spider {
     }
 
     @Override
+    public @Nullable ItemEntity spawnAtLocation(ServerLevel level, ItemStack stack, Vec3 offset) {
+        return ModConfigValues.spawnSusSpider.get() ? super.spawnAtLocation(level, stack, offset) : null;
+    }
+
+    @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData entityData) {
         entityData = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
+        if (!ModConfigValues.spawnSusSpider.get()) return null;
         if (entityData instanceof Spider.SpiderEffectsGroupData spiderData) {
             spiderData.setRandomEffect(random);
             Holder<MobEffect> registryEntry = spiderData.effect;
@@ -64,6 +74,6 @@ public class SuspiciousSpiderEntity extends Spider {
     public static boolean canSpawn(
             EntityType<? extends Mob> type, ServerLevelAccessor world, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random
     ) {
-        return checkMonsterSpawnRules(type, world, spawnReason, pos, random) && (EntitySpawnReason.isSpawner(spawnReason) || !world.canSeeSky(pos));
+        return ModConfigValues.spawnSusSpider.get() && checkMonsterSpawnRules(type, world, spawnReason, pos, random) && (EntitySpawnReason.isSpawner(spawnReason) || !world.canSeeSky(pos));
     }
 }

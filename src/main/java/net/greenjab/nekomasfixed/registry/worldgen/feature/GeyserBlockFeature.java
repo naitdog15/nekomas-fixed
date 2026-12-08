@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.worldgen.feature;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import com.mojang.serialization.Codec;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.minecraft.core.BlockPos;
@@ -16,6 +17,7 @@ public class GeyserBlockFeature extends Feature<SimpleBlockConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<SimpleBlockConfiguration> context) {
+        if (!ModConfigValues.generateGeysers.get()) return false;
 
         WorldGenLevel world = context.level();
         BlockPos start = context.origin();

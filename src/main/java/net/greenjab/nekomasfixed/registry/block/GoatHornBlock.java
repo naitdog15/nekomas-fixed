@@ -1,9 +1,12 @@
 package net.greenjab.nekomasfixed.registry.block;
 
 import com.mojang.serialization.MapCodec;
+import net.greenjab.nekomasfixed.registry.block.entity.GoatHornBlockEntity;
 import net.greenjab.nekomasfixed.registry.block.enums.GoatHornTorchType;
 import net.greenjab.nekomasfixed.registry.block.enums.GoatHornType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,7 +58,7 @@ import java.util.Map;
 
 import static net.minecraft.core.Direction.*;
 
-public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
     public static final MapCodec<GoatHornBlock> CODEC = simpleCodec(GoatHornBlock::new);
     public static final Property<Boolean> WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<GoatHornTorchType> TORCH = EnumProperty.create("torch", GoatHornTorchType.class);
@@ -98,6 +101,7 @@ public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleW
         if (state.getValue(TORCH) != GoatHornTorchType.NONE) {
             if (stack.is(Items.SHEARS)) {
                 world.addFreshEntity(new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), state.getValue(TORCH).toItem().getDefaultInstance()));
+                if (world.getBlockEntity(pos) instanceof GoatHornBlockEntity horn) horn.deleteStoredTorch();
                 world.setBlockAndUpdate(pos, state.setValue(TORCH, GoatHornTorchType.NONE));
                 world.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
                 stack.hurtAndBreak(1, player, hand);
@@ -106,6 +110,7 @@ public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleW
         } else {
             GoatHornTorchType type = GoatHornTorchType.fromItem(stack.getItem(), state.getValue(WATERLOGGED));
             if (type != GoatHornTorchType.NONE) {
+                if (world.getBlockEntity(pos) instanceof GoatHornBlockEntity horn) horn.setTorch(stack, state.getValue(WATERLOGGED));
                 world.setBlockAndUpdate(pos, state.setValue(TORCH, type));
                 world.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
                 stack.consume(1, player);
@@ -206,6 +211,7 @@ public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleW
         if (!state.getValue(BlockStateProperties.WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
             if (!world.isClientSide()) {
                 if (state.getValue(TORCH)==GoatHornTorchType.GLOW_TORCH_OFF) state = state.setValue(TORCH, GoatHornTorchType.GLOW_TORCH);
+                if (world.getBlockEntity(pos) instanceof GoatHornBlockEntity horn) horn.setTorchWaterlogged(true);
                 world.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), Block.UPDATE_ALL);
                 world.scheduleTick(pos, fluidState.getType(), fluidState.getType().getTickDelay(world));
             }
@@ -217,6 +223,7 @@ public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleW
     public ItemStack pickupBlock(@Nullable LivingEntity drainer, LevelAccessor world, BlockPos pos, BlockState state) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
             if (state.getValue(TORCH)==GoatHornTorchType.GLOW_TORCH) state = state.setValue(TORCH, GoatHornTorchType.GLOW_TORCH_OFF);
+            if (world.getBlockEntity(pos) instanceof GoatHornBlockEntity horn) horn.setTorchWaterlogged(false);
             world.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, false), Block.UPDATE_ALL);
             if (!state.canSurvive(world, pos)) world.destroyBlock(pos, true);
             return new ItemStack(Items.WATER_BUCKET);
@@ -239,6 +246,11 @@ public class GoatHornBlock extends HorizontalDirectionalBlock implements SimpleW
                 world.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
             }
         }
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new GoatHornBlockEntity(pos, state);
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.greenjab.nekomasfixed.registry.item.FlowerCrownItem;
 import net.greenjab.nekomasfixed.registry.registries.ComponentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
 import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
@@ -41,12 +42,12 @@ import java.util.Random;
 public class PlayerEntityMixin {
 
     @Unique
-    private int tickCount = 0;
+    private int nekomasfixed$rotTimer = 0;
 
     @Unique
     private void checkForEdibles(Player PE){
-        tickCount--;
-        if (tickCount > 0) return;
+        nekomasfixed$rotTimer--;
+        if (nekomasfixed$rotTimer > 0) return;
         Random random = new Random();
         Container inventory = PE.getInventory();
         int i = random.nextInt(inventory.getContainerSize());
@@ -58,7 +59,7 @@ public class PlayerEntityMixin {
                 PE.drop(rotten, false);
             }
         }
-        tickCount = random.nextInt(20*10, 20*20);
+        nekomasfixed$rotTimer = random.nextInt(20*10, 20*20);
     }
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isEyeInFluid(Lnet/minecraft/tags/TagKey;)Z"))
     private void customTickLogics(CallbackInfo ci) {
@@ -70,7 +71,7 @@ public class PlayerEntityMixin {
             }
         }
         if (PE.level().getBiome(PE.blockPosition()).is(BiomeTags.IS_NETHER)) {
-            if (!PE.level().isClientSide() && !PE.isCreative()&&!PE.isSpectator() && ModConfigValues.netherFoodRotting){
+            if (!PE.level().isClientSide() && !PE.isCreative()&&!PE.isSpectator() && ModConfigValues.netherFoodRotting.get()){
                 this.checkForEdibles(PE);
             }
         }
@@ -81,7 +82,7 @@ public class PlayerEntityMixin {
         }
     }
 
-    @ModifyExpressionValue(method = "getDestroySpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z"))
+    @ModifyExpressionValue(method = "getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)F", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z"))
     private boolean turtleLeggingsMining(boolean original) {
         Player PE = (Player)(Object)this;
         if (PE.isEyeInFluid(FluidTags.WATER)) {
@@ -109,6 +110,7 @@ public class PlayerEntityMixin {
 
         if (PE.getItemInHand(InteractionHand.MAIN_HAND).is(ModTags.SICKLES) && PE.getItemInHand(InteractionHand.OFF_HAND).is(ModTags.SICKLES)) target.invulnerableTime = 10;
 
+        FlowerCrownItem.applyWearerEffect(target);
         return target.hurtOrSimulate(source, amount);
     }
 
@@ -157,7 +159,7 @@ public class PlayerEntityMixin {
     @ModifyVariable(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;removeEntitiesOnShoulder()V"), ordinal = 0, argsOnly = true)
     private float turtleHelmetMaceBlock(float damage, @Local(argsOnly = true) DamageSource source) {
         Player PE = (Player)(Object)this;
-        if (PE.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)) {
+        if (PE.getItemBySlot(EquipmentSlot.HEAD).is(ModTags.TURTLE_HELMETS)) {
             if (source.typeHolder()==DamageTypes.MACE_SMASH) {
                 PE.getItemBySlot(EquipmentSlot.HEAD).hurtAndBreak((int) damage, PE, EquipmentSlot.CHEST);
                 return 0.00123f;

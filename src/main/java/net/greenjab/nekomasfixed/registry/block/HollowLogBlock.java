@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.greenjab.nekomasfixed.mixin.accessor.FlowerPotBlockAccessor;
 import net.greenjab.nekomasfixed.registry.block.entity.HollowLogBlockEntity;
+import net.greenjab.nekomasfixed.registry.block.enums.HollowLogType;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -25,7 +26,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -164,7 +168,25 @@ public class HollowLogBlock extends BaseEntityBlock implements EntityBlock, Simp
        return new HollowLogBlockEntity(pos, state);
     }
 
+    @Override
+    protected boolean shouldChangedStateKeepBlockEntity(BlockState oldState) {
+        return oldState.getBlock() instanceof HollowLogBlock;
+    }
+
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        Block stripped = HollowLogType.getStrippedBlock(state.getBlock());
+        if (stripped != null && stack.is(ItemTags.AXES)) {
+            world.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (world instanceof ServerLevel) {
+                world.setBlockAndUpdate(pos, stripped.defaultBlockState()
+                        .setValue(LIGHT_LEVEL, state.getValue(LIGHT_LEVEL))
+                        .setValue(AXIS, state.getValue(AXIS))
+                        .setValue(SOLID_INSIDE, state.getValue(SOLID_INSIDE))
+                        .setValue(WATERLOGGED, state.getValue(WATERLOGGED)));
+                stack.hurtAndBreak(1, player, hand);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (world instanceof ServerLevel serverWorld) {
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof HollowLogBlockEntity logBE) {

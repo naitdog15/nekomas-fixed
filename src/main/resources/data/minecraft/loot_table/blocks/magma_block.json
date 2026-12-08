@@ -5,6 +5,10 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
+          "condition": "nekomasfixed:config",
+          "option": "magmaBlockNeedsSilkTouch"
+        },
+        {
           "condition": "minecraft:match_tool",
           "predicate": {
             "predicates": {
@@ -17,6 +21,25 @@
                 }
               ]
             }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_block"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "nekomasfixed:config",
+            "option": "magmaBlockNeedsSilkTouch"
           }
         }
       ],

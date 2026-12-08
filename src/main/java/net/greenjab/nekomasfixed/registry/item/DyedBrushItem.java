@@ -80,6 +80,48 @@ public class DyedBrushItem extends Item {
                         .setValue(WallBlock.UP, state.getValue(WallBlock.UP)));
                 used = true;
                 this.afterUse(context);
+            } else if (state.is(ModTags.WOOL_SLABS) && getWoolSlabs(color) != null && !state.is(getWoolSlabs(color))) {
+                world.setBlockAndUpdate(pos, getWoolSlabs(color).defaultBlockState()
+                        .setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+                        .setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+                used = true;
+                this.afterUse(context);
+            } else if (state.is(ModTags.WOOL_STAIRS) && getWoolStairs(color) != null && !state.is(getWoolStairs(color))) {
+                world.setBlockAndUpdate(pos, getWoolStairs(color).defaultBlockState()
+                        .setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+                        .setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+                        .setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+                        .setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+                used = true;
+                this.afterUse(context);
+            } else if (state.is(ModTags.CONCRETE_SLABS) && getConcreteSlabs(color) != null && !state.is(getConcreteSlabs(color))) {
+                world.setBlockAndUpdate(pos, getConcreteSlabs(color).defaultBlockState()
+                        .setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+                        .setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+                used = true;
+                this.afterUse(context);
+            } else if (state.is(ModTags.CONCRETE_STAIRS) && getConcreteStairs(color) != null && !state.is(getConcreteStairs(color))) {
+                world.setBlockAndUpdate(pos, getConcreteStairs(color).defaultBlockState()
+                        .setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+                        .setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+                        .setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+                        .setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+                used = true;
+                this.afterUse(context);
+            } else if (state.is(ModTags.SPOTTED_WOOL_SLABS) && getSpottedWoolSlabs(color) != null && !state.is(getSpottedWoolSlabs(color))) {
+                world.setBlockAndUpdate(pos, getSpottedWoolSlabs(color).defaultBlockState()
+                        .setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+                        .setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+                used = true;
+                this.afterUse(context);
+            } else if (state.is(ModTags.SPOTTED_WOOL_STAIRS) && getSpottedWoolStairs(color) != null && !state.is(getSpottedWoolStairs(color))) {
+                world.setBlockAndUpdate(pos, getSpottedWoolStairs(color).defaultBlockState()
+                        .setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+                        .setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+                        .setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+                        .setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+                used = true;
+                this.afterUse(context);
             } else if (state.is(ModTags.STAINED_GLASSES) || state.is(Blocks.GLASS) && !state.is(getStainedGlass(color))) {
                 world.setBlockAndUpdate(pos, getStainedGlass(color).defaultBlockState());
                 used = true;
@@ -198,5 +240,11 @@ public class DyedBrushItem extends Item {
     private static Block getFroglight(AllDyes color) {return BlockDyeMap.FROGLIGHT.get(color); }
     private static Block getShulkerBox(AllDyes color) {return BlockDyeMap.SHULKER_BOX.get(color); }
     private static Block getBed(AllDyes color) {return BlockDyeMap.BED.get(color); }
+    private static Block getWoolSlabs(AllDyes color) { return BlockDyeMap.WOOL_SLABS.get(color); }
+    private static Block getWoolStairs(AllDyes color) { return BlockDyeMap.WOOL_STAIRS.get(color); }
+    private static Block getConcreteSlabs(AllDyes color) { return BlockDyeMap.CONCRETE_SLABS.get(color); }
+    private static Block getConcreteStairs(AllDyes color) { return BlockDyeMap.CONCRETE_STAIRS.get(color); }
+    private static Block getSpottedWoolSlabs(AllDyes color) { return BlockDyeMap.SPOTTED_WOOL_SLABS.get(color); }
+    private static Block getSpottedWoolStairs(AllDyes color) { return BlockDyeMap.SPOTTED_WOOL_STAIRS.get(color); }
 
 }

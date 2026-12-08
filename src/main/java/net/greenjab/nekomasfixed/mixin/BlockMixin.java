@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.mixin;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -19,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BlockMixin {
     @Inject(method = "playerWillDestroy", at = @At("HEAD"))
     private void customAfterBreak(Level world, BlockPos pos, BlockState state, Player player, CallbackInfoReturnable<BlockState> cir) {
-        if(state.is(Blocks.MAGMA_BLOCK) && player!=null){
+        if(state.is(Blocks.MAGMA_BLOCK) && player!=null && ModConfigValues.magmaBlockNeedsSilkTouch.get()){
             ItemStack stack = player.getMainHandItem();
             Holder<Enchantment> silkTouchEntry =
                     world.registryAccess().getOrThrow(Holder.direct(Enchantments.SILK_TOUCH).value());

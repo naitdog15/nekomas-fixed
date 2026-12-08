@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.worldgen.feature;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import com.mojang.serialization.Codec;
 import net.greenjab.nekomasfixed.registry.block.entity.TermitehiveBlockEntity;
 import net.greenjab.nekomasfixed.registry.registries.BlockEntityTypeRegistry;
@@ -19,6 +20,7 @@ public class TermiteMoundFeature extends Feature<SimpleBlockConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<SimpleBlockConfiguration> context) {
+        if (!ModConfigValues.generateMound.get()) return false;
         WorldGenLevel world = context.level();
         RandomSource random = context.random();
         int height = random.nextInt(2)+6;

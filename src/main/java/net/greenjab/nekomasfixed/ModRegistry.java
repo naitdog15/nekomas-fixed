@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed;
 
+import net.greenjab.nekomasfixed.registry.loottable.ConfigCondition;
 import net.greenjab.nekomasfixed.registry.registries.*;
 import net.greenjab.nekomasfixed.registry.worldgen.ModWorldGeneration;
 import net.greenjab.nekomasfixed.util.ModTreeDecorators;
@@ -38,6 +39,8 @@ public class ModRegistry {
 			current.register((ResourceKey) registry, id, () -> value);
 		} else if (!started && id.getNamespace().equals("minecraft")) {
 			Registry.register((Registry<T>) (Registry<?>) BuiltInRegistries.REGISTRY.getValue(registry.identifier()), id, value);
+		} else if (!started && tryEarly(registry, id, value)) {
+			return value;
 		} else {
 			if (DONE.contains(registry)) {
 				throw new IllegalStateException("Registry " + registry.identifier() + " already registered, too late for " + id);
@@ -45,6 +48,19 @@ public class ModRegistry {
 			QUEUES.computeIfAbsent(registry, k -> new ArrayList<>()).add(new Entry(id, value));
 		}
 		return value;
+	}
+
+	@SuppressWarnings("unchecked")
+	private static <T> boolean tryEarly(ResourceKey<? extends Registry<?>> registry, Identifier id, Object value) {
+		// vanilla clinit mixins pull block classes in before the registries freeze, so those have to bind right away
+		Registry<T> target = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(registry.identifier());
+		if (target == null) return false;
+		try {
+			Registry.register(target, id, (T) value);
+			return true;
+		} catch (IllegalStateException e) {
+			return false;
+		}
 	}
 
 	public static <T, V extends T> V add(ResourceKey<? extends Registry<T>> registry, ResourceKey<T> key, V value) {
@@ -77,11 +93,15 @@ public class ModRegistry {
 			OtherRegistry.registerOther();
 			RecipeRegistry.registerRecipes();
 			LootTableRegistry.registerLootTables();
+			LootFunctionRegistry.registerLootFunctions();
+			VillagerRegistry.registerVillagers();
+			ConfigCondition.register();
 			CustomTrackedDataHandlerRegistry.init();
 			ModTrunkPlacers.register();
 			ModTreeDecorators.register();
 			ModWorldGeneration.generateModWorldGen();
 			EffectRegistry.registerEffects();
+			SoundEventRegistry.registerSoundEvents();
 		}
 		ResourceKey<? extends Registry<?>> key = event.getRegistryKey();
 		current = event;

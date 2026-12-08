@@ -31,13 +31,14 @@ public class GoatHornItemMixin {
         if (instrument != null) {
             ServerLevel serverWorld = (ServerLevel) world;
             MobEffectInstance glow = new MobEffectInstance(MobEffects.GLOWING, 30 * 20);
+            MobEffectInstance buff = new MobEffectInstance(GoatHornType.fromInstrument(instrument).getStatusEffect());
             for(Entity entity : serverWorld.getAllEntities()) {
                 if (entity instanceof IronGolem ironGolem) {
                     if (user.hasEffect(MobEffects.RAID_OMEN) || user.hasEffect(MobEffects.BAD_OMEN))
-                        ironGolem.addEffect(GoatHornType.fromInstrument(instrument).getStatusEffect());
+                        ironGolem.addEffect(new MobEffectInstance(buff));
                 }
-                if (entity instanceof TamableAnimal tameable && tameable.isTame()) tameable.addEffect(glow);
-                if (entity instanceof AbstractHorse horse && horse.isTamed()) horse.addEffect(glow);
+                if (entity instanceof TamableAnimal tameable && tameable.isTame()) tameable.addEffect(new MobEffectInstance(glow));
+                if (entity instanceof AbstractHorse horse && horse.isTamed()) horse.addEffect(new MobEffectInstance(glow));
             }
         }
     }

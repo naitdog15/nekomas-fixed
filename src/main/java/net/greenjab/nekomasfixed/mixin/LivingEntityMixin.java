@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.WildfireShieldItem;
 import net.greenjab.nekomasfixed.registry.registries.ItemRegistry;
+import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,6 +34,7 @@ public abstract class LivingEntityMixin {
 
     @ModifyVariable(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isSleeping()Z"), ordinal = 0, argsOnly = true)
     private float turtleChestplateBlock(float amount, @Local(argsOnly = true) DamageSource source) {
+        if (amount == 0.00123f || amount == 0.001845f) return amount;
         LivingEntity LE = (LivingEntity)(Object)this;
         if (LE.getItemBySlot(EquipmentSlot.CHEST).is(ItemRegistry.TURTLE_CHESTPLATE)) {
             Vec3 vec3d = source.getSourcePosition();
@@ -53,7 +55,7 @@ public abstract class LivingEntityMixin {
             if (amount - f <=0 ) return 0.00123f;
             return amount - f;
         }
-        if (LE.getItemBySlot(EquipmentSlot.HEAD).is(Items.TURTLE_HELMET)) {
+        if (LE.getItemBySlot(EquipmentSlot.HEAD).is(ModTags.TURTLE_HELMETS)) {
             if (source.typeHolder().is(DamageTypes.MACE_SMASH)) {
                 LE.getItemBySlot(EquipmentSlot.HEAD).hurtAndBreak((int)amount, LE, EquipmentSlot.CHEST);
                 return 0.00123f;
@@ -94,7 +96,7 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getUseItem()Lnet/minecraft/world/item/ItemStack;"), cancellable = true)
     private void cancel0Damage(ServerLevel world, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (amount==0.00123f)cir.setReturnValue(true);
+        if (amount==0.00123f || amount==0.001845f) cir.setReturnValue(true);
     }
 
     @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;resolveMobResponsibleForDamage(Lnet/minecraft/world/damagesource/DamageSource;)V"))

@@ -3,7 +3,9 @@ package net.greenjab.nekomasfixed.registries;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
 import net.greenjab.nekomasfixed.render.entity.*;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.ItemFrameRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.TippableArrowRenderer;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 
 public class ModEntityRendererRegistry {
@@ -48,6 +50,8 @@ public class ModEntityRendererRegistry {
         e.registerEntityRenderer(EntityTypeRegistry.FIRE_BOMB, FireBombEntityRenderer::new);
         e.registerEntityRenderer(EntityTypeRegistry.SLINGSHOT_PROJECTILE, ThrownItemRenderer::new);
         e.registerEntityRenderer(EntityTypeRegistry.SLOWNESS_SNOWBALL, ThrownItemRenderer::new);
+        e.registerEntityRenderer(EntityTypeRegistry.CUSTOM_ARROW, TippableArrowRenderer::new);
+        e.registerEntityRenderer(EntityTypeRegistry.CLEAR_ITEM_FRAME, ItemFrameRenderer::new);
 
 
         e.registerEntityRenderer(EntityTypeRegistry.WILDFIRE, WildfireEntityRenderer::new);

@@ -2,6 +2,8 @@ package net.greenjab.nekomasfixed.registry.item;
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DiodeBlock;
+import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
 import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FlintAndSteelItem;
@@ -38,6 +40,12 @@ public class RedstoneStrikerItem extends FlintAndSteelItem {
         if (state.is(Blocks.OBSERVER) && world instanceof ServerLevel serverWorld)
             if (state.getBlock() instanceof ObserverBlock observerBlock) observerBlock.startSignal(serverWorld, world, pos);
         state.handleNeighborChanged(world, pos, Blocks.AIR, null, false);
+        if (state.is(Blocks.REPEATER)) {
+            world.setBlock(pos, state.setValue(DiodeBlock.POWERED, true), 3);
+        } else if (state.is(Blocks.COMPARATOR)) {
+            world.setBlock(pos, state.setValue(DiodeBlock.POWERED, true), 3);
+            if (world.getBlockEntity(pos) instanceof ComparatorBlockEntity comparator) comparator.setOutputSignal(15);
+        }
         world.updateNeighborsAt(pos, state.getBlock());
         return InteractionResult.SUCCESS;
     }

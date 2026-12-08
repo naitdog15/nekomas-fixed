@@ -60,7 +60,7 @@ public abstract class ServerWorldMixin {
         ProfilerFiller profiler = Profiler.get();
         profiler.push("thunder");
         ServerPlayer player = this.getRandomPlayer();
-        if (serverWorld.random.nextInt(100)==0 && ModConfigValues.enableCopperBuff && bl && serverWorld.isThundering() && player != null) {
+        if (serverWorld.random.nextInt(100)==0 && ModConfigValues.enableCopperBuff.get() && bl && serverWorld.isThundering() && player != null) {
             int armor = getCopperArmor(player);
             if (armor > 0 && serverWorld.random.nextInt(1400-200*armor) == 0) {
                 BlockPos blockPos = player.blockPosition();

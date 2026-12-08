@@ -78,4 +78,22 @@ public abstract class BlockEntityTypeMixin{
     }
 
 
+    @ModifyArg(method="<clinit>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntityType;register(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/entity/BlockEntityType;", ordinal = 0), slice = @Slice(from =
+    @At(value = "CONSTANT", args = "stringValue=banner"), to =
+    @At(value = "FIELD",target = "Lnet/minecraft/world/level/block/entity/BlockEntityType;BANNER:Lnet/minecraft/world/level/block/entity/BlockEntityType;", opcode = Opcodes.PUTSTATIC)), index = 2)
+    private static Block[] banner(Block[] validBlocks) {
+        ArrayList<Block> newBlocks = new ArrayList<>(Arrays.asList(validBlocks));
+        newBlocks.add(BlockRegistry.AMBER_BANNER);
+        newBlocks.add(BlockRegistry.AQUA_BANNER);
+        newBlocks.add(BlockRegistry.INDIGO_BANNER);
+        newBlocks.add(BlockRegistry.MAROON_BANNER);
+        newBlocks.add(BlockRegistry.AMBER_WALL_BANNER);
+        newBlocks.add(BlockRegistry.AQUA_WALL_BANNER);
+        newBlocks.add(BlockRegistry.INDIGO_WALL_BANNER);
+        newBlocks.add(BlockRegistry.MAROON_WALL_BANNER);
+        Block[] newBlocksArray = new Block[newBlocks.size()];
+        for (int i = 0;i<newBlocksArray.length;i++) { newBlocksArray[i]=newBlocks.get(i); }
+        return newBlocksArray;
+    }
+
 }

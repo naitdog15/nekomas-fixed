@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:tinted_glass",
+    "minecraft:ice",
+    "#nekomasfixed:stained_glasses",
+    "#nekomasfixed:stained_glass_panes",
+    { "id": "#c:glass_blocks", "required": false },
+    { "id": "#c:glass_panes", "required": false }
+  ]
+}

@@ -21,6 +21,7 @@ minecraft {
     runs {
         configureEach {
             workingDir = layout.projectDirectory.dir('run/1.21.11')
+            args '--mixin.config', 'nekomasfixed.mixins.json', '--mixin.config', 'nekomasfixed.client.mixins.json'
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }

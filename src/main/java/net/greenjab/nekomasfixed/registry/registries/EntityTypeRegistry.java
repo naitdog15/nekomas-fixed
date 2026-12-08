@@ -9,6 +9,7 @@ import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
@@ -21,6 +22,7 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class EntityTypeRegistry {
@@ -68,6 +70,10 @@ public class EntityTypeRegistry {
     public static final EntityType<TargetDummyEntity> TARGET_DUMMY = register("target_dummy",
             EntityType.Builder.of(TargetDummyEntity::new, MobCategory.MISC).sized(0.5F, 1.975F).eyeHeight(1.7775F).clientTrackingRange(10));
 
+    public static final EntityType<ClearItemFrameEntity> CLEAR_ITEM_FRAME = register("clear_item_frame",
+            EntityType.Builder.<ClearItemFrameEntity>of(ClearItemFrameEntity::new, MobCategory.MISC)
+                    .noLootTable().sized(0.5F, 0.5F).eyeHeight(0.0F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
+
     public static final EntityType<SpearEntity> SPEAR = register("spear",
             EntityType.Builder.of(SpearEntity::new, MobCategory.MISC)
                     .noLootTable().sized(0.6f, 0.6F).eyeHeight(0.3F).clientTrackingRange(10));
@@ -79,6 +85,10 @@ public class EntityTypeRegistry {
     public static final EntityType<SlingshotProjectileEntity> SLINGSHOT_PROJECTILE = register("slingshot_projectile",
             EntityType.Builder.<SlingshotProjectileEntity>of(SlingshotProjectileEntity::new, MobCategory.MISC)
                     .noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
+    public static final EntityType<CustomArrow> CUSTOM_ARROW = register("custom_arrow",
+            EntityType.Builder.<CustomArrow>of(CustomArrow::new, MobCategory.MISC)
+                    .noLootTable().sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
 
     public static final EntityType<FireBombEntity> FIRE_BOMB = register("fire_bomb",
             EntityType.Builder.<FireBombEntity>of(FireBombEntity::new, MobCategory.MISC)
@@ -92,7 +102,12 @@ public class EntityTypeRegistry {
             EntityType.Builder.of(WildfireEntity::new, MobCategory.MONSTER).fireImmune().sized(0.75F, 1.975F).clientTrackingRange(8).notInPeaceful());
 
     public static final EntityType<TermiteEntity> TERMITE = register("termite",
-            EntityType.Builder.of(TermiteEntity::new, MobCategory.MONSTER).sized(0.5f, 0.5f));
+            EntityType.Builder.of(TermiteEntity::new, MobCategory.CREATURE).sized(0.5f, 0.5f));
+
+    public static final ResourceKey<PoiType> TERMITE_HIVE_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, NekomasFixed.id("termite_hive"));
+    @SuppressWarnings("unused")
+    public static final PoiType TERMITE_HIVE_POI_TYPE = ModRegistry.add(Registries.POINT_OF_INTEREST_TYPE, TERMITE_HIVE_POI,
+            new PoiType(Set.copyOf(BlockRegistry.TERMITE_HIVE.getStateDefinition().getPossibleStates()), 0, 1));
 
     public static final EntityType<MoobloomEntity> MOOBLOOM = register("moobloom",
             EntityType.Builder.of(MoobloomEntity::new, MobCategory.AMBIENT).sized(0.9F, 1.4F).eyeHeight(1.3F).passengerAttachments(1.36875F).clientTrackingRange(10));

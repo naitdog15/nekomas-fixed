@@ -24,6 +24,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -78,8 +79,20 @@ public class TermitehiveBlockEntity extends BlockEntity {
 
     @Override
     public void setChanged() {
-        this.angerTermites(TermitehiveBlockEntity.TermiteState.EMERGENCY);
+        if (this.isFireNearby()) {
+            this.angerTermites(TermitehiveBlockEntity.TermiteState.EMERGENCY);
+        }
         super.setChanged();
+    }
+
+    public boolean isFireNearby() {
+        if (this.level == null) return false;
+        for (BlockPos blockPos : BlockPos.betweenClosed(this.worldPosition.offset(-1, -1, -1), this.worldPosition.offset(1, 1, 1))) {
+            if (this.level.getBlockState(blockPos).is(BlockTags.FIRE)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean hasNoTermites() {
@@ -105,7 +118,7 @@ public class TermitehiveBlockEntity extends BlockEntity {
 
 
     public void tryEnterMound(TermiteEntity entity) {
-        if (this.termites.size() < 2) {
+        if (this.termites.size() < 2 && !this.isFireNearby()) {
             entity.stopRiding();
             entity.ejectPassengers();
             entity.dropLeash();
@@ -140,12 +153,14 @@ public class TermitehiveBlockEntity extends BlockEntity {
         Direction direction = Direction.fromYRot(world.random.nextInt(360));
         BlockPos blockPos = pos.relative(direction);
         boolean bl = !world.getBlockState(blockPos).getCollisionShape(world, blockPos).isEmpty();
-        if (bl && termiteState != TermitehiveBlockEntity.TermiteState.EMERGENCY) {
+        boolean stayInside = !world.isBrightOutside() || world.isRainingAt(pos.above());
+        if ((bl || stayInside) && termiteState != TermitehiveBlockEntity.TermiteState.EMERGENCY) {
             return false;
         } else {
             Entity entity = termite.loadEntity(world);
             if (entity != null) {
                 if (entity instanceof TermiteEntity termiteEntity) {
+                    termiteEntity.setHomePos(pos);
 
                     if (entities != null) {
                         entities.add(termiteEntity);

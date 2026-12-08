@@ -3,6 +3,9 @@ package net.greenjab.nekomasfixed.registry.registries;
 import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.item.*;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverContents;
+import net.greenjab.nekomasfixed.registry.item.quiver.QuiverItem;
+import net.greenjab.nekomasfixed.registry.other.TippedArrowCustomComponent;
 import net.greenjab.nekomasfixed.registry.other.AnimalComponent;
 import net.greenjab.nekomasfixed.util.*;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +21,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.BedItem;
+import net.minecraft.world.item.BannerItem;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.BundleItem;
@@ -31,6 +36,7 @@ import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.alchemy.Potion;
@@ -72,6 +78,7 @@ public class ItemRegistry {
     public static final Item GEYSER = register(BlockRegistry.GEYSER);
     public static final Item KILN = register(BlockRegistry.KILN);
     public static final Item PYROTECHNICS_TABLE = register(BlockRegistry.PYROTECHNICS_TABLE);
+    public static final Item CORRUPTED_BEACON = register(BlockRegistry.CORRUPTED_BEACON);
     public static final Item ENDERMAN_HEAD = register(BlockRegistry.ENDERMAN_HEAD,(block, settings) ->
             new StandingAndWallBlockItem(block, BlockRegistry.WALL_ENDERMAN_HEAD, Direction.DOWN,
                     Waypoint.addHideAttribute(settings)), new Item.Properties().rarity(Rarity.UNCOMMON).equippableUnswappable(EquipmentSlot.HEAD));
@@ -79,6 +86,7 @@ public class ItemRegistry {
     public static final Item GLOW_TORCH = register(BlockRegistry.GLOW_TORCH, ((block, settings) ->
             new StandingAndWallBlockItem(block, BlockRegistry.GLOW_WALL_TORCH, Direction.DOWN, settings)));
     public static final Item TARGET_DUMMY = register("target_dummy", TargetDummyItem::new, new Item.Properties().stacksTo(1));
+    public static final Item CLEAR_ITEM_FRAME = register("clear_item_frame", settings -> new ClearItemFrameItem(EntityTypeRegistry.CLEAR_ITEM_FRAME, settings), new Item.Properties());
     public static final Item TURTLE_CHESTPLATE = register("turtle_chestplate", new Item.Properties().humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.CHESTPLATE));
     public static final Item TURTLE_LEGGINGS = register("turtle_leggings", new Item.Properties().humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.LEGGINGS));
     public static final Item TURTLE_BOOTS = register("turtle_boots", new Item.Properties().humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.BOOTS));
@@ -142,7 +150,33 @@ public class ItemRegistry {
             .component(DataComponents.EQUIPPABLE, Equippable.builder(ArmorType.HELMET.getSlot()).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE)
                     .setAsset(ModEquipmentAssetKeys.NETHERITE_CROWN).build()).fireResistant());
 
+    public static final Item TORCHFLOWER_FLOWER_CROWN = registerFlowerCrown("torchflower_flower_crown", FlowerCrownVariants.TORCHFLOWER);
+    public static final Item BLUE_ORCHID_FLOWER_CROWN = registerFlowerCrown("blue_orchid_flower_crown", FlowerCrownVariants.BLUE_ORCHID);
+    public static final Item WITHER_ROSE_FLOWER_CROWN = registerFlowerCrown("wither_rose_flower_crown", FlowerCrownVariants.WITHER_ROSE);
+    public static final Item CORNFLOWER_FLOWER_CROWN = registerFlowerCrown("cornflower_flower_crown", FlowerCrownVariants.CORNFLOWER);
+    public static final Item LILY_OF_THE_VALLEY_FLOWER_CROWN = registerFlowerCrown("lily_of_the_valley_flower_crown", FlowerCrownVariants.LILY_OF_THE_VALLEY);
+    public static final Item ORANGE_TULIP_FLOWER_CROWN = registerFlowerCrown("orange_tulip_flower_crown", FlowerCrownVariants.ORANGE_TULIP);
+    public static final Item PINK_TULIP_FLOWER_CROWN = registerFlowerCrown("pink_tulip_flower_crown", FlowerCrownVariants.PINK_TULIP);
+    public static final Item ALLIUM_FLOWER_CROWN = registerFlowerCrown("allium_flower_crown", FlowerCrownVariants.ALLIUM);
+    public static final Item RED_TULIP_FLOWER_CROWN = registerFlowerCrown("red_tulip_flower_crown", FlowerCrownVariants.RED_TULIP);
+    public static final Item POPPY_FLOWER_CROWN = registerFlowerCrown("poppy_flower_crown", FlowerCrownVariants.POPPY);
+    public static final Item AZURE_BLUET_FLOWER_CROWN = registerFlowerCrown("azure_bluet_flower_crown", FlowerCrownVariants.AZURE_BLUET);
+    public static final Item WHITE_TULIP_FLOWER_CROWN = registerFlowerCrown("white_tulip_flower_crown", FlowerCrownVariants.WHITE_TULIP);
+    public static final Item OXEYE_DAISY_FLOWER_CROWN = registerFlowerCrown("oxeye_daisy_flower_crown", FlowerCrownVariants.OXEYE_DAISY);
+    public static final Item DANDELION_FLOWER_CROWN = registerFlowerCrown("dandelion_flower_crown", FlowerCrownVariants.DANDELION);
+    public static final Item OPEN_EYEBLOSSOM_FLOWER_CROWN = registerFlowerCrown("open_eyeblossom_flower_crown", FlowerCrownVariants.OPEN_EYEBLOSSOM);
+    public static final Item CLOSED_EYEBLOSSOM_FLOWER_CROWN = registerFlowerCrown("closed_eyeblossom_flower_crown", FlowerCrownVariants.CLOSED_EYEBLOSSOM);
+
+    public static final Item GOAT_HORN_IRON_HELMET = registerGoatHornHelm("goat_horn_iron_helmet", GoatHornHelmetTiers.IRON);
+    public static final Item GOAT_HORN_GOLDEN_HELMET = registerGoatHornHelm("goat_horn_golden_helmet", GoatHornHelmetTiers.GOLDEN);
+    public static final Item GOAT_HORN_COPPER_HELMET = registerGoatHornHelm("goat_horn_copper_helmet", GoatHornHelmetTiers.COPPER);
+    public static final Item GOAT_HORN_DIAMOND_HELMET = registerGoatHornHelm("goat_horn_diamond_helmet", GoatHornHelmetTiers.DIAMOND);
+    public static final Item GOAT_HORN_NETHERITE_HELMET = registerGoatHornHelm("goat_horn_netherite_helmet", GoatHornHelmetTiers.NETHERITE);
+    public static final Item GOAT_HORN_TURTLE_HELMET = registerGoatHornHelm("goat_horn_turtle_helmet", GoatHornHelmetTiers.TURTLE);
+
     public static final Item SLINGSHOT = register("slingshot", SlingshotItem::new, new Item.Properties().durability(384));
+    public static final Item QUIVER = register("quiver", QuiverItem::new, new Item.Properties().stacksTo(1).component(ComponentRegistry.QUIVER_CONTENTS, QuiverContents.EMPTY));
+    public static final Item TIPPED_ARROW_CUSTOM = register("tipped_arrow_custom", CustomArrowItem::new, new Item.Properties().stacksTo(64).component(ComponentRegistry.TIPPED_POTION_CONTENTS, TippedArrowCustomComponent.EMPTY));
     public static final Item WOODEN_SICKLE = register("wooden_sickle", SickleItem::new, ModItemSettings.sickle(ToolMaterial.WOOD, SickleItem.SPEED));
     public static final Item STONE_SICKLE = register("stone_sickle", SickleItem::new, ModItemSettings.sickle(ToolMaterial.STONE, SickleItem.SPEED));
     public static final Item COPPER_SICKLE = register("copper_sickle", SickleItem::new, ModItemSettings.sickle(ToolMaterial.COPPER, SickleItem.SPEED));
@@ -205,6 +239,19 @@ public class ItemRegistry {
     public static final Item HOLLOW_WARPED_STEM = register(BlockRegistry.HOLLOW_WARPED_STEM);
     public static final Item HOLLOW_CRIMSON_STEM = register(BlockRegistry.HOLLOW_CRIMSON_STEM);
     public static final Item HOLLOW_BAOBAB_LOG = register(BlockRegistry.HOLLOW_BAOBAB_LOG);
+    public static final Item STRIPPED_HOLLOW_OAK_LOG = register(BlockRegistry.STRIPPED_HOLLOW_OAK_LOG);
+    public static final Item STRIPPED_HOLLOW_SPRUCE_LOG = register(BlockRegistry.STRIPPED_HOLLOW_SPRUCE_LOG);
+    public static final Item STRIPPED_HOLLOW_BIRCH_LOG = register(BlockRegistry.STRIPPED_HOLLOW_BIRCH_LOG);
+    public static final Item STRIPPED_HOLLOW_JUNGLE_LOG = register(BlockRegistry.STRIPPED_HOLLOW_JUNGLE_LOG);
+    public static final Item STRIPPED_HOLLOW_ACACIA_LOG = register(BlockRegistry.STRIPPED_HOLLOW_ACACIA_LOG);
+    public static final Item STRIPPED_HOLLOW_DARK_OAK_LOG = register(BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG);
+    public static final Item STRIPPED_HOLLOW_MANGROVE_LOG = register(BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG);
+    public static final Item STRIPPED_HOLLOW_CHERRY_LOG = register(BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG);
+    public static final Item STRIPPED_HOLLOW_PALE_OAK_LOG = register(BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG);
+    public static final Item STRIPPED_HOLLOW_BAMBOO_BLOCK = register(BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK);
+    public static final Item STRIPPED_HOLLOW_CRIMSON_STEM = register(BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM);
+    public static final Item STRIPPED_HOLLOW_WARPED_STEM = register(BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM);
+    public static final Item STRIPPED_HOLLOW_BAOBAB_LOG = register(BlockRegistry.STRIPPED_HOLLOW_BAOBAB_LOG);
 
     public static final Item BOAT_UPGRADE_TEMPLATE = register("boat_upgrade_template", settings ->
             new SmithingTemplateItem(Component.translatable(Util.makeDescriptionId("item", NekomasFixed.id("boat")))
@@ -240,6 +287,13 @@ public class ItemRegistry {
         ModRegistry.whenRegistering(Registries.POTION, event ->
                 LIGHTNING = register("lightning", new Potion("lightning", new MobEffectInstance(EffectRegistry.LIGHTNING, 1))));
     }
+    public static Holder<Potion> SPICY;
+    static {
+        ModRegistry.whenRegistering(Registries.POTION, event ->
+                SPICY = register("spicy", new Potion("spicy", new MobEffectInstance(EffectRegistry.SPICY, 200))));
+    }
+    public static final Item GHOST_PEPPER = register("ghost_pepper", settings -> new GhostPepperItem(BlockRegistry.GHOST_PEPPER_SHRUB, settings),
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
     private static Holder<Potion> register(String name, Potion potion) {
         ModRegistry.add(Registries.POTION, NekomasFixed.id(name), potion);
         return BuiltInRegistries.POTION.wrapAsHolder(potion);
@@ -481,8 +535,118 @@ public class ItemRegistry {
     public static final Item INDIGO_SPOTTED_CARPET = register(BlockRegistry.INDIGO_SPOTTED_CARPET);
     public static final Item MAROON_SPOTTED_CARPET = register(BlockRegistry.MAROON_SPOTTED_CARPET);
 
+    public static final Item AMBER_WOOL_SLAB = register(BlockRegistry.AMBER_WOOL_SLAB);
+    public static final Item AQUA_WOOL_SLAB = register(BlockRegistry.AQUA_WOOL_SLAB);
+    public static final Item INDIGO_WOOL_SLAB = register(BlockRegistry.INDIGO_WOOL_SLAB);
+    public static final Item MAROON_WOOL_SLAB = register(BlockRegistry.MAROON_WOOL_SLAB);
+    public static final Item AMBER_WOOL_STAIRS = register(BlockRegistry.AMBER_WOOL_STAIRS);
+    public static final Item AQUA_WOOL_STAIRS = register(BlockRegistry.AQUA_WOOL_STAIRS);
+    public static final Item INDIGO_WOOL_STAIRS = register(BlockRegistry.INDIGO_WOOL_STAIRS);
+    public static final Item MAROON_WOOL_STAIRS = register(BlockRegistry.MAROON_WOOL_STAIRS);
+    public static final Item AMBER_CONCRETE_SLAB = register(BlockRegistry.AMBER_CONCRETE_SLAB);
+    public static final Item AQUA_CONCRETE_SLAB = register(BlockRegistry.AQUA_CONCRETE_SLAB);
+    public static final Item INDIGO_CONCRETE_SLAB = register(BlockRegistry.INDIGO_CONCRETE_SLAB);
+    public static final Item MAROON_CONCRETE_SLAB = register(BlockRegistry.MAROON_CONCRETE_SLAB);
+    public static final Item AMBER_CONCRETE_STAIRS = register(BlockRegistry.AMBER_CONCRETE_STAIRS);
+    public static final Item AQUA_CONCRETE_STAIRS = register(BlockRegistry.AQUA_CONCRETE_STAIRS);
+    public static final Item INDIGO_CONCRETE_STAIRS = register(BlockRegistry.INDIGO_CONCRETE_STAIRS);
+    public static final Item MAROON_CONCRETE_STAIRS = register(BlockRegistry.MAROON_CONCRETE_STAIRS);
+    public static final Item WHITE_SPOTTED_WOOL_SLAB = register(BlockRegistry.WHITE_SPOTTED_WOOL_SLAB);
+    public static final Item LIGHT_GRAY_SPOTTED_WOOL_SLAB = register(BlockRegistry.LIGHT_GRAY_SPOTTED_WOOL_SLAB);
+    public static final Item GRAY_SPOTTED_WOOL_SLAB = register(BlockRegistry.GRAY_SPOTTED_WOOL_SLAB);
+    public static final Item BLACK_SPOTTED_WOOL_SLAB = register(BlockRegistry.BLACK_SPOTTED_WOOL_SLAB);
+    public static final Item BROWN_SPOTTED_WOOL_SLAB = register(BlockRegistry.BROWN_SPOTTED_WOOL_SLAB);
+    public static final Item RED_SPOTTED_WOOL_SLAB = register(BlockRegistry.RED_SPOTTED_WOOL_SLAB);
+    public static final Item ORANGE_SPOTTED_WOOL_SLAB = register(BlockRegistry.ORANGE_SPOTTED_WOOL_SLAB);
+    public static final Item YELLOW_SPOTTED_WOOL_SLAB = register(BlockRegistry.YELLOW_SPOTTED_WOOL_SLAB);
+    public static final Item LIME_SPOTTED_WOOL_SLAB = register(BlockRegistry.LIME_SPOTTED_WOOL_SLAB);
+    public static final Item GREEN_SPOTTED_WOOL_SLAB = register(BlockRegistry.GREEN_SPOTTED_WOOL_SLAB);
+    public static final Item CYAN_SPOTTED_WOOL_SLAB = register(BlockRegistry.CYAN_SPOTTED_WOOL_SLAB);
+    public static final Item LIGHT_BLUE_SPOTTED_WOOL_SLAB = register(BlockRegistry.LIGHT_BLUE_SPOTTED_WOOL_SLAB);
+    public static final Item BLUE_SPOTTED_WOOL_SLAB = register(BlockRegistry.BLUE_SPOTTED_WOOL_SLAB);
+    public static final Item PURPLE_SPOTTED_WOOL_SLAB = register(BlockRegistry.PURPLE_SPOTTED_WOOL_SLAB);
+    public static final Item MAGENTA_SPOTTED_WOOL_SLAB = register(BlockRegistry.MAGENTA_SPOTTED_WOOL_SLAB);
+    public static final Item PINK_SPOTTED_WOOL_SLAB = register(BlockRegistry.PINK_SPOTTED_WOOL_SLAB);
+    public static final Item AMBER_SPOTTED_WOOL_SLAB = register(BlockRegistry.AMBER_SPOTTED_WOOL_SLAB);
+    public static final Item AQUA_SPOTTED_WOOL_SLAB = register(BlockRegistry.AQUA_SPOTTED_WOOL_SLAB);
+    public static final Item INDIGO_SPOTTED_WOOL_SLAB = register(BlockRegistry.INDIGO_SPOTTED_WOOL_SLAB);
+    public static final Item MAROON_SPOTTED_WOOL_SLAB = register(BlockRegistry.MAROON_SPOTTED_WOOL_SLAB);
+    public static final Item WHITE_SPOTTED_WOOL_STAIRS = register(BlockRegistry.WHITE_SPOTTED_WOOL_STAIRS);
+    public static final Item LIGHT_GRAY_SPOTTED_WOOL_STAIRS = register(BlockRegistry.LIGHT_GRAY_SPOTTED_WOOL_STAIRS);
+    public static final Item GRAY_SPOTTED_WOOL_STAIRS = register(BlockRegistry.GRAY_SPOTTED_WOOL_STAIRS);
+    public static final Item BLACK_SPOTTED_WOOL_STAIRS = register(BlockRegistry.BLACK_SPOTTED_WOOL_STAIRS);
+    public static final Item BROWN_SPOTTED_WOOL_STAIRS = register(BlockRegistry.BROWN_SPOTTED_WOOL_STAIRS);
+    public static final Item RED_SPOTTED_WOOL_STAIRS = register(BlockRegistry.RED_SPOTTED_WOOL_STAIRS);
+    public static final Item ORANGE_SPOTTED_WOOL_STAIRS = register(BlockRegistry.ORANGE_SPOTTED_WOOL_STAIRS);
+    public static final Item YELLOW_SPOTTED_WOOL_STAIRS = register(BlockRegistry.YELLOW_SPOTTED_WOOL_STAIRS);
+    public static final Item LIME_SPOTTED_WOOL_STAIRS = register(BlockRegistry.LIME_SPOTTED_WOOL_STAIRS);
+    public static final Item GREEN_SPOTTED_WOOL_STAIRS = register(BlockRegistry.GREEN_SPOTTED_WOOL_STAIRS);
+    public static final Item CYAN_SPOTTED_WOOL_STAIRS = register(BlockRegistry.CYAN_SPOTTED_WOOL_STAIRS);
+    public static final Item LIGHT_BLUE_SPOTTED_WOOL_STAIRS = register(BlockRegistry.LIGHT_BLUE_SPOTTED_WOOL_STAIRS);
+    public static final Item BLUE_SPOTTED_WOOL_STAIRS = register(BlockRegistry.BLUE_SPOTTED_WOOL_STAIRS);
+    public static final Item PURPLE_SPOTTED_WOOL_STAIRS = register(BlockRegistry.PURPLE_SPOTTED_WOOL_STAIRS);
+    public static final Item MAGENTA_SPOTTED_WOOL_STAIRS = register(BlockRegistry.MAGENTA_SPOTTED_WOOL_STAIRS);
+    public static final Item PINK_SPOTTED_WOOL_STAIRS = register(BlockRegistry.PINK_SPOTTED_WOOL_STAIRS);
+    public static final Item AMBER_SPOTTED_WOOL_STAIRS = register(BlockRegistry.AMBER_SPOTTED_WOOL_STAIRS);
+    public static final Item AQUA_SPOTTED_WOOL_STAIRS = register(BlockRegistry.AQUA_SPOTTED_WOOL_STAIRS);
+    public static final Item INDIGO_SPOTTED_WOOL_STAIRS = register(BlockRegistry.INDIGO_SPOTTED_WOOL_STAIRS);
+    public static final Item MAROON_SPOTTED_WOOL_STAIRS = register(BlockRegistry.MAROON_SPOTTED_WOOL_STAIRS);
+    public static final Item AMBER_BANNER = registerBanner(BlockRegistry.AMBER_BANNER, BlockRegistry.AMBER_WALL_BANNER);
+    public static final Item AQUA_BANNER = registerBanner(BlockRegistry.AQUA_BANNER, BlockRegistry.AQUA_WALL_BANNER);
+    public static final Item INDIGO_BANNER = registerBanner(BlockRegistry.INDIGO_BANNER, BlockRegistry.INDIGO_WALL_BANNER);
+    public static final Item MAROON_BANNER = registerBanner(BlockRegistry.MAROON_BANNER, BlockRegistry.MAROON_WALL_BANNER);
 
 
+
+    public static final Item WHITE_PRISM = registerPrism(AllDyes.WHITE);
+    public static final Item LIGHT_GRAY_PRISM = registerPrism(AllDyes.LIGHT_GRAY);
+    public static final Item GRAY_PRISM = registerPrism(AllDyes.GRAY);
+    public static final Item BLACK_PRISM = registerPrism(AllDyes.BLACK);
+    public static final Item BROWN_PRISM = registerPrism(AllDyes.BROWN);
+    public static final Item RED_PRISM = registerPrism(AllDyes.RED);
+    public static final Item ORANGE_PRISM = registerPrism(AllDyes.ORANGE);
+    public static final Item YELLOW_PRISM = registerPrism(AllDyes.YELLOW);
+    public static final Item LIME_PRISM = registerPrism(AllDyes.LIME);
+    public static final Item GREEN_PRISM = registerPrism(AllDyes.GREEN);
+    public static final Item CYAN_PRISM = registerPrism(AllDyes.CYAN);
+    public static final Item LIGHT_BLUE_PRISM = registerPrism(AllDyes.LIGHT_BLUE);
+    public static final Item BLUE_PRISM = registerPrism(AllDyes.BLUE);
+    public static final Item PURPLE_PRISM = registerPrism(AllDyes.PURPLE);
+    public static final Item MAGENTA_PRISM = registerPrism(AllDyes.MAGENTA);
+    public static final Item PINK_PRISM = registerPrism(AllDyes.PINK);
+    public static final Item AMBER_PRISM = registerPrism(AllDyes.AMBER);
+    public static final Item AQUA_PRISM = registerPrism(AllDyes.AQUA);
+    public static final Item INDIGO_PRISM = registerPrism(AllDyes.INDIGO);
+    public static final Item MAROON_PRISM = registerPrism(AllDyes.MAROON);
+
+    public static final Item WATER_PRISM = registerTreasurePrism(TreasureGlints.WATER);
+    public static final Item FIRE_PRISM = registerTreasurePrism(TreasureGlints.FIRE);
+    public static final Item ENDER_PRISM = registerTreasurePrism(TreasureGlints.ENDER);
+    public static final Item RAINBOW_PRISM = registerTreasurePrism(TreasureGlints.RAINBOW);
+    public static final Item FROSTFIRE_PRISM = registerTreasurePrism(TreasureGlints.FROSTFIRE);
+    public static final Item JUNGLE_PRISM = registerTreasurePrism(TreasureGlints.JUNGLE);
+    public static final Item VOID_PRISM = registerTreasurePrism(TreasureGlints.VOID);
+    public static final Item SKY_PRISM = registerTreasurePrism(TreasureGlints.SKY);
+    public static final Item ANCIENT_PRISM = registerTreasurePrism(TreasureGlints.ANCIENT);
+    public static final Item SCULK_PRISM = registerTreasurePrism(TreasureGlints.SCULK);
+
+    private static Item registerPrism(AllDyes dye) {
+        return register(dye.getSerializedName() + "_prism", new Item.Properties().component(ComponentRegistry.PROVIDES_GLINT, GlintColorRegistry.GLINT_COLORS.get(dye)));
+    }
+
+    private static Item registerTreasurePrism(TreasureGlints glint) {
+        return register(glint.getSerializedName() + "_prism", new Item.Properties().rarity(Rarity.EPIC).component(ComponentRegistry.PROVIDES_GLINT, GlintColorRegistry.TREASURE_GLINTS.get(glint)));
+    }
+
+    public static final Item TERRACOTTA_DECORATED_POT = register(BlockRegistry.TERRACOTTA_DECORATED_POT, new Item.Properties()
+            .component(ComponentRegistry.POT_ENGRAVED_DECORATIONS, net.greenjab.nekomasfixed.registry.other.PotEngravingDecoration.EMPTY)
+            .component(ComponentRegistry.POT_FACE_BLOCK, net.greenjab.nekomasfixed.registry.other.PotFaceDecoration.FALLBACK_BRICKS)
+            .component(DataComponents.POT_DECORATIONS, net.minecraft.world.level.block.entity.PotDecorations.EMPTY));
+
+    private static Item registerBanner(Block banner, Block wallBanner) {
+        return register(banner, (block, settings) -> new BannerItem(block, wallBanner, settings),
+                new Item.Properties().stacksTo(16).component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY));
+    }
     public static Item register(String id, Item.Properties settings) {
         return register(keyOf(id), Item::new, settings);
     }
@@ -536,6 +700,25 @@ public class ItemRegistry {
     private static ResourceKey<Item> keyOf(ResourceKey<Block> blockKey) {
         return ResourceKey.create(Registries.ITEM, blockKey.identifier());
     }
+    private static Item registerFlowerCrown(String id, FlowerCrownVariants variant) {
+        return register(keyOf(id), props -> new FlowerCrownItem(props.stacksTo(1)
+                .component(DataComponents.EQUIPPABLE, Equippable.builder(ArmorType.HELMET.getSlot()).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()), variant), new Item.Properties());
+    }
+
+    private static Item registerGoatHornHelm(String id, GoatHornHelmetTiers tier) {
+        return register(keyOf(id), props -> {
+            ArmorMaterial material = tier.getMaterial();
+            props.stacksTo(1)
+                    .durability(ArmorType.HELMET.getDurability(material.durability()))
+                    .attributes(material.createAttributes(ArmorType.HELMET))
+                    .enchantable(material.enchantmentValue())
+                    .repairable(material.repairIngredient())
+                    .component(DataComponents.EQUIPPABLE, Equippable.builder(ArmorType.HELMET.getSlot()).setEquipSound(material.equipSound()).build());
+            if (tier == GoatHornHelmetTiers.NETHERITE) props.fireResistant();
+            return new GoatHornHelmetItem(props, tier);
+        }, new Item.Properties());
+    }
+
     private static Item registerSpawnEgg(EntityType<?> type) {
         return register(
                 ResourceKey.create(Registries.ITEM, EntityTypeRegistry.idOf(type).withSuffix("_spawn_egg")), SpawnEggItem::new, new Item.Properties().spawnEgg(type)

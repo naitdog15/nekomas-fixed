@@ -367,6 +367,12 @@
     "minecraft:brick_slab",
     "minecraft:brick_stairs",
     "minecraft:brick_wall",
-    "minecraft:shulker_box"
+    "minecraft:shulker_box",
+    "#nekomasfixed:wool_slabs",
+    "#nekomasfixed:wool_stairs",
+    "#nekomasfixed:concrete_slabs",
+    "#nekomasfixed:concrete_stairs",
+    "#nekomasfixed:spotted_wool_slabs",
+    "#nekomasfixed:spotted_wool_stairs"
   ]
 }

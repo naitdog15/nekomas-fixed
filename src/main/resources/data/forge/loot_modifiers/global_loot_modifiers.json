@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
+    "nekomasfixed:effects_drop",
     "nekomasfixed:charged_creeper_enderman",
     "nekomasfixed:shipwreck_boat_upgrade",
     "nekomasfixed:stronghold_leeching"

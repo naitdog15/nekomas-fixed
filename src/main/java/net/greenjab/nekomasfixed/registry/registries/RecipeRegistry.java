@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.greenjab.nekomasfixed.ModRegistry;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.recipe.CoralNautilusRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.CustomTippedArrowRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.KilnRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.PyrotechnicsRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.ZombieNautilusRecipe;
@@ -110,6 +111,31 @@ public class RecipeRegistry {
                 }
             }
     );
+
+    public static final RecipeSerializer<CustomTippedArrowRecipe> CUSTOM_TIPPED_ARROW_SERIALIZER = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER,
+            NekomasFixed.id("tipped_custom_arrow"),
+            new CustomTippedArrowRecipe.Serializer()
+    );
+
+    public static final RecipeSerializer<net.greenjab.nekomasfixed.registry.recipe.ArmorGlintRecipe> ARMOR_GLINT_SERIALIZER = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER,
+            NekomasFixed.id("armor_glint"),
+            net.greenjab.nekomasfixed.registry.recipe.ArmorGlintRecipe.Serializer.INSTANCE
+    );
+
+    public static final RecipeSerializer<net.greenjab.nekomasfixed.registry.recipe.SmithingGlowingRecipe> SMITHING_GLOWING_RECIPE = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER, NekomasFixed.id("smithing_glowing"),
+            new net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingRecipe.Serializer<>(net.greenjab.nekomasfixed.registry.recipe.SmithingGlowingRecipe::new));
+    public static final RecipeSerializer<net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingFadeRecipe> SMITHING_ECHOING_FADE_RECIPE = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER, NekomasFixed.id("smithing_echoing_fade"),
+            new net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingRecipe.Serializer<>(net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingFadeRecipe::new));
+    public static final RecipeSerializer<net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingPigmentRecipe> SMITHING_ECHOING_PIGMENT_RECIPE = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER, NekomasFixed.id("smithing_echoing_pigment"),
+            new net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingRecipe.Serializer<>(net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingPigmentRecipe::new));
+    public static final RecipeSerializer<net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingTwinkleRecipe> SMITHING_ECHOING_TWINKLE_RECIPE = ModRegistry.add(
+            Registries.RECIPE_SERIALIZER, NekomasFixed.id("smithing_echoing_twinkle"),
+            new net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingRecipe.Serializer<>(net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingTwinkleRecipe::new));
 
     public static void registerRecipes() {
         System.out.println("Registering Mod Recipes");

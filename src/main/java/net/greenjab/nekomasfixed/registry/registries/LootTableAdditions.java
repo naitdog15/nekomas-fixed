@@ -11,5 +11,6 @@ public class LootTableAdditions {
         System.out.println("register LootTableAdds");
 
         ModRegistry.add(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, NekomasFixed.id("addition"), AdditionLootModifier.CODEC);
+        ModRegistry.add(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, NekomasFixed.id("effects_drop"), net.greenjab.nekomasfixed.registry.loot.EffectsDropLootModifier.CODEC);
     }
 }

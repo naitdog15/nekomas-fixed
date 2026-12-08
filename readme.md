@@ -28,6 +28,7 @@ Based on the ideas of Youtuber Nekoma:
 <b>Developer: Gear<br>
 <b>Developer: Akshaj<br>
 <b>Developer: engholm(Contributor)<br>
+<b>Developer: Tejty<br>
 <b>Textures: velocyblue
 
 

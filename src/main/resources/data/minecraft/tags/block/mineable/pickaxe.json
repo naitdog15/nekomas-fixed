@@ -3,6 +3,7 @@
     "values": [
         "nekomasfixed:pearl_block",
         "nekomasfixed:kiln",
+        "nekomasfixed:corrupted_beacon",
         "nekomasfixed:amber_concrete",
         "nekomasfixed:amber_terracotta",
         "nekomasfixed:amber_glazed_terracotta",
@@ -18,6 +19,8 @@
         "#nekomasfixed:dyed_bricks",
         "#nekomasfixed:dyed_brick_slabs",
         "#nekomasfixed:dyed_brick_stairs",
-        "#nekomasfixed:dyed_brick_walls"
+        "#nekomasfixed:dyed_brick_walls",
+        "#nekomasfixed:concrete_slabs",
+        "#nekomasfixed:concrete_stairs"
     ]
 }

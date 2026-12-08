@@ -32,6 +32,12 @@ public class BlockEntityTypeRegistry {
     public static final BlockEntityType<TermitehiveBlockEntity> TERMITE_HIVE_BLOCK_ENTITY = ModRegistry.add(Registries.BLOCK_ENTITY_TYPE, NekomasFixed.id("termite_hive"),
             create(TermitehiveBlockEntity::new, BlockRegistry.TERMITE_HIVE));
 
+    public static final BlockEntityType<CorruptedBeaconBlockEntity> CORRUPTED_BEACON_BLOCK_ENTITY = ModRegistry.add(Registries.BLOCK_ENTITY_TYPE, NekomasFixed.id("corrupted_beacon"),
+            create(CorruptedBeaconBlockEntity::new, BlockRegistry.CORRUPTED_BEACON));
+
+    public static final BlockEntityType<GoatHornBlockEntity> GOAT_HORN_BLOCK_ENTITY = ModRegistry.add(Registries.BLOCK_ENTITY_TYPE, NekomasFixed.id("goat_horn"),
+            create(GoatHornBlockEntity::new, BlockRegistry.GOAT_HORN));
+
     public static final BlockEntityType<SoupCauldronBlockEntity> SOUP_CAULDRON_BLOCK_ENTITY = ModRegistry.add(Registries.BLOCK_ENTITY_TYPE, NekomasFixed.id("soup_cauldron"),
             create(SoupCauldronBlockEntity::new, BlockRegistry.SOUP_CAULDRON));
 
@@ -49,7 +55,20 @@ public class BlockEntityTypeRegistry {
                     BlockRegistry.HOLLOW_BAMBOO_BLOCK,
                     BlockRegistry.HOLLOW_CRIMSON_STEM,
                     BlockRegistry.HOLLOW_WARPED_STEM,
-                    BlockRegistry.HOLLOW_BAOBAB_LOG
+                    BlockRegistry.HOLLOW_BAOBAB_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_OAK_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_SPRUCE_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_BIRCH_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_JUNGLE_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_ACACIA_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG,
+                    BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK,
+                    BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM,
+                    BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM,
+                    BlockRegistry.STRIPPED_HOLLOW_BAOBAB_LOG
             ));
 
     public static final BlockEntityType<StackedCakeBlockEntity> STACKED_CAKE_BLOCK_ENTITY =
@@ -69,6 +88,9 @@ public class BlockEntityTypeRegistry {
                     )
             );
 
+
+    public static final BlockEntityType<TerracottaDecoratedPotBlockEntity> TERRACOTTA_DECORATED_POT_BLOCK_ENTITY = ModRegistry.add(Registries.BLOCK_ENTITY_TYPE, NekomasFixed.id("terracotta_decorated_pot"),
+            create(TerracottaDecoratedPotBlockEntity::new, BlockRegistry.TERRACOTTA_DECORATED_POT));
 
     private static <T extends BlockEntity> BlockEntityType<T> create(BlockEntityType.BlockEntitySupplier<? extends T> factory, Block... blocks) {
         return new BlockEntityType<>(factory, Set.of(blocks));

@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.block;
 
+import net.greenjab.nekomasfixed.screen.config.ModConfigValues;
 import com.mojang.serialization.MapCodec;
 import net.greenjab.nekomasfixed.registry.block.entity.StackedCakeBlockEntity;
 import net.greenjab.nekomasfixed.util.ModTags;
@@ -46,6 +47,8 @@ import java.util.Map;
 public class StackedCakeBlock extends AbstractCandleBlock implements EntityBlock {
     public static final IntegerProperty SLICES = IntegerProperty.create("slices", 1, 21);
     public static final BooleanProperty CANDLE = BooleanProperty.create("candle");
+    private static final int SLICES_PER_LAYER = 7;
+    private static final int MAX_LAYERS = 3;
     public static final MapCodec<StackedCakeBlock> CODEC = simpleCodec(StackedCakeBlock::new);
     private static final Map<Integer, VoxelShape[]> SHAPES_BY_BITES_AND_LAYER = new HashMap<>();
     private static final Map<Integer, VoxelShape> CANDLE_SHAPES = new HashMap<>();
@@ -175,14 +178,14 @@ public class StackedCakeBlock extends AbstractCandleBlock implements EntityBlock
         if (world.isClientSide()) return InteractionResult.SUCCESS;
         else if (world.getBlockEntity(pos) instanceof StackedCakeBlockEntity stackedCakeBlockEntity){
             if (state.getValue(SLICES) == 7 || state.getValue(SLICES) == 14 || state.getValue(SLICES) == 21) {
-                if (player.getMainHandItem().is(ModTags.STACKED_CAKES) && state.getValue(SLICES) != 21) {
+                if (player.getMainHandItem().is(ModTags.STACKED_CAKES) && canStack(state)) {
                     this.addCakeLayer(stack, stackedCakeBlockEntity, state);
                     world.setBlockAndUpdate(pos, world.getBlockState(pos).setValue(SLICES, state.getValue(SLICES)+7));
                     world.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
                     stack.consume(1, player);
                     return InteractionResult.SUCCESS;
                 } else if (player.getMainHandItem().is(ItemTags.CANDLES)) {
-                    if (!state.getValue(CANDLE)) {
+                    if (canCandle(state)) {
                         if (stack.getItem() instanceof BlockItem blockItem) {
                             BlockState candleState = blockItem.getBlock().defaultBlockState();
                             stackedCakeBlockEntity.CANDLE_STATE = candleState.setValue(CandleBlock.LIT, false);
@@ -209,6 +212,21 @@ public class StackedCakeBlock extends AbstractCandleBlock implements EntityBlock
             return tryEat(world, pos, state, player);
         }
         return InteractionResult.PASS;
+    }
+
+    private int configuredCakeSize() {
+        if (!ModConfigValues.enableStackedCakes.get()) return 1;
+        return Math.max(1, Math.min(ModConfigValues.cakeSize.get(), MAX_LAYERS));
+    }
+
+    private boolean canStack(BlockState state) {
+        int slices = state.getValue(SLICES);
+        return ModConfigValues.enableStackedCakes.get() && !state.getValue(CANDLE) && slices % SLICES_PER_LAYER == 0 && slices / SLICES_PER_LAYER < configuredCakeSize();
+    }
+
+    private boolean canCandle(BlockState state) {
+        int slices = state.getValue(SLICES);
+        return !state.getValue(CANDLE) && slices % SLICES_PER_LAYER == 0 && slices / SLICES_PER_LAYER >= configuredCakeSize();
     }
 
     @Override

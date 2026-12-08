@@ -19,6 +19,9 @@
     "nekomasfixed:amber_brick_slab",
     "nekomasfixed:aqua_brick_slab",
     "nekomasfixed:indigo_brick_slab",
-    "nekomasfixed:maroon_brick_slab"
+    "nekomasfixed:maroon_brick_slab",
+    "#nekomasfixed:wool_slabs",
+    "#nekomasfixed:concrete_slabs",
+    "#nekomasfixed:spotted_wool_slabs"
   ]
 }

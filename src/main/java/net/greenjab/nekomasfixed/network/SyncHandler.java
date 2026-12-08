@@ -16,6 +16,7 @@ public class SyncHandler {
             .play()
             .clientbound()
             .add(UpdateClockPayload.class, UpdateClockPayload.PACKET_CODEC, SyncHandler::updateClock)
+            .add(ConfigSyncPayload.class, ConfigSyncPayload.PACKET_CODEC, SyncHandler::syncConfig)
             .build();
 
     public static void init() {
@@ -23,6 +24,15 @@ public class SyncHandler {
 
     public static void send(ServerPlayer player, UpdateClockPayload payload) {
         CHANNEL.send(payload, PacketDistributor.PLAYER.with(player));
+    }
+
+    public static void send(ServerPlayer player, ConfigSyncPayload payload) {
+        CHANNEL.send(payload, PacketDistributor.PLAYER.with(player));
+    }
+
+    private static void syncConfig(ConfigSyncPayload payload, CustomPayloadEvent.Context ctx) {
+        ctx.enqueueWork(() -> ClientSyncHandler.syncConfig(payload));
+        ctx.setPacketHandled(true);
     }
 
     private static void updateClock(UpdateClockPayload payload, CustomPayloadEvent.Context ctx) {

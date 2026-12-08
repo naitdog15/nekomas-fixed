@@ -19,12 +19,23 @@ public class ModTags {
     public static final TagKey<Block> STAINED_GLASSES = TagKey.create(Registries.BLOCK, NekomasFixed.id("stained_glasses"));
     public static final TagKey<Block> STAINED_GLASS_PANES = TagKey.create(Registries.BLOCK, NekomasFixed.id("stained_glass_panes"));
     public static final TagKey<Block> GLAZED_TERRACOTTAS = TagKey.create(Registries.BLOCK, NekomasFixed.id("glazed_terracottas"));
+    public static final TagKey<Block> CAN_BECOME_POT_FACE = TagKey.create(Registries.BLOCK, NekomasFixed.id("can_become_pot_face"));
     public static final TagKey<Block> CONCRETES = TagKey.create(Registries.BLOCK, NekomasFixed.id("concretes"));
     public static final TagKey<Block> CONCRETE_POWDERS = TagKey.create(Registries.BLOCK, NekomasFixed.id("concrete_powders"));
     public static final TagKey<Block> SPOTTED_WOOLS = TagKey.create(Registries.BLOCK, NekomasFixed.id("spotted_wools"));
     public static final TagKey<Block> SPOTTED_CARPETS = TagKey.create(Registries.BLOCK, NekomasFixed.id("spotted_carpets"));
     public static final TagKey<Block> FROGLIGHTS = TagKey.create(Registries.BLOCK, NekomasFixed.id("froglights"));
+    public static final TagKey<Block> WOOL_SLABS = TagKey.create(Registries.BLOCK, NekomasFixed.id("wool_slabs"));
+    public static final TagKey<Block> WOOL_STAIRS = TagKey.create(Registries.BLOCK, NekomasFixed.id("wool_stairs"));
+    public static final TagKey<Block> CONCRETE_SLABS = TagKey.create(Registries.BLOCK, NekomasFixed.id("concrete_slabs"));
+    public static final TagKey<Block> CONCRETE_STAIRS = TagKey.create(Registries.BLOCK, NekomasFixed.id("concrete_stairs"));
+    public static final TagKey<Block> SPOTTED_WOOL_SLABS = TagKey.create(Registries.BLOCK, NekomasFixed.id("spotted_wool_slabs"));
+    public static final TagKey<Block> SPOTTED_WOOL_STAIRS = TagKey.create(Registries.BLOCK, NekomasFixed.id("spotted_wool_stairs"));
+    public static final TagKey<Block> TORCHES = TagKey.create(Registries.BLOCK, NekomasFixed.id("torches"));
+    public static final TagKey<Block> SIEVABLE_BLOCKS = TagKey.create(Registries.BLOCK, NekomasFixed.id("sievable_blocks"));
+    public static final TagKey<Block> SPEAR_SHATTER = TagKey.create(Registries.BLOCK, NekomasFixed.id("spear_shatter"));
 
+    public static final TagKey<Item> CAN_BE_ENGRAVED = TagKey.create(Registries.ITEM, NekomasFixed.id("can_be_engraved"));
     public static final TagKey<Item> BAOBAB_LOGS = TagKey.create(Registries.ITEM, NekomasFixed.id("baobab_logs"));
     public static final TagKey<Item> CLAMTAG = TagKey.create(Registries.ITEM, NekomasFixed.id("clams"));
     public static final TagKey<Item> SPEARS = TagKey.create(Registries.ITEM, NekomasFixed.id("spears"));
@@ -33,4 +44,7 @@ public class ModTags {
     public static final TagKey<Item> FOOD_ITEMS = TagKey.create(Registries.ITEM, NekomasFixed.id("food_items"));
     public static final TagKey<Item> MOOBLOOM_FLOWERS = TagKey.create(Registries.ITEM, NekomasFixed.id("moobloom_flowers"));
     public static final TagKey<Item> SLINGSHOT_PROJECTILES = TagKey.create(Registries.ITEM, NekomasFixed.id("slingshot_projectiles"));
+    public static final TagKey<Item> FLOWER_CROWNS = TagKey.create(Registries.ITEM, NekomasFixed.id("flower_crowns"));
+    public static final TagKey<Item> GOAT_HORN_HELMETS = TagKey.create(Registries.ITEM, NekomasFixed.id("goat_horn_helmets"));
+    public static final TagKey<Item> TURTLE_HELMETS = TagKey.create(Registries.ITEM, NekomasFixed.id("turtle_helmets"));
 }

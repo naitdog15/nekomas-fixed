@@ -7,6 +7,7 @@ import net.greenjab.nekomasfixed.registry.block.cauldron.*;
 import net.greenjab.nekomasfixed.registry.block.enums.ClamType;
 import net.greenjab.nekomasfixed.registry.block.enums.NautilusBlockType;
 import net.greenjab.nekomasfixed.registry.worldgen.ModConfiguredFeatures;
+import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
@@ -115,6 +117,8 @@ public class BlockRegistry {
                     .pushReaction(PushReaction.DESTROY)
     );
 
+    public static final Block GHOST_PEPPER_SHRUB = register("ghost_pepper_shrub", GhostPepperShrubBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY));
+    public static final Block CORRUPTED_BEACON = register("corrupted_beacon", CorruptedBeaconBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(5F).requiresCorrectToolForDrops().lightLevel(state -> 15).instrument(NoteBlockInstrument.HAT).noOcclusion().isRedstoneConductor(BlockRegistry::never));
     public static final Block SWEETBERRY_CAKE = register("sweetberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
     public static final Block PAN_CAKE = register("pan_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
     public static final Block GLOWBERRY_CAKE = register("glowberry_cake", StackedCakeBlock::new, BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).lightLevel(state -> state.getValue(StackedCakeBlock.LIT)?3:0));
@@ -239,6 +243,19 @@ public class BlockRegistry {
     public static final Block HOLLOW_CRIMSON_STEM = register("hollow_crimson_stem", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final Block HOLLOW_WARPED_STEM = register("hollow_warped_stem", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final Block HOLLOW_BAOBAB_LOG = register("hollow_baobab_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(BAOBAB_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_OAK_LOG = register("stripped_hollow_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_SPRUCE_LOG = register("stripped_hollow_spruce_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_SPRUCE_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_BIRCH_LOG = register("stripped_hollow_birch_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BIRCH_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_JUNGLE_LOG = register("stripped_hollow_jungle_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_JUNGLE_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_ACACIA_LOG = register("stripped_hollow_acacia_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_ACACIA_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_DARK_OAK_LOG = register("stripped_hollow_dark_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_DARK_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_MANGROVE_LOG = register("stripped_hollow_mangrove_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_MANGROVE_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_CHERRY_LOG = register("stripped_hollow_cherry_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CHERRY_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_PALE_OAK_LOG = register("stripped_hollow_pale_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_PALE_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_BAMBOO_BLOCK = register("stripped_hollow_bamboo_block", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BAMBOO_BLOCK).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_CRIMSON_STEM = register("stripped_hollow_crimson_stem", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_CRIMSON_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_WARPED_STEM = register("stripped_hollow_warped_stem", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_WARPED_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final Block STRIPPED_HOLLOW_BAOBAB_LOG = register("stripped_hollow_baobab_log", HollowLogBlock::new , BlockBehaviour.Properties.ofFullCopy(STRIPPED_BAOBAB_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
 
 
     public static final Block GOAT_HORN = register("horn", GoatHornBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).lightLevel(state -> state.getValue(GoatHornBlock.TORCH).getLight()).strength(0.2F).sound(SoundType.TUFF).pushReaction(PushReaction.DESTROY));
@@ -450,6 +467,73 @@ public class BlockRegistry {
     public static final Block INDIGO_SPOTTED_CARPET = register("indigo_spotted_carpet", CarpetBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).instrument(NoteBlockInstrument.GUITAR).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
     public static final Block MAROON_SPOTTED_CARPET = register("maroon_spotted_carpet", CarpetBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).instrument(NoteBlockInstrument.GUITAR).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
 
+    public static final Block AMBER_WOOL_SLAB = register("amber_wool_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    public static final Block AQUA_WOOL_SLAB = register("aqua_wool_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.LIGHT_BLUE).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    public static final Block INDIGO_WOOL_SLAB = register("indigo_wool_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.MAGENTA).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    public static final Block MAROON_WOOL_SLAB = register("maroon_wool_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.RED).instrument(NoteBlockInstrument.GUITAR).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    public static final Block AMBER_WOOL_STAIRS = registerOldStairsBlock("amber_wool_stairs", AMBER_WOOL);
+    public static final Block AQUA_WOOL_STAIRS = registerOldStairsBlock("aqua_wool_stairs", AQUA_WOOL);
+    public static final Block INDIGO_WOOL_STAIRS = registerOldStairsBlock("indigo_wool_stairs", INDIGO_WOOL);
+    public static final Block MAROON_WOOL_STAIRS = registerOldStairsBlock("maroon_wool_stairs", MAROON_WOOL);
+    public static final Block AMBER_CONCRETE_SLAB = register("amber_concrete_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F));
+    public static final Block AQUA_CONCRETE_SLAB = register("aqua_concrete_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F));
+    public static final Block INDIGO_CONCRETE_SLAB = register("indigo_concrete_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F));
+    public static final Block MAROON_CONCRETE_SLAB = register("maroon_concrete_slab", SlabBlock::new, BlockBehaviour.Properties.of().mapColor(DyeColor.RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F));
+    public static final Block AMBER_CONCRETE_STAIRS = registerOldStairsBlock("amber_concrete_stairs", AMBER_CONCRETE);
+    public static final Block AQUA_CONCRETE_STAIRS = registerOldStairsBlock("aqua_concrete_stairs", AQUA_CONCRETE);
+    public static final Block INDIGO_CONCRETE_STAIRS = registerOldStairsBlock("indigo_concrete_stairs", INDIGO_CONCRETE);
+    public static final Block MAROON_CONCRETE_STAIRS = registerOldStairsBlock("maroon_concrete_stairs", MAROON_CONCRETE);
+    public static final Block WHITE_SPOTTED_WOOL_SLAB = register("white_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(WHITE_SPOTTED_WOOL));
+    public static final Block LIGHT_GRAY_SPOTTED_WOOL_SLAB = register("light_gray_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(LIGHT_GRAY_SPOTTED_WOOL));
+    public static final Block GRAY_SPOTTED_WOOL_SLAB = register("gray_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(GRAY_SPOTTED_WOOL));
+    public static final Block BLACK_SPOTTED_WOOL_SLAB = register("black_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(BLACK_SPOTTED_WOOL));
+    public static final Block BROWN_SPOTTED_WOOL_SLAB = register("brown_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(BROWN_SPOTTED_WOOL));
+    public static final Block RED_SPOTTED_WOOL_SLAB = register("red_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(RED_SPOTTED_WOOL));
+    public static final Block ORANGE_SPOTTED_WOOL_SLAB = register("orange_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(ORANGE_SPOTTED_WOOL));
+    public static final Block YELLOW_SPOTTED_WOOL_SLAB = register("yellow_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(YELLOW_SPOTTED_WOOL));
+    public static final Block LIME_SPOTTED_WOOL_SLAB = register("lime_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(LIME_SPOTTED_WOOL));
+    public static final Block GREEN_SPOTTED_WOOL_SLAB = register("green_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(GREEN_SPOTTED_WOOL));
+    public static final Block CYAN_SPOTTED_WOOL_SLAB = register("cyan_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(CYAN_SPOTTED_WOOL));
+    public static final Block LIGHT_BLUE_SPOTTED_WOOL_SLAB = register("light_blue_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(LIGHT_BLUE_SPOTTED_WOOL));
+    public static final Block BLUE_SPOTTED_WOOL_SLAB = register("blue_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(BLUE_SPOTTED_WOOL));
+    public static final Block PURPLE_SPOTTED_WOOL_SLAB = register("purple_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(PURPLE_SPOTTED_WOOL));
+    public static final Block MAGENTA_SPOTTED_WOOL_SLAB = register("magenta_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(MAGENTA_SPOTTED_WOOL));
+    public static final Block PINK_SPOTTED_WOOL_SLAB = register("pink_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(PINK_SPOTTED_WOOL));
+    public static final Block AMBER_SPOTTED_WOOL_SLAB = register("amber_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(AMBER_SPOTTED_WOOL));
+    public static final Block AQUA_SPOTTED_WOOL_SLAB = register("aqua_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(AQUA_SPOTTED_WOOL));
+    public static final Block INDIGO_SPOTTED_WOOL_SLAB = register("indigo_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(INDIGO_SPOTTED_WOOL));
+    public static final Block MAROON_SPOTTED_WOOL_SLAB = register("maroon_spotted_wool_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(MAROON_SPOTTED_WOOL));
+    public static final Block WHITE_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("white_spotted_wool_stairs", WHITE_SPOTTED_WOOL);
+    public static final Block LIGHT_GRAY_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("light_gray_spotted_wool_stairs", LIGHT_GRAY_SPOTTED_WOOL);
+    public static final Block GRAY_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("gray_spotted_wool_stairs", GRAY_SPOTTED_WOOL);
+    public static final Block BLACK_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("black_spotted_wool_stairs", BLACK_SPOTTED_WOOL);
+    public static final Block BROWN_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("brown_spotted_wool_stairs", BROWN_SPOTTED_WOOL);
+    public static final Block RED_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("red_spotted_wool_stairs", RED_SPOTTED_WOOL);
+    public static final Block ORANGE_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("orange_spotted_wool_stairs", ORANGE_SPOTTED_WOOL);
+    public static final Block YELLOW_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("yellow_spotted_wool_stairs", YELLOW_SPOTTED_WOOL);
+    public static final Block LIME_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("lime_spotted_wool_stairs", LIME_SPOTTED_WOOL);
+    public static final Block GREEN_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("green_spotted_wool_stairs", GREEN_SPOTTED_WOOL);
+    public static final Block CYAN_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("cyan_spotted_wool_stairs", CYAN_SPOTTED_WOOL);
+    public static final Block LIGHT_BLUE_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("light_blue_spotted_wool_stairs", LIGHT_BLUE_SPOTTED_WOOL);
+    public static final Block BLUE_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("blue_spotted_wool_stairs", BLUE_SPOTTED_WOOL);
+    public static final Block PURPLE_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("purple_spotted_wool_stairs", PURPLE_SPOTTED_WOOL);
+    public static final Block MAGENTA_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("magenta_spotted_wool_stairs", MAGENTA_SPOTTED_WOOL);
+    public static final Block PINK_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("pink_spotted_wool_stairs", PINK_SPOTTED_WOOL);
+    public static final Block AMBER_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("amber_spotted_wool_stairs", AMBER_SPOTTED_WOOL);
+    public static final Block AQUA_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("aqua_spotted_wool_stairs", AQUA_SPOTTED_WOOL);
+    public static final Block INDIGO_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("indigo_spotted_wool_stairs", INDIGO_SPOTTED_WOOL);
+    public static final Block MAROON_SPOTTED_WOOL_STAIRS = registerOldStairsBlock("maroon_spotted_wool_stairs", MAROON_SPOTTED_WOOL);
+    public static final Block TERRACOTTA_DECORATED_POT = register("terracotta_decorated_pot", net.greenjab.nekomasfixed.registry.block.TerracottaDecoratedPotBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.0F).pushReaction(PushReaction.DESTROY).noOcclusion());
+
+    public static final Block AMBER_BANNER = registerBannerBlock("amber_banner", DyeColor.YELLOW);
+    public static final Block AQUA_BANNER = registerBannerBlock("aqua_banner", DyeColor.LIGHT_BLUE);
+    public static final Block INDIGO_BANNER = registerBannerBlock("indigo_banner", DyeColor.MAGENTA);
+    public static final Block MAROON_BANNER = registerBannerBlock("maroon_banner", DyeColor.RED);
+    public static final Block AMBER_WALL_BANNER = registerWallBannerBlock("amber_wall_banner", DyeColor.YELLOW, AMBER_BANNER);
+    public static final Block AQUA_WALL_BANNER = registerWallBannerBlock("aqua_wall_banner", DyeColor.LIGHT_BLUE, AQUA_BANNER);
+    public static final Block INDIGO_WALL_BANNER = registerWallBannerBlock("indigo_wall_banner", DyeColor.MAGENTA, INDIGO_BANNER);
+    public static final Block MAROON_WALL_BANNER = registerWallBannerBlock("maroon_wall_banner", DyeColor.RED, MAROON_BANNER);
+
 
     private static Block register(String id, BlockBehaviour.Properties settings) {
         return register(id, Block::new, settings);
@@ -514,6 +598,16 @@ public class BlockRegistry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(sound).noOcclusion().isValidSpawn(BlockRegistry::ocelotOrParrot).isSuffocating(BlockRegistry::never).isViewBlocking(BlockRegistry::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(BlockRegistry::never);
     }
 
+    private static BlockBehaviour.Properties standingBannerProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava();
+    }
+    private static Block registerBannerBlock(String id, DyeColor color) {
+        return register(id, settings -> new BannerBlock(color, settings), standingBannerProperties());
+    }
+    private static Block registerWallBannerBlock(String id, DyeColor color, Block banner) {
+        return register(id, settings -> new WallBannerBlock(color, settings),
+                copyLootTable(banner, true).mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).sound(SoundType.WOOD).ignitedByLava());
+    }
     private static Block registerBedBlock(String id, DyeColor color) {
         return register(id,
                 settings -> new BedBlock(color, settings),
