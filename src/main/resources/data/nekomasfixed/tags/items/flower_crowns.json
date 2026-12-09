@@ -14,6 +14,8 @@
     "nekomasfixed:azure_bluet_flower_crown",
     "nekomasfixed:white_tulip_flower_crown",
     "nekomasfixed:oxeye_daisy_flower_crown",
-    "nekomasfixed:dandelion_flower_crown"
+    "nekomasfixed:dandelion_flower_crown",
+    {"id": "nekomasfixed:open_eyeblossom_flower_crown", "required": false},
+    {"id": "nekomasfixed:closed_eyeblossom_flower_crown", "required": false}
   ]
 }

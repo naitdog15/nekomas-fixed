@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.entity.goal;
 
+import net.greenjab.nekomasfixed.config.NFOOCompat;
 import net.greenjab.nekomasfixed.config.NekomasFixedConfig;
 import com.mojang.datafixers.util.Pair;
 import net.greenjab.nekomasfixed.registry.registries.OtherRegistry;
@@ -33,7 +34,7 @@ public class MoveToCoralReefGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return NekomasFixedConfig.DOLPHINS_SEEK_CORAL_REEFS.get()
+        return NekomasFixedConfig.DOLPHINS_SEEK_CORAL_REEFS.get() && !NFOOCompat.active()
                 && dolphin.getEntityData().get(OtherRegistry.IS_TROPICAL_FISH_FED)
                 && !dolphin.onGround() && !dolphin.level().getBiome(dolphin.blockPosition()).is(Biomes.WARM_OCEAN);
     }

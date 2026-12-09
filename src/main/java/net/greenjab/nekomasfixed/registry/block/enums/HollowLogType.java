@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.registry.block.enums;
 
+import net.greenjab.nekomasfixed.compat.vanillabackport.BackportedContent;
 import net.greenjab.nekomasfixed.registry.block.HollowLogBlock;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
 import net.minecraft.world.level.block.Block;
@@ -22,6 +23,7 @@ public enum HollowLogType {
     DARK_OAK(Blocks.DARK_OAK_LOG, BlockRegistry.HOLLOW_DARK_OAK_LOG),
     MANGROVE(Blocks.MANGROVE_LOG, BlockRegistry.HOLLOW_MANGROVE_LOG),
     CHERRY(Blocks.CHERRY_LOG, BlockRegistry.HOLLOW_CHERRY_LOG),
+    PALE_OAK(() -> BackportedContent.PALE_OAK_LOG.isPresent() ? BackportedContent.PALE_OAK_LOG.get() : Blocks.AIR, BlockRegistry.HOLLOW_PALE_OAK_LOG),
     BAMBOO(Blocks.BAMBOO_BLOCK, BlockRegistry.HOLLOW_BAMBOO_BLOCK),
     CRIMSON(Blocks.CRIMSON_STEM, BlockRegistry.HOLLOW_CRIMSON_STEM),
     WARPED(Blocks.WARPED_STEM, BlockRegistry.HOLLOW_WARPED_STEM),
@@ -33,6 +35,7 @@ public enum HollowLogType {
     STRIPPED_DARK_OAK(Blocks.STRIPPED_DARK_OAK_LOG, BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG),
     STRIPPED_MANGROVE(Blocks.STRIPPED_MANGROVE_LOG, BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG),
     STRIPPED_CHERRY(Blocks.STRIPPED_CHERRY_LOG, BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG),
+    STRIPPED_PALE_OAK(() -> BackportedContent.STRIPPED_PALE_OAK_LOG.isPresent() ? BackportedContent.STRIPPED_PALE_OAK_LOG.get() : Blocks.AIR, BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG),
     STRIPPED_BAMBOO(Blocks.STRIPPED_BAMBOO_BLOCK, BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK),
     STRIPPED_CRIMSON(Blocks.STRIPPED_CRIMSON_STEM, BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM),
     STRIPPED_WARPED(Blocks.STRIPPED_WARPED_STEM, BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM);
@@ -55,7 +58,8 @@ public enum HollowLogType {
         if (baseToHollow == null) {
             Map<Block, Block> map = new HashMap<>();
             for (HollowLogType type : values()) {
-                map.put(type.baseLog.get(), type.hollowLog.get());
+                Block base = type.baseLog.get();
+                if (base != Blocks.AIR) map.put(base, type.hollowLog.get());
             }
             baseToHollow = map;
         }
@@ -75,6 +79,7 @@ public enum HollowLogType {
             map.put(BlockRegistry.HOLLOW_DARK_OAK_LOG.get(), BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG.get());
             map.put(BlockRegistry.HOLLOW_MANGROVE_LOG.get(), BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG.get());
             map.put(BlockRegistry.HOLLOW_CHERRY_LOG.get(), BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG.get());
+            map.put(BlockRegistry.HOLLOW_PALE_OAK_LOG.get(), BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG.get());
             map.put(BlockRegistry.HOLLOW_BAMBOO_BLOCK.get(), BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK.get());
             map.put(BlockRegistry.HOLLOW_CRIMSON_STEM.get(), BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM.get());
             map.put(BlockRegistry.HOLLOW_WARPED_STEM.get(), BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM.get());

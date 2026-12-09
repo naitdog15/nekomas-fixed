@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wool_stairs",
+  "key": {
+    "#": {
+      "item": "nekomasfixed:amber_wool"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "item": "nekomasfixed:amber_wool_stairs",
+    "count": 4
+  }
+}

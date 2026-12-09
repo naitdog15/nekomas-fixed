@@ -60,6 +60,7 @@ public class BlockEntityTypeRegistry {
                     BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG.get(),
                     BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG.get(),
                     BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG.get(),
+                    BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG.get(),
                     BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK.get(),
                     BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM.get(),
                     BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM.get()
@@ -76,4 +77,7 @@ public class BlockEntityTypeRegistry {
                     BlockRegistry.CHOCOLATE_CAKE.get(),
                     BlockRegistry.BEETROOT_CAKE.get()
             ).build(null));
+
+    public static final RegistryObject<BlockEntityType<TerracottaDecoratedPotBlockEntity>> TERRACOTTA_DECORATED_POT_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("terracotta_decorated_pot",
+            () -> BlockEntityType.Builder.of(TerracottaDecoratedPotBlockEntity::new, BlockRegistry.TERRACOTTA_DECORATED_POT.get()).build(null));
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "waterlogged=false": {
-      "model": "nekomasfixed:block/glow_torch_off"
+      "model": "nekomasfixed:block/glow_torch"
     },
     "waterlogged=true": {
       "model": "nekomasfixed:block/glow_torch"

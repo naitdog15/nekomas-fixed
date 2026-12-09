@@ -55,12 +55,10 @@ public class GlowTorchBlock extends TorchBlock implements SimpleWaterloggedBlock
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (level.getRandom().nextInt(4)!=0) return;
-		if (state.getValue(WATERLOGGED)) {
-			double d = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.2;
-			double e = pos.getY() + 0.7 + (random.nextDouble() - 0.5) * 0.2;
-			double f = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.2;
-			level.addParticle(ParticleTypes.GLOW, d, e, f, 0.0, 0.0, 0.0);
-		}
+		double d = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.2;
+		double e = pos.getY() + 0.7 + (random.nextDouble() - 0.5) * 0.2;
+		double f = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.2;
+		level.addParticle(ParticleTypes.GLOW, d, e, f, 0.0, 0.0, 0.0);
 	}
 
 	@Override

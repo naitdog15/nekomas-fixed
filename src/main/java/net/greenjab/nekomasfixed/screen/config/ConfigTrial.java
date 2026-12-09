@@ -86,6 +86,7 @@ public class ConfigTrial {
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.MESSY_BEDS, 2);
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.FEATHER_FALLING_SAVES_CROPS, 1);
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.DOLPHINS_SEEK_CORAL_REEFS, 1);
+        toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.DEFER_TO_OVERDUE_OVERHAULS, 1);
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.BEES_POLLINATE_MOOBLOOMS, 1);
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.FOXES_USE_POTIONS, 1);
         toggle(category, entryBuilder, NekomasFixedConfig.SPEC, NekomasFixedConfig.SNIFFER_FINDS_MOD_SEEDS, 1);

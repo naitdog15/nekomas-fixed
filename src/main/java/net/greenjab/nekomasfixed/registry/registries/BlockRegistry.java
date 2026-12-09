@@ -63,7 +63,7 @@ public class BlockRegistry {
             BlockBehaviour.Properties.of()
                     .noCollission()
                     .instabreak()
-                    .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 13 : 0)
+                    .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 14 : 7)
                     .sound(SoundType.WOOD)
                     .pushReaction(PushReaction.DESTROY)
     );
@@ -73,7 +73,7 @@ public class BlockRegistry {
                     copyLootTable(GLOW_TORCH)
                             .noCollission()
                             .instabreak()
-                            .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 13 : 0)
+                            .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 14 : 7)
                             .sound(SoundType.WOOD)
                             .pushReaction(PushReaction.DESTROY)
             )
@@ -112,6 +112,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block> STRIPPED_HOLLOW_DARK_OAK_LOG = register("stripped_hollow_dark_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_DARK_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> STRIPPED_HOLLOW_MANGROVE_LOG = register("stripped_hollow_mangrove_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_MANGROVE_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> STRIPPED_HOLLOW_CHERRY_LOG = register("stripped_hollow_cherry_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_CHERRY_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
+    public static final RegistryObject<Block> STRIPPED_HOLLOW_PALE_OAK_LOG = register("stripped_hollow_pale_oak_log", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_DARK_OAK_LOG).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> STRIPPED_HOLLOW_BAMBOO_BLOCK = register("stripped_hollow_bamboo_block", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_BAMBOO_BLOCK).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> STRIPPED_HOLLOW_CRIMSON_STEM = register("stripped_hollow_crimson_stem", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_CRIMSON_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
     public static final RegistryObject<Block> STRIPPED_HOLLOW_WARPED_STEM = register("stripped_hollow_warped_stem", HollowLogBlock::new , BlockBehaviour.Properties.copy(Blocks.STRIPPED_WARPED_HYPHAE).lightLevel(state -> state.getValue(HollowLogBlock.LIGHT_LEVEL)));
@@ -139,6 +140,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block> INDIGO_CARPET = register("indigo_carpet", (settings) -> new WoolCarpetBlock(DyeColor.MAGENTA, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
     public static final RegistryObject<Block> MAROON_CARPET = register("maroon_carpet", (settings) -> new WoolCarpetBlock(DyeColor.RED, settings), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
 
+    public static final RegistryObject<Block> TERRACOTTA_DECORATED_POT = register("terracotta_decorated_pot", net.greenjab.nekomasfixed.registry.block.TerracottaDecoratedPotBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.0F).pushReaction(PushReaction.DESTROY).noOcclusion());
     public static final RegistryObject<Block> AMBER_TERRACOTTA = register("amber_terracotta", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).strength(0.70F).explosionResistance(4.2F).requiresCorrectToolForDrops());
     public static final RegistryObject<Block> AQUA_TERRACOTTA = register("aqua_terracotta", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).strength(0.70F).explosionResistance(4.2F).requiresCorrectToolForDrops());
     public static final RegistryObject<Block> INDIGO_TERRACOTTA = register("indigo_terracotta", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).strength(0.70F).explosionResistance(4.2F).requiresCorrectToolForDrops());

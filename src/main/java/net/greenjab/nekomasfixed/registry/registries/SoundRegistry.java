@@ -19,4 +19,16 @@ public final class SoundRegistry {
             () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("termite_chew_finish")));
     public static final RegistryObject<SoundEvent> TERMITE_DEPOSIT = SOUND_EVENTS.register("termite_deposit",
             () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("termite_deposit")));
+    public static final RegistryObject<SoundEvent> ENTITY_CLEAR_ITEM_FRAME_ADD_ITEM = SOUND_EVENTS.register("entity.clear_item_frame.add_item",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("entity.clear_item_frame.add_item")));
+    public static final RegistryObject<SoundEvent> ENTITY_CLEAR_ITEM_FRAME_BREAK = SOUND_EVENTS.register("entity.clear_item_frame.break",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("entity.clear_item_frame.break")));
+    public static final RegistryObject<SoundEvent> ENTITY_CLEAR_ITEM_FRAME_PLACE = SOUND_EVENTS.register("entity.clear_item_frame.place",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("entity.clear_item_frame.place")));
+    public static final RegistryObject<SoundEvent> ENTITY_CLEAR_ITEM_FRAME_REMOVE_ITEM = SOUND_EVENTS.register("entity.clear_item_frame.remove_item",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("entity.clear_item_frame.remove_item")));
+    public static final RegistryObject<SoundEvent> ENTITY_CLEAR_ITEM_FRAME_ROTATE_ITEM = SOUND_EVENTS.register("entity.clear_item_frame.rotate_item",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("entity.clear_item_frame.rotate_item")));
+    public static final RegistryObject<SoundEvent> PHANTOM_MEMBRANE_USE = SOUND_EVENTS.register("item.phantom_membrane.use",
+            () -> SoundEvent.createVariableRangeEvent(NekomasFixed.id("item.phantom_membrane.use")));
 }

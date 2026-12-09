@@ -72,6 +72,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> GLOW_TORCH = register(BlockRegistry.GLOW_TORCH,
             (block, settings) -> new StandingAndWallBlockItem(block, BlockRegistry.GLOW_WALL_TORCH.get(), settings, Direction.DOWN));
     public static final RegistryObject<Item> TARGET_DUMMY = register("target_dummy", TargetDummyItem::new, new Item.Properties().stacksTo(1));
+    public static final RegistryObject<Item> CLEAR_ITEM_FRAME = register("clear_item_frame", ClearItemFrameItem::new, new Item.Properties());
     public static final RegistryObject<Item> TURTLE_CHESTPLATE = register("turtle_chestplate", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.CHESTPLATE, settings), new Item.Properties());
     public static final RegistryObject<Item> TURTLE_LEGGINGS = register("turtle_leggings", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.LEGGINGS, settings), new Item.Properties());
     public static final RegistryObject<Item> TURTLE_BOOTS = register("turtle_boots", settings -> new ArmorItem(ArmorMaterials.TURTLE, ArmorItem.Type.BOOTS, settings), new Item.Properties());
@@ -167,6 +168,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> STRIPPED_HOLLOW_DARK_OAK_LOG = register(BlockRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG);
     public static final RegistryObject<Item> STRIPPED_HOLLOW_MANGROVE_LOG = register(BlockRegistry.STRIPPED_HOLLOW_MANGROVE_LOG);
     public static final RegistryObject<Item> STRIPPED_HOLLOW_CHERRY_LOG = register(BlockRegistry.STRIPPED_HOLLOW_CHERRY_LOG);
+    public static final RegistryObject<Item> STRIPPED_HOLLOW_PALE_OAK_LOG = register(BlockRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG);
     public static final RegistryObject<Item> STRIPPED_HOLLOW_BAMBOO_BLOCK = register(BlockRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK);
     public static final RegistryObject<Item> STRIPPED_HOLLOW_CRIMSON_STEM = register(BlockRegistry.STRIPPED_HOLLOW_CRIMSON_STEM);
     public static final RegistryObject<Item> STRIPPED_HOLLOW_WARPED_STEM = register(BlockRegistry.STRIPPED_HOLLOW_WARPED_STEM);
@@ -225,6 +227,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> INDIGO_CARPET = register(BlockRegistry.INDIGO_CARPET);
     public static final RegistryObject<Item> MAROON_CARPET = register(BlockRegistry.MAROON_CARPET);
 
+    public static final RegistryObject<Item> TERRACOTTA_DECORATED_POT = register(BlockRegistry.TERRACOTTA_DECORATED_POT, net.greenjab.nekomasfixed.registry.item.TerracottaDecoratedPotItem::new, new Item.Properties());
     public static final RegistryObject<Item> AMBER_TERRACOTTA = register(BlockRegistry.AMBER_TERRACOTTA);
     public static final RegistryObject<Item> AQUA_TERRACOTTA = register(BlockRegistry.AQUA_TERRACOTTA);
     public static final RegistryObject<Item> INDIGO_TERRACOTTA = register(BlockRegistry.INDIGO_TERRACOTTA);
@@ -313,8 +316,9 @@ public class ItemRegistry {
 
     static {
         for (FlowerCrownVariants variant : FlowerCrownVariants.values()) {
-            FLOWER_CROWNS.put(variant, register(variant.itemId(),
-                    settings -> new FlowerCrownItem(variant, settings), new Item.Properties().stacksTo(1)));
+            FLOWER_CROWNS.put(variant, variant.requiresVanillaBackport && !CompatMods.vanillaBackportLoaded()
+                    ? RegistryObject.create(NekomasFixed.id(variant.itemId()), ForgeRegistries.Keys.ITEMS, NekomasFixed.NAMESPACE)
+                    : register(variant.itemId(), settings -> new FlowerCrownItem(variant, settings), new Item.Properties().stacksTo(1)));
         }
     }
 

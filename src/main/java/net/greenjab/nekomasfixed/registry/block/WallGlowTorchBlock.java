@@ -33,7 +33,7 @@ public class WallGlowTorchBlock extends GlowTorchBlock {
 
 	public WallGlowTorchBlock(BlockBehaviour.Properties settings) {
 		super(settings);
-		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, true));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
 	}
 
 	@Override
@@ -68,13 +68,11 @@ public class WallGlowTorchBlock extends GlowTorchBlock {
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (level.getRandom().nextInt(4)!=0) return;
-		if (state.getValue(WATERLOGGED)) {
-			Direction direction = (state.getValue(FACING)).getOpposite();
-			double e = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.2 + 0.27 * direction.getStepX();
-			double f = pos.getY() + 0.7 + (random.nextDouble() - 0.5) * 0.2 + 0.22;
-			double g = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.2 + 0.27 * direction.getStepZ();
-			level.addParticle(ParticleTypes.SCRAPE, e, f, g, 0.0, 0.0, 0.0);
-		}
+		Direction direction = (state.getValue(FACING)).getOpposite();
+		double e = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.2 + 0.27 * direction.getStepX();
+		double f = pos.getY() + 0.7 + (random.nextDouble() - 0.5) * 0.2 + 0.22;
+		double g = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.2 + 0.27 * direction.getStepZ();
+		level.addParticle(ParticleTypes.GLOW, e, f, g, 0.0, 0.0, 0.0);
 	}
 
 	@Override

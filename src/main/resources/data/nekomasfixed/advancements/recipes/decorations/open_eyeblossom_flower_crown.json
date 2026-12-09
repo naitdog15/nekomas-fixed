@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "vanillabackport"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nekomasfixed:open_eyeblossom_flower_crown"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_open_eyeblossom": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:open_eyeblossom"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_open_eyeblossom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nekomasfixed:open_eyeblossom_flower_crown"
+    ]
+  }
+}

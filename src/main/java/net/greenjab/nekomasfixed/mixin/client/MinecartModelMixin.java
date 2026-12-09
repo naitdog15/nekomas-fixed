@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.mixin.client;
 
+import net.greenjab.nekomasfixed.config.NFOOCompat;
 import net.greenjab.nekomasfixed.config.NekomasFixedClientConfig;
 import net.minecraft.client.model.MinecartModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -30,7 +31,7 @@ public class MinecartModelMixin {
 
     @Inject(method = "createBodyLayer", at = @At("HEAD"), cancellable = true)
     private static void useCustomMinecartModel(CallbackInfoReturnable<LayerDefinition> cir) {
-        if (!NekomasFixedClientConfig.CUSTOM_MINECART_MODEL.get()) return;
+        if (!NekomasFixedClientConfig.CUSTOM_MINECART_MODEL.get() || NFOOCompat.active()) return;
         cir.setReturnValue(nekomasfixed$customBodyLayer());
     }
 

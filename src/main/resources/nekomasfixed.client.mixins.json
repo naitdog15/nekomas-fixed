@@ -5,10 +5,15 @@
   "minVersion": "0.8",
   "client": [
     "AbstractMinecartEntityRendererMixin",
+    "BannerEffectsRendererMixin",
     "BannerRendererMixin",
     "BedRendererMixin",
     "BlockEntityWithoutLevelRendererMixin",
+    "ClearItemFrameRendererMixin",
+    "CreateWorldScreenMixin",
+    "CreditAndAttributeScreenMixin",
     "CustomHeadLayerMixin",
+    "EchoingTrimLayerMixin",
     "EquipmentLayerRendererMixin",
     "FlameFeatureRendererMixin",
     "HumanoidArmorLayerGlintMixin",
@@ -21,8 +26,13 @@
     "MinecraftMixin",
     "MultiPlayerGameModeMixin",
     "ParticleEngineMixin",
+    "PauseScreenMixin",
+    "PotGlowRendererMixin",
+    "SheepGlowFurLayerMixin",
     "SheepWoolLayerMixin",
-    "ShulkerBoxRendererMixin"
+    "ShieldEffectsItemRendererMixin",
+    "ShulkerBoxRendererMixin",
+    "SignHideRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

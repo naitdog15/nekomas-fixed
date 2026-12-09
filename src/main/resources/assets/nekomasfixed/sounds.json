@@ -56,5 +56,29 @@
       { "name": "minecraft:block.hanging_roots.step", "type": "event", "volume": 0.52, "pitch": 1.15 },
       { "name": "minecraft:block.grass.step", "type": "event", "volume": 0.38, "pitch": 1.3 }
     ]
+  },
+  "entity.clear_item_frame.add_item": {
+    "subtitle": "subtitles.nekomasfixed.entity.clear_item_frame.add_item",
+    "sounds": ["minecraft:entity/itemframe/add_item1", "minecraft:entity/itemframe/add_item2", "minecraft:entity/itemframe/add_item3", "minecraft:entity/itemframe/add_item4"]
+  },
+  "entity.clear_item_frame.break": {
+    "subtitle": "subtitles.nekomasfixed.entity.clear_item_frame.break",
+    "sounds": ["minecraft:entity/itemframe/break1", "minecraft:entity/itemframe/break2", "minecraft:entity/itemframe/break3"]
+  },
+  "entity.clear_item_frame.place": {
+    "subtitle": "subtitles.nekomasfixed.entity.clear_item_frame.place",
+    "sounds": ["minecraft:entity/itemframe/place1", "minecraft:entity/itemframe/place2", "minecraft:entity/itemframe/place3", "minecraft:entity/itemframe/place4"]
+  },
+  "entity.clear_item_frame.remove_item": {
+    "subtitle": "subtitles.nekomasfixed.entity.clear_item_frame.remove_item",
+    "sounds": ["minecraft:entity/itemframe/remove_item1", "minecraft:entity/itemframe/remove_item2", "minecraft:entity/itemframe/remove_item3", "minecraft:entity/itemframe/remove_item4"]
+  },
+  "entity.clear_item_frame.rotate_item": {
+    "subtitle": "subtitles.nekomasfixed.entity.clear_item_frame.rotate_item",
+    "sounds": ["minecraft:entity/itemframe/rotate_item1", "minecraft:entity/itemframe/rotate_item2", "minecraft:entity/itemframe/rotate_item3", "minecraft:entity/itemframe/rotate_item4"]
+  },
+  "item.phantom_membrane.use": {
+    "subtitle": "subtitles.nekomasfixed.item.phantom_membrane.use",
+    "sounds": ["nekomasfixed:item/phantom_membrane/use1", "nekomasfixed:item/phantom_membrane/use2", "nekomasfixed:item/phantom_membrane/use3"]
   }
 }

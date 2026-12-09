@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "spotted_wool_slab",
+  "key": {
+    "#": {
+      "item": "nekomasfixed:green_spotted_wool"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "item": "nekomasfixed:green_spotted_wool_slab",
+    "count": 6
+  }
+}

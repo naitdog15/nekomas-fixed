@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:dynamic",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "nekomasfixed:terracotta_decorated_pot",
+                  "properties": {
+                    "cracked": "true"
+                  }
+                }
+              ],
+              "name": "minecraft:sherds"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "function": "minecraft:copy_nbt",
+                  "source": "block_entity",
+                  "ops": [
+                    { "source": "sherds", "target": "BlockEntityTag.sherds", "op": "replace" },
+                    { "source": "engraved", "target": "BlockEntityTag.engraved", "op": "replace" },
+                    { "source": "pot_face", "target": "BlockEntityTag.pot_face", "op": "replace" }
+                  ]
+                }
+              ],
+              "name": "nekomasfixed:terracotta_decorated_pot"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

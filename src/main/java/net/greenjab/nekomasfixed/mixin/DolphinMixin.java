@@ -1,5 +1,6 @@
 package net.greenjab.nekomasfixed.mixin;
 
+import net.greenjab.nekomasfixed.config.NFOOCompat;
 import net.greenjab.nekomasfixed.config.NekomasFixedConfig;
 import net.greenjab.nekomasfixed.registry.entity.goal.MoveToCoralReefGoal;
 import net.greenjab.nekomasfixed.registry.registries.OtherRegistry;
@@ -25,7 +26,7 @@ public class DolphinMixin {
 
     @Inject(method = "mobInteract", at = @At("HEAD"))
     private void interactMob(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!NekomasFixedConfig.DOLPHINS_SEEK_CORAL_REEFS.get()) return;
+        if (!NekomasFixedConfig.DOLPHINS_SEEK_CORAL_REEFS.get() || NFOOCompat.active()) return;
         ItemStack stack = player.getItemInHand(hand);
         if(stack.is(Items.TROPICAL_FISH)){
             Dolphin dolphin = (Dolphin)(Object)this;

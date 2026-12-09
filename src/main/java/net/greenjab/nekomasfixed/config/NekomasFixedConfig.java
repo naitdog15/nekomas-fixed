@@ -62,6 +62,8 @@ public final class NekomasFixedConfig {
     public static final ForgeConfigSpec.BooleanValue TRIAL_SPAWNERS_IN_FORTRESS_ROOMS;
     public static final ForgeConfigSpec.BooleanValue BREEZE_SOUNDS;
 
+    public static final ForgeConfigSpec.BooleanValue DEFER_TO_OVERDUE_OVERHAULS;
+
     public static final ForgeConfigSpec SPEC;
 
     private NekomasFixedConfig() {
@@ -355,6 +357,16 @@ public final class NekomasFixedConfig {
                 .define("breezeSounds", true);
 
         BUILDER.pop();
+        BUILDER.pop();
+
+        BUILDER.comment("Behaviour when other mods that cover the same ground are installed.").push("compat");
+
+        DEFER_TO_OVERDUE_OVERHAULS = BUILDER
+                .comment("When Overdue Overhauls is installed, let it handle glow ink on banners, pots and sheep,",
+                         "echoing and glowing armour trims, dolphin guidance, the minecart model and banner glow,",
+                         "and switch this mod's versions of those off. Has no effect without Overdue Overhauls.")
+                .define("deferToOverdueOverhauls", true);
+
         BUILDER.pop();
 
         SPEC = BUILDER.build();

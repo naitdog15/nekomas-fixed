@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wool_slab",
+  "key": {
+    "#": {
+      "item": "nekomasfixed:aqua_wool"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "item": "nekomasfixed:aqua_wool_slab",
+    "count": 6
+  }
+}

@@ -53,6 +53,7 @@ public class NekomasFixedClient {
     @SubscribeEvent
     public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
         event.register(SLINGSHOT_PULLING);
+        net.greenjab.nekomasfixed.render.entity.ClearItemFrameModels.register(event);
     }
 
     @SubscribeEvent

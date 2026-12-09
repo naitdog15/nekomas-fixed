@@ -21,13 +21,21 @@ public enum FlowerCrownVariants {
     AZURE_BLUET(Items.AZURE_BLUET, MobEffects.BLINDNESS),
     WHITE_TULIP(Items.WHITE_TULIP, MobEffects.WEAKNESS),
     OXEYE_DAISY(Items.OXEYE_DAISY, MobEffects.REGENERATION),
-    DANDELION(Items.DANDELION, MobEffects.SATURATION);
+    DANDELION(Items.DANDELION, MobEffects.SATURATION),
+    OPEN_EYEBLOSSOM(null, MobEffects.BLINDNESS, true),
+    CLOSED_EYEBLOSSOM(null, MobEffects.CONFUSION, true);
 
     public final Item flower;
     public final MobEffect effect;
     public final ResourceLocation texture;
+    public final boolean requiresVanillaBackport;
 
     FlowerCrownVariants(Item flower, MobEffect effect) {
+        this(flower, effect, false);
+    }
+
+    FlowerCrownVariants(Item flower, MobEffect effect, boolean requiresVanillaBackport) {
+        this.requiresVanillaBackport = requiresVanillaBackport;
         this.flower = flower;
         this.effect = effect;
         this.texture = NekomasFixed.id("textures/entity/equipment/humanoid/flower_crown/" + name().toLowerCase() + ".png");

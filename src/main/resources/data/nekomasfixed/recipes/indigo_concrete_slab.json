@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "concrete_slab",
+  "key": {
+    "#": {
+      "item": "nekomasfixed:indigo_concrete"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "item": "nekomasfixed:indigo_concrete_slab",
+    "count": 6
+  }
+}

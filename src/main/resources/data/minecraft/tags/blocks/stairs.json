@@ -19,6 +19,9 @@
     "nekomasfixed:amber_brick_stairs",
     "nekomasfixed:aqua_brick_stairs",
     "nekomasfixed:indigo_brick_stairs",
-    "nekomasfixed:maroon_brick_stairs"
+    "nekomasfixed:maroon_brick_stairs",
+    "#nekomasfixed:wool_stairs",
+    "#nekomasfixed:concrete_stairs",
+    "#nekomasfixed:spotted_wool_stairs"
   ]
 }

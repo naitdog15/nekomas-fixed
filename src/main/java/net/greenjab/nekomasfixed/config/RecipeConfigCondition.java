@@ -26,6 +26,9 @@ public final class RecipeConfigCondition implements ICondition {
         if ("dyedBrushRecipes".equals(option)) {
             return !NekomasFixedConfig.SPEC.isLoaded() || NekomasFixedConfig.DYED_BRUSH_RECIPES.get();
         }
+        if ("echoingTrims".equals(option)) {
+            return !NFOOCompat.active();
+        }
         return true;
     }
 

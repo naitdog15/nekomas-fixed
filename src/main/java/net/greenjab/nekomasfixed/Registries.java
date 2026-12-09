@@ -5,6 +5,7 @@ import net.greenjab.nekomasfixed.registry.loottable.LootConditionRegistry;
 import net.greenjab.nekomasfixed.registry.entity.WildFire.WildfireRegistrations;
 import net.greenjab.nekomasfixed.registry.registries.BlockEntityTypeRegistry;
 import net.greenjab.nekomasfixed.registry.registries.BlockRegistry;
+import net.greenjab.nekomasfixed.registry.registries.ColoredSlabStairsRegistry;
 import net.greenjab.nekomasfixed.registry.registries.EffectRegistry;
 import net.greenjab.nekomasfixed.registry.registries.EnchantmentRegistry;
 import net.greenjab.nekomasfixed.registry.registries.EntityTypeRegistry;
@@ -39,6 +40,7 @@ public final class Registries {
     public static void registerAll(IEventBus modBus) {
         ENTITY_DATA_SERIALIZERS.register(modBus);
 
+        ColoredSlabStairsRegistry.init();
         BlockRegistry.BLOCKS.register(modBus);
         BlockRegistry.VANILLA_BLOCKS.register(modBus);
         ItemRegistry.ITEMS.register(modBus);

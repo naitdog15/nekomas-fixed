@@ -33,12 +33,14 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.GEYSER.get());
                         entries.accept(ItemRegistry.KILN.get());
                         entries.accept(ItemRegistry.PYROTECHNICS_TABLE.get());
+                        entries.accept(ItemRegistry.TERRACOTTA_DECORATED_POT.get());
                         entries.accept(ItemRegistry.CORRUPTED_BEACON.get());
                         entries.accept(ItemRegistry.ENDERMAN_HEAD.get());
                         entries.accept(ItemRegistry.REDSTONE_STRIKER.get());
                         entries.accept(ItemRegistry.GLOW_TORCH.get());
                         entries.accept(ItemRegistry.GOLD_CHAIN.get());
                         entries.accept(ItemRegistry.TARGET_DUMMY.get());
+                        entries.accept(ItemRegistry.CLEAR_ITEM_FRAME.get());
                         entries.accept(ItemRegistry.TURTLE_CHESTPLATE.get());
                         entries.accept(ItemRegistry.TURTLE_LEGGINGS.get());
                         entries.accept(ItemRegistry.TURTLE_BOOTS.get());
@@ -112,6 +114,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_DARK_OAK_LOG.get());
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_MANGROVE_LOG.get());
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_CHERRY_LOG.get());
+                        entries.accept(ItemRegistry.STRIPPED_HOLLOW_PALE_OAK_LOG.get());
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_BAMBOO_BLOCK.get());
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_CRIMSON_STEM.get());
                         entries.accept(ItemRegistry.STRIPPED_HOLLOW_WARPED_STEM.get());
@@ -154,6 +157,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_WOOL.get());
                         entries.accept(ItemRegistry.INDIGO_WOOL.get());
                         entries.accept(ItemRegistry.MAROON_WOOL.get());
+                        ColoredSlabStairsRegistry.addWoolToTab(entries);
                         entries.accept(ItemRegistry.AMBER_CARPET.get());
                         entries.accept(ItemRegistry.AQUA_CARPET.get());
                         entries.accept(ItemRegistry.INDIGO_CARPET.get());
@@ -168,6 +172,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_CONCRETE.get());
                         entries.accept(ItemRegistry.INDIGO_CONCRETE.get());
                         entries.accept(ItemRegistry.MAROON_CONCRETE.get());
+                        ColoredSlabStairsRegistry.addConcreteToTab(entries);
                         entries.accept(ItemRegistry.AMBER_CONCRETE_POWDER.get());
                         entries.accept(ItemRegistry.AQUA_CONCRETE_POWDER.get());
                         entries.accept(ItemRegistry.INDIGO_CONCRETE_POWDER.get());
@@ -244,7 +249,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_DYED_BRUSH.get());
                         entries.accept(ItemRegistry.INDIGO_DYED_BRUSH.get());
                         entries.accept(ItemRegistry.MAROON_DYED_BRUSH.get());
-                        ItemRegistry.FLOWER_CROWNS.values().forEach(crown -> entries.accept(crown.get()));
+                        ItemRegistry.FLOWER_CROWNS.values().forEach(crown -> crown.ifPresent(entries::accept));
 
                         entries.accept(ItemRegistry.WHITE_BRICKS.get());
                         entries.accept(ItemRegistry.LIGHT_GRAY_BRICKS.get());
@@ -369,6 +374,7 @@ public class ItemGroupRegistry {
                         entries.accept(ItemRegistry.AQUA_SPOTTED_WOOL.get());
                         entries.accept(ItemRegistry.INDIGO_SPOTTED_WOOL.get());
                         entries.accept(ItemRegistry.MAROON_SPOTTED_WOOL.get());
+                        ColoredSlabStairsRegistry.addSpottedWoolToTab(entries);
 
                         entries.accept(ItemRegistry.WHITE_SPOTTED_CARPET.get());
                         entries.accept(ItemRegistry.LIGHT_GRAY_SPOTTED_CARPET.get());

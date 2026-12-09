@@ -19,9 +19,10 @@ public final class AncientBannerRender {
 
     public static void renderPatterns(PoseStack pose, MultiBufferSource buffers, int light, int overlay, ModelPart flag,
                                       Material base, boolean banner, List<Pair<Holder<BannerPattern>, DyeColor>> patterns, ModColors tint) {
-        flag.render(pose, base.buffer(buffers, RenderType::entitySolid), light, overlay);
         int c = tint.getColor();
         float[] baseRgb = {(c >> 16 & 255) / 255.0F, (c >> 8 & 255) / 255.0F, (c & 255) / 255.0F};
+        if (BannerEffectsRender.renderPatterns(pose, buffers, light, overlay, flag, base, banner, patterns, false, baseRgb)) return;
+        flag.render(pose, base.buffer(buffers, RenderType::entitySolid), light, overlay);
         for (int i = 0; i < 17 && i < patterns.size(); ++i) {
             Pair<Holder<BannerPattern>, DyeColor> pair = patterns.get(i);
             float[] rgb = i == 0 ? baseRgb : pair.getSecond().getTextureDiffuseColors();

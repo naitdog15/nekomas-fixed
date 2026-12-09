@@ -44,6 +44,7 @@ public class ModEntityRendererRegistry {
         event.registerEntityRenderer(EntityTypeRegistry.HUGE_SPRUCE_BOAT.get(), context -> new HugeBoatRenderer(context, ModModelLayerRegistry.HUGE_SPRUCE_BOAT));
 
         event.registerEntityRenderer(EntityTypeRegistry.TARGET_DUMMY.get(), TargetDummyEntityRenderer::new);
+        event.registerEntityRenderer(EntityTypeRegistry.CLEAR_ITEM_FRAME.get(), net.minecraft.client.renderer.entity.ItemFrameRenderer::new);
         event.registerEntityRenderer(EntityTypeRegistry.SPEAR.get(), SpearRenderer::new);
         event.registerEntityRenderer(EntityTypeRegistry.WILDFIRE_TRIDENT.get(), ThrownWildfireTridentRenderer::new);
         event.registerEntityRenderer(EntityTypeRegistry.FIRE_BOMB.get(), FireBombRenderer::new);

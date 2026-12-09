@@ -60,6 +60,12 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .addOptionalTag(BlockTags.CANDLES)
                 .addTag(ModTags.CONCRETES)
                 .addTag(ModTags.CONCRETE_POWDERS)
+                .addTag(ModTags.WOOL_SLABS)
+                .addTag(ModTags.WOOL_STAIRS)
+                .addTag(ModTags.CONCRETE_SLABS)
+                .addTag(ModTags.CONCRETE_STAIRS)
+                .addTag(ModTags.SPOTTED_WOOL_SLABS)
+                .addTag(ModTags.SPOTTED_WOOL_STAIRS)
                 .addTag(ModTags.FROGLIGHTS)
                 .addOptionalTag(BlockTags.SHULKER_BOXES)
                 .addOptionalTag(BlockTags.BEDS);

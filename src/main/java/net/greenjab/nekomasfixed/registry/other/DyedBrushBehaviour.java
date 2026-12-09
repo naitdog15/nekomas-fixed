@@ -3,6 +3,7 @@ package net.greenjab.nekomasfixed.registry.other;
 import net.greenjab.nekomasfixed.registry.item.DyedBrushItem;
 import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.BlockDyeMap;
+import net.greenjab.nekomasfixed.registry.registries.ColoredSlabStairsRegistry;
 import net.greenjab.nekomasfixed.util.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
@@ -80,6 +81,42 @@ public class DyedBrushBehaviour extends OptionalDispenseItemBehavior {
 					used = true;
 				} else if (state.is(BlockTags.WOOL) && !state.is(ModTags.SPOTTED_WOOLS) &&!state.is(getWool(color))) {
 					level.setBlockAndUpdate(pos, getWool(color).defaultBlockState());
+					used = true;
+				} else if (state.is(ModTags.WOOL_SLABS) && ColoredSlabStairsRegistry.woolSlab(color) != null && !state.is(ColoredSlabStairsRegistry.woolSlab(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.woolSlab(color).defaultBlockState()
+						.setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+						.setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+					used = true;
+				} else if (state.is(ModTags.WOOL_STAIRS) && ColoredSlabStairsRegistry.woolStairs(color) != null && !state.is(ColoredSlabStairsRegistry.woolStairs(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.woolStairs(color).defaultBlockState()
+						.setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+						.setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+						.setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+						.setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+					used = true;
+				} else if (state.is(ModTags.CONCRETE_SLABS) && ColoredSlabStairsRegistry.concreteSlab(color) != null && !state.is(ColoredSlabStairsRegistry.concreteSlab(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.concreteSlab(color).defaultBlockState()
+						.setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+						.setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+					used = true;
+				} else if (state.is(ModTags.CONCRETE_STAIRS) && ColoredSlabStairsRegistry.concreteStairs(color) != null && !state.is(ColoredSlabStairsRegistry.concreteStairs(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.concreteStairs(color).defaultBlockState()
+						.setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+						.setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+						.setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+						.setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+					used = true;
+				} else if (state.is(ModTags.SPOTTED_WOOL_SLABS) && ColoredSlabStairsRegistry.spottedWoolSlab(color) != null && !state.is(ColoredSlabStairsRegistry.spottedWoolSlab(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.spottedWoolSlab(color).defaultBlockState()
+						.setValue(SlabBlock.WATERLOGGED, state.getValue(SlabBlock.WATERLOGGED))
+						.setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)));
+					used = true;
+				} else if (state.is(ModTags.SPOTTED_WOOL_STAIRS) && ColoredSlabStairsRegistry.spottedWoolStairs(color) != null && !state.is(ColoredSlabStairsRegistry.spottedWoolStairs(color))) {
+					level.setBlockAndUpdate(pos, ColoredSlabStairsRegistry.spottedWoolStairs(color).defaultBlockState()
+						.setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED))
+						.setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+						.setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+						.setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
 					used = true;
 				} else if (state.is(BlockTags.CANDLES) || state.is(Blocks.CANDLE) && !state.is(getCandle(color))) {
 					level.setBlockAndUpdate(pos, getCandle(color).defaultBlockState()

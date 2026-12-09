@@ -56,6 +56,10 @@ public class EntityTypeRegistry {
     public static final RegistryObject<EntityType<TargetDummy>> TARGET_DUMMY = register("target_dummy",
             EntityType.Builder.of(TargetDummy::new, MobCategory.MISC).sized(0.5F, 1.975F).clientTrackingRange(10));
 
+    public static final RegistryObject<EntityType<ClearItemFrameEntity>> CLEAR_ITEM_FRAME = register("clear_item_frame",
+            EntityType.Builder.<ClearItemFrameEntity>of(ClearItemFrameEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
+
     public static final RegistryObject<EntityType<SpearEntity>> SPEAR = register("spear",
             EntityType.Builder.of(SpearEntity::new, MobCategory.MISC)
                     .sized(0.6f, 0.6F).clientTrackingRange(10));

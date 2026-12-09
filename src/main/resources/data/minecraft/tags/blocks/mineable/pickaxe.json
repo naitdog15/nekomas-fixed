@@ -20,6 +20,8 @@
         "#nekomasfixed:dyed_bricks",
         "#nekomasfixed:dyed_brick_slabs",
         "#nekomasfixed:dyed_brick_stairs",
-        "#nekomasfixed:dyed_brick_walls"
+        "#nekomasfixed:dyed_brick_walls",
+        "#nekomasfixed:concrete_slabs",
+        "#nekomasfixed:concrete_stairs"
     ]
 }

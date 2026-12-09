@@ -10,6 +10,7 @@ import net.minecraft.server.MinecraftServer;
 import net.greenjab.nekomasfixed.registry.block.cauldron.CauldronBehaviour;
 import net.greenjab.nekomasfixed.registry.item.CustomArrowItem;
 import net.greenjab.nekomasfixed.registry.other.DyedBrushBehaviour;
+import net.greenjab.nekomasfixed.registry.registries.ColoredSlabStairsRegistry;
 import net.greenjab.nekomasfixed.util.AllDyes;
 import net.greenjab.nekomasfixed.util.ItemDyeMap;
 import net.minecraft.world.item.Item;
@@ -57,6 +58,7 @@ public final class ModBusEvents {
             CauldronBehaviour.register();
             registerDyedBrushDispenserBehaviour();
             CustomArrowItem.registerDispenserBehaviour();
+            ColoredSlabStairsRegistry.setFlammable();
         });
     }
 

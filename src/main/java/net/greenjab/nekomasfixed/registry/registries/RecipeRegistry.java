@@ -1,5 +1,9 @@
 package net.greenjab.nekomasfixed.registry.registries;
 
+import net.greenjab.nekomasfixed.registry.recipe.SmithingGlowingRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingFadeRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingPigmentRecipe;
+import net.greenjab.nekomasfixed.registry.recipe.SmithingEchoingTwinkleRecipe;
 import net.greenjab.nekomasfixed.NekomasFixed;
 import net.greenjab.nekomasfixed.registry.recipe.ArmorGlintRecipe;
 import net.greenjab.nekomasfixed.registry.recipe.CustomTippedArrowRecipe;
@@ -40,4 +44,13 @@ public class RecipeRegistry {
 
     public static final RegistryObject<RecipeSerializer<CustomTippedArrowRecipe>> CUSTOM_TIPPED_ARROW =
             RECIPE_SERIALIZERS.register("tipped_custom_arrow", () -> new SimpleCraftingRecipeSerializer<>(CustomTippedArrowRecipe::new));
+
+    public static final RegistryObject<RecipeSerializer<?>> SMITHING_GLOWING =
+            RECIPE_SERIALIZERS.register("smithing_glowing", () -> SmithingGlowingRecipe.SERIALIZER);
+    public static final RegistryObject<RecipeSerializer<?>> SMITHING_ECHOING_FADE =
+            RECIPE_SERIALIZERS.register("smithing_echoing_fade", () -> SmithingEchoingFadeRecipe.SERIALIZER);
+    public static final RegistryObject<RecipeSerializer<?>> SMITHING_ECHOING_PIGMENT =
+            RECIPE_SERIALIZERS.register("smithing_echoing_pigment", () -> SmithingEchoingPigmentRecipe.SERIALIZER);
+    public static final RegistryObject<RecipeSerializer<?>> SMITHING_ECHOING_TWINKLE =
+            RECIPE_SERIALIZERS.register("smithing_echoing_twinkle", () -> SmithingEchoingTwinkleRecipe.SERIALIZER);
 }
